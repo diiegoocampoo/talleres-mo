@@ -305,6 +305,10 @@ button {
   gap: 22px
 }
 
+.car-card-image {
+  height: 220px
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -312,6 +316,10 @@ button {
 }
 
 @media(max-width:768px) {
+  .car-card-image {
+    height: 190px
+  }
+
   .section {
     padding: 64px 0
   }

@@ -118,7 +118,7 @@ export default function CarDetailPage() {
 
           {/* Galería */}
           <div className="gallery-section">
-            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', aspectRatio: '16/9', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 15, boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}>
+            <div className="car-detail-photo" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 15, boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}>
               {fotos[idx] ? (
                 <img key={fotos[idx]} src={getImgUrl(fotos[idx])} alt={car.modelo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               ) : (
@@ -199,14 +199,19 @@ export default function CarDetailPage() {
       <style>{`
         .detail-grid { 
           display: grid; 
-          grid-template-columns: 1fr 400px; 
+          grid-template-columns: minmax(0, 1fr) 400px; 
           gap: 40px; 
         }
+        .gallery-section { min-width: 0; }
+        .car-detail-photo { width: 100%; aspect-ratio: 16 / 9; }
         @media (max-width: 1024px) { 
           .detail-grid { 
-            grid-template-columns: 1fr !important; 
+            grid-template-columns: minmax(0, 1fr) !important; 
             gap: 20px !important;
           } 
+        }
+        @media (max-width: 640px) {
+          .car-detail-photo { aspect-ratio: 4 / 3; }
         }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
       `}</style>

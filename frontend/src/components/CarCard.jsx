@@ -16,7 +16,7 @@ export default function CarCard({ car }) {
   return (
     <Link to={`/catalogo/${car.slug || car._id}`} style={{ display: 'block' }}>
       <div className="card" style={{ cursor: 'pointer' }}>
-        <div style={{ height: 190, background: 'var(--bg-raised)', overflow: 'hidden', position: 'relative' }}>
+        <div className="car-card-image" style={{ background: 'var(--bg-raised)', overflow: 'hidden', position: 'relative' }}>
           {car.fotos?.[0] ? <LazyImage src={getImgUrl(car.fotos[0])} alt={`${car.marca} ${car.modelo}`} style={{ width: '100%', height: '100%' }} /> : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: '3rem', color: 'var(--text-muted)' }}>🚗</div>}
           <div style={{ position: 'absolute', top: 10, right: 10 }}><span className={`badge ${car.disponible ? 'badge-hibrido' : 'badge-gasolina'}`}>{car.disponible ? 'Disponible' : 'Vendido'}</span></div>
           {car.destacado && <div style={{ position: 'absolute', top: 10, left: 10 }}><span className="badge badge-gasolina">★ Destacado</span></div>}
