@@ -2148,3 +2148,56 @@ html.light .skeleton::after {
     animation: none
   }
 }
+
+/* =========================================================
+   CHAPA Y PINTURA
+   ========================================================= */
+/* Tarjeta de la portada que ocupa todo el ancho de la rejilla */
+.home-feature-wide {
+  grid-column: 1 / -1
+}
+
+/* "Cómo funciona" en 3 pasos */
+.pasos-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: clamp(14px, 2.5vw, 22px);
+  margin-top: 32px
+}
+
+.paso-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px
+}
+
+.paso-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.3rem;
+  margin-bottom: 14px
+}
+
+.paso-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px
+}
+
+.paso-text {
+  color: var(--text-secondary);
+  line-height: 1.6
+}

@@ -11,7 +11,7 @@ export default function Navbar() {
   useEffect(() => { const fn = () => setScrolled(window.scrollY > 10); window.addEventListener('scroll', fn); return () => window.removeEventListener('scroll', fn); }, []);
   // Enlaces principales: se usan en escritorio y en el menú móvil.
   // Para añadir una sección nueva basta con añadir un objeto { to, label } aquí.
-  const links = [{ to: '/', label: 'Inicio' }, { to: '/taller', label: <span translate="no">Taller</span> }, { to: '/exportacion', label: 'Exportación' }, { to: '/catalogo', label: 'Catálogo' }];
+  const links = [{ to: '/', label: 'Inicio' }, { to: '/taller', label: <span translate="no">Taller</span> }, { to: '/chapa-y-pintura', label: 'Chapa y Pintura' },{ to: '/exportacion', label: 'Exportación' }, { to: '/catalogo', label: 'Catálogo' }];
   return (
     <nav className={`site-nav${scrolled ? ' is-scrolled' : ''}`} aria-label="Navegación principal">
       <div className="container nav-container">

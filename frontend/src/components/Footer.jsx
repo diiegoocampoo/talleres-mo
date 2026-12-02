@@ -30,7 +30,7 @@ export default function Footer() {
           <nav aria-label="Enlaces del pie de página">
             <div className="footer-heading">Navegación</div>
             <ul className="footer-links">
-              {[['/', 'Inicio'], ['/taller', 'Taller'], ['/exportacion', 'Exportación'], ['/catalogo', 'Catálogo']].map(([to, label]) => <li key={to}><Link to={to} className="footer-link">{label}</Link></li>)}
+              {[['/', 'Inicio'], ['/taller', 'Taller'], ['/chapa-y-pintura', 'Chapa y Pintura'],['/exportacion', 'Exportación'], ['/catalogo', 'Catálogo']].map(([to, label]) => <li key={to}><Link to={to} className="footer-link">{label}</Link></li>)}
             </ul>
           </nav>
           <div>

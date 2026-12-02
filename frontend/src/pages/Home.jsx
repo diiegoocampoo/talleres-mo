@@ -54,6 +54,13 @@ export default function Home() {
                 <Link to="/exportacion" className="btn btn-ghost">Ver exportación <span aria-hidden="true">→</span></Link>
               </div>
             </div>
+            <div className="card card-accent home-feature home-feature-wide">
+              <div className="home-feature-icon" aria-hidden="true">🎨</div>
+              <div className="section-label">Nuevo</div>
+              <h2 className="home-feature-title">Chapa y Pintura</h2>
+              <p className="home-feature-text">Golpes, abolladuras, arañazos, pintura, paragolpes, pulido y trabajos con seguros. Valoración sin compromiso.</p>
+              <Link to="/chapa-y-pintura" className="btn btn-primary">Ver chapa y pintura <span aria-hidden="true">→</span></Link>
+            </div>
           </div>
         </div>
       </section>
