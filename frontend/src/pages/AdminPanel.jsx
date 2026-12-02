@@ -28,7 +28,7 @@ export default function AdminPanel() {
   const [form, setForm] = useState(empty);
   const [files, setFiles] = useState([]);
   useEffect(() => { load(); }, []);
-  const load = async () => { setLoading(true); try { const d = await getCars({ limit: 50 }); setCars(d.cars); } catch (e) { toast.error('Error cargando'); } finally { setLoading(false); } };
+  const load = async () => { setLoading(true); try { const d = await getCars({ limit: 50 }); setCars(d.cars); } catch { toast.error('Error cargando'); } finally { setLoading(false); } };
   const handleFiles = (e) => { const f = Array.from(e.target.files); setFiles(f); setPreviews(f.map(f => URL.createObjectURL(f))); };
 
   const edit = (car) => {
@@ -181,7 +181,7 @@ export default function AdminPanel() {
                       <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                         <span className={`badge ${car.disponible ? 'badge-hibrido' : 'badge-gasolina'}`}>{car.disponible ? 'Disponible' : 'Vendido'}</span>
                         {car.destacado && <span className="badge badge-gasolina">★</span>}
-                        <button onClick={() => edit(car)} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border-steel)', color: 'white', borderRadius: 4, padding: '5px 10px', fontSize: '0.78rem', fontFamily: 'var(--font-display)', letterSpacing: 1, textTransform: 'uppercase' }}>Editar</button>
+                        <button onClick={() => edit(car)} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border-steel)', color: 'var(--text-primary)', borderRadius: 4, padding: '5px 10px', fontSize: '0.78rem', fontFamily: 'var(--font-display)', letterSpacing: 1, textTransform: 'uppercase' }}>Editar</button>
                         <button onClick={() => remove(car._id, `${car.marca} ${car.modelo}`)} style={{ background: 'rgba(214,40,40,0.1)', border: '1px solid rgba(214,40,40,0.3)', color: 'var(--red)', borderRadius: 4, padding: '5px 10px', fontSize: '0.78rem', fontFamily: 'var(--font-display)', letterSpacing: 1, textTransform: 'uppercase' }}>Eliminar</button>
                       </div>
                     </div>
@@ -201,7 +201,7 @@ export default function AdminPanel() {
                       <div style={{ display: 'flex', gap: 6, marginTop: 10, alignItems: 'center' }}>
                         <span className={`badge ${car.disponible ? 'badge-hibrido' : 'badge-gasolina'}`}>{car.disponible ? 'Disponible' : 'Vendido'}</span>
                         {car.destacado && <span className="badge badge-gasolina">★</span>}
-                        <button onClick={() => edit(car)} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border-steel)', color: 'white', borderRadius: 4, padding: '5px 10px', fontSize: '0.75rem', fontFamily: 'var(--font-display)', letterSpacing: 1, textTransform: 'uppercase' }}>Editar</button>
+                        <button onClick={() => edit(car)} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border-steel)', color: 'var(--text-primary)', borderRadius: 4, padding: '5px 10px', fontSize: '0.75rem', fontFamily: 'var(--font-display)', letterSpacing: 1, textTransform: 'uppercase' }}>Editar</button>
                         <button onClick={() => remove(car._id, `${car.marca} ${car.modelo}`)} style={{ background: 'rgba(214,40,40,0.1)', border: '1px solid rgba(214,40,40,0.3)', color: 'var(--red)', borderRadius: 4, padding: '5px 10px', fontSize: '0.75rem', fontFamily: 'var(--font-display)', letterSpacing: 1, textTransform: 'uppercase' }}>Eliminar</button>
                       </div>
                     </div>

@@ -14,6 +14,7 @@ import CarDetailPage from './pages/CarDetailPage';
 import AdminLogin from './pages/AdminLogin';
 import AdminPanel from './pages/AdminPanel';
 import WhatsAppButton from './components/WhatsAppButton';
+import MobileActionBar from './components/MobileActionBar';
 import './index.css';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -45,6 +46,7 @@ export default function App() {
               </Routes>
             </main>
             <Footer />
+            <MobileActionBar />
             <WhatsAppButton />
           </BrowserRouter>
         </AuthProvider>

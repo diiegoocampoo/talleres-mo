@@ -23,8 +23,8 @@ export default function AdminLogin() {
             <div style={{ color:'var(--text-muted)', fontSize:'0.85rem', marginTop:4 }}>Talleres Mecánicos M.O.</div>
           </div>
           <form onSubmit={submit} style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-lg)', padding:'32px 28px' }}>
-            <div className="form-group"><label className="form-label">Usuario</label><input className="form-input" value={username} onChange={e=>setUsername(e.target.value)} placeholder="admin" required /></div>
-            <div className="form-group"><label className="form-label">Contraseña</label><input type="password" className="form-input" value={password} onChange={e=>setPassword(e.target.value)} placeholder="••••••••" required /></div>
+            <div className="form-group"><label className="form-label" htmlFor="admin-user">Usuario</label><input id="admin-user" autoComplete="username" className="form-input" value={username} onChange={e=>setUsername(e.target.value)} placeholder="admin" required /></div>
+            <div className="form-group"><label className="form-label" htmlFor="admin-pass">Contraseña</label><input id="admin-pass" autoComplete="current-password" type="password" className="form-input" value={password} onChange={e=>setPassword(e.target.value)} placeholder="••••••••" required /></div>
             <button type="submit" className="btn btn-primary" disabled={loading} style={{ width:'100%', justifyContent:'center', marginTop:8, fontSize:'1rem', padding:14 }}>{loading?'Accediendo...':'Entrar →'}</button>
           </form>
           <div style={{ textAlign:'center', marginTop:20 }}><Link to="/" style={{ color:'var(--text-muted)', fontSize:'0.82rem', fontFamily:'var(--font-display)', letterSpacing:2, textTransform:'uppercase' }}>← Volver a la web</Link></div>

@@ -1,4 +1,8 @@
-const BASE = 'https://talleres-mo-backend.onrender.com/api';
+// En producción (build de Vercel) SIEMPRE se usa el backend de Render.
+// Solo en local (`npm run dev`) se usa el backend local, para no tocar datos reales al probar.
+const PROD_BASE = 'https://talleres-mo-backend.onrender.com/api';
+const BASE = import.meta.env.DEV ? (import.meta.env.VITE_DEV_API_URL || 'http://localhost:5000/api') : PROD_BASE;
+export const API_URL = BASE;
 export const API_BASE = BASE.replace('/api', '');
 const authFetch = (url, opts={}) => {
   const t = sessionStorage.getItem('adminToken');

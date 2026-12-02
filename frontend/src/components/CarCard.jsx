@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import LazyImage from './LazyImage';
 import { API_BASE } from '../services/api';
+import { IconGauge, IconBolt } from './Icons';
 const fuel = { gasolina:'Gasolina', diesel:'Diésel', hibrido:'Híbrido', electrico:'Eléctrico' };
 export default function CarCard({ car }) {
   const formatNum = (val) => {
@@ -14,31 +15,32 @@ export default function CarCard({ car }) {
   };
 
   return (
-    <Link to={`/catalogo/${car.slug || car._id}`} style={{ display: 'block' }}>
-      <div className="card" style={{ cursor: 'pointer' }}>
-        <div className="car-card-image" style={{ background: 'var(--bg-raised)', overflow: 'hidden', position: 'relative' }}>
-          {car.fotos?.[0] ? <LazyImage src={getImgUrl(car.fotos[0])} alt={`${car.marca} ${car.modelo}`} style={{ width: '100%', height: '100%' }} /> : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: '3rem', color: 'var(--text-muted)' }}>🚗</div>}
-          <div style={{ position: 'absolute', top: 10, right: 10 }}><span className={`badge ${car.disponible ? 'badge-hibrido' : 'badge-gasolina'}`}>{car.disponible ? 'Disponible' : 'Vendido'}</span></div>
-          {car.destacado && <div style={{ position: 'absolute', top: 10, left: 10 }}><span className="badge badge-gasolina">★ Destacado</span></div>}
+    <Link to={`/catalogo/${car.slug || car._id}`} className="car-card-link">
+      <article className="card car-card">
+        <div className="car-card-image">
+          {car.fotos?.[0] ? <LazyImage src={getImgUrl(car.fotos[0])} alt={`${car.marca} ${car.modelo}${car.año ? ` (${car.año})` : ''}`} style={{ width: '100%', height: '100%' }} /> : <div className="car-card-noimg" aria-hidden="true">🚗</div>}
+          <span className={`badge car-card-status ${car.disponible ? 'badge-hibrido' : 'badge-gasolina'}`}>{car.disponible ? 'Disponible' : 'Vendido'}</span>
+          {car.destacado && <span className="badge badge-gasolina car-card-featured">★ Destacado</span>}
         </div>
-        <div style={{ padding: '16px 18px 18px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-            <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.1rem', letterSpacing: 1, textTransform: 'uppercase' }}>{car.marca} {car.modelo}</div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', letterSpacing: 1 }}>{car.año}</div>
+        <div className="car-card-body">
+          <div className="car-card-head">
+            <div className="car-card-titles">
+              <h3 className="car-card-title">{car.marca} {car.modelo}</h3>
+              <div className="car-card-year">{car.año}</div>
             </div>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: '1.3rem', color: 'var(--red)' }}>{formatNum(car.precio)}€</div>
+            <div className="car-card-price">{formatNum(car.precio)} €</div>
           </div>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
+          <div className="car-card-badges">
             <span className={`badge badge-${car.combustible}`}>{fuel[car.combustible] || car.combustible}</span>
             <span className="badge badge-diesel">{car.cambio === 'automatico' ? 'Auto' : 'Manual'}</span>
           </div>
-          <div style={{ display: 'flex', gap: 16, fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-            <span>🛣 {formatNum(car.kilometros)} km</span>
-            {car.potencia && <span>⚡ {car.potencia} CV</span>}
+          <div className="car-card-specs">
+            <span><IconGauge />{formatNum(car.kilometros)} km</span>
+            {car.potencia && <span><IconBolt />{car.potencia} CV</span>}
           </div>
+          <div className="car-card-more">Ver detalles <span aria-hidden="true">→</span></div>
         </div>
-      </div>
+      </article>
     </Link>
   );
 }

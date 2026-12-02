@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { API_URL } from '../services/api';
 const AuthContext = createContext();
 export function AuthProvider({ children }) {
   const [admin, setAdmin] = useState(null);
@@ -7,7 +8,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const saved = sessionStorage.getItem('adminToken');
     if (saved) {
-      fetch(`https://talleres-mo-backend.onrender.com/api/auth/verify`, { headers: { Authorization: `Bearer ${saved}` } })
+      fetch(`${API_URL}/auth/verify`, { headers: { Authorization: `Bearer ${saved}` } })
         .then(r => r.json()).then(d => { if (d.valid) { setToken(saved); setAdmin(d.admin); } else sessionStorage.removeItem('adminToken'); })
         .catch(() => sessionStorage.removeItem('adminToken')).finally(() => setLoading(false));
     } else setLoading(false);
