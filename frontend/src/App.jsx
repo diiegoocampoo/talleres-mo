@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Taller from './pages/Taller';
 import ChapaPintura from './pages/ChapaPintura';
+import CitaChapa from './pages/CitaChapa';
 import Exportacion from './pages/Exportacion';
 import Catalogo from './pages/Catalogo';
 import CarDetailPage from './pages/CarDetailPage';
@@ -39,6 +40,7 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/taller" element={<Taller />} />
                 <Route path="/chapa-y-pintura" element={<ChapaPintura />} />
+                <Route path="/chapa-y-pintura/cita" element={<CitaChapa />} />
                 <Route path="/exportacion" element={<Exportacion />} />
                 <Route path="/catalogo" element={<Catalogo />} />
                 <Route path="/catalogo/:id" element={<CarDetailPage />} />

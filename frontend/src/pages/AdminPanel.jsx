@@ -3,7 +3,10 @@ import { Helmet } from 'react-helmet-async';
 import toast from 'react-hot-toast';
 import { getCars, createCar, updateCar, deleteCar, API_BASE, updateAdmin } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import AdminCitas from '../components/admin/AdminCitas';
 export default function AdminPanel() {
+  // Pestaña activa del panel: 'coches' (lo de siempre) o 'citas' (nuevo)
+  const [seccion, setSeccion] = useState('coches');
   const { admin, logout } = useAuth();
   const [cars, setCars] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -100,7 +103,7 @@ export default function AdminPanel() {
             <div className="admin-welcome" style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: 16 }}>Bienvenido, {admin?.username}</div>
             <div className="admin-actions">
               <button onClick={() => setShowSettings(!showSettings)} className="btn btn-ghost admin-btn">⚙ Ajustes</button>
-              <button onClick={editingId ? cancel : () => setShowForm(!showForm)} className="btn btn-primary admin-btn">{showForm ? '✕ Cancelar' : '+ Añadir coche'}</button>
+              <button onClick={() => { setSeccion('coches'); (editingId ? cancel : () => setShowForm(!showForm))(); }} className="btn btn-primary admin-btn">{showForm ? '✕ Cancelar' : '+ Añadir coche'}</button>
               <button onClick={logout} className="btn btn-ghost admin-btn">Salir</button>
             </div>
           </div>
@@ -117,6 +120,15 @@ export default function AdminPanel() {
             </form>
           )}
 
+          {/* PESTAÑAS: Coches | Citas */}
+          <div className="admin-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected={seccion === 'coches'} className={`admin-tab${seccion === 'coches' ? ' is-activa' : ''}`} onClick={() => setSeccion('coches')}>🚗 Coches</button>
+            <button type="button" role="tab" aria-selected={seccion === 'citas'} className={`admin-tab${seccion === 'citas' ? ' is-activa' : ''}`} onClick={() => setSeccion('citas')}>📅 Citas</button>
+          </div>
+
+          {seccion === 'citas' && <AdminCitas />}
+
+          {seccion === 'coches' && (<>
           {showForm && (
             <form onSubmit={submit} className="admin-form" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '32px 36px', marginBottom: 32 }}>
               <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.1rem', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 24, color: 'var(--red)' }}>
@@ -208,6 +220,7 @@ export default function AdminPanel() {
                   </div>
                 ))}
           </div>
+          </>)}
         </div>
       </div>
       <style>{`

@@ -8,7 +8,7 @@ import ServiceCard from '../components/ServiceCard';
 import { IconCalendar, IconPhone } from '../components/Icons';
 
 // Adónde lleva el botón "Pedir cita" de esta página
-const CITA_URL = 'https://wa.me/34669851778?text=' + encodeURIComponent('Hola, quiero pedir cita de valoración de chapa y pintura.');
+const CITA_URL = '/chapa-y-pintura/cita';
 
 // Para añadir fotos: guárdalas en frontend/public/img/ y pon image: '/img/nombre.jpg'
 const servicios = [

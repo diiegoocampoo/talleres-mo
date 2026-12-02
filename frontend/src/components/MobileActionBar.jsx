@@ -5,7 +5,19 @@ import { IconPhone, IconCalendar } from './Icons';
 // El botón flotante de WhatsApp queda a su derecha. No se muestra en /admin.
 export default function MobileActionBar() {
   const { pathname } = useLocation();
-  if (pathname.startsWith('/admin')) return null;
+  // En /admin y en el propio formulario de cita de chapa no se muestra
+  if (pathname.startsWith('/admin') || pathname === '/chapa-y-pintura/cita') return null;
+  if (pathname.startsWith('/chapa-y-pintura')) {
+    return (
+      <>
+        <div className="mobile-bar-spacer" aria-hidden="true" />
+        <div className="mobile-bar" role="region" aria-label="Contacto rápido">
+          <a href="tel:669851778" className="mobile-bar-btn mobile-bar-call"><IconPhone size={18} />Llamar</a>
+          <Link to="/chapa-y-pintura/cita" className="mobile-bar-btn mobile-bar-cita"><IconCalendar size={18} />Pedir cita</Link>
+        </div>
+      </>
+    );
+  }
   return (
     <>
       <div className="mobile-bar-spacer" aria-hidden="true" />
