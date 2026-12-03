@@ -15,6 +15,8 @@ import '../../citas.css';
 
 const DIAS_SEMANA = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 const ORDEN_SEMANA = [1, 2, 3, 4, 5, 6, 0]; // de lunes a domingo
+// Opciones de un desplegable incluyendo siempre el valor guardado actual
+const opciones = (lista, actual) => [...new Set([...lista, Number(actual)])].filter(n => Number.isFinite(n)).sort((a, b) => a - b);
 
 function EstadoBadge({ estado }) {
   const e = estadoInfo(estado);
@@ -292,19 +294,19 @@ function Horario() {
           <div className="form-group">
             <label className="form-label" htmlFor="ac-dur">Duración de cada cita</label>
             <select id="ac-dur" className="form-select" value={config.duracionMin} onChange={e => setConfig({ ...config, duracionMin: Number(e.target.value) })}>
-              {[15, 20, 30, 45, 60, 90, 120].map(m => <option key={m} value={m}>{m} minutos</option>)}
+              {opciones([15, 20, 30, 45, 60, 90, 120], config.duracionMin).map(m => <option key={m} value={m}>{m} minutos</option>)}
             </select>
           </div>
           <div className="form-group">
             <label className="form-label" htmlFor="ac-ant">Antelación mínima</label>
             <select id="ac-ant" className="form-select" value={config.antelacionMinHoras} onChange={e => setConfig({ ...config, antelacionMinHoras: Number(e.target.value) })}>
-              {[0, 1, 2, 4, 12, 24, 48].map(h => <option key={h} value={h}>{h === 0 ? 'Sin mínimo' : `${h} hora${h > 1 ? 's' : ''}`}</option>)}
+              {opciones([0, 1, 2, 4, 12, 24, 48], config.antelacionMinHoras).map(h => <option key={h} value={h}>{h === 0 ? 'Sin mínimo' : `${h} hora${h > 1 ? 's' : ''}`}</option>)}
             </select>
           </div>
           <div className="form-group">
             <label className="form-label" htmlFor="ac-max">Se puede reservar hasta</label>
-            <select id="ac-max" className="form-select" value={config.diasMaxAntelacion} onChange={e => setConfig({ ...config, diasMaxAntelacion: Number(e.target.value) })}>
-              {[7, 14, 21, 30, 45, 60, 90].map(d => <option key={d} value={d}>{d} días vista</option>)}
+            <select id="ac-max" className="form-select" value={Math.min(45, config.diasMaxAntelacion)} onChange={e => setConfig({ ...config, diasMaxAntelacion: Number(e.target.value) })}>
+              {opciones([7, 14, 21, 30, 45], Math.min(45, config.diasMaxAntelacion)).map(d => <option key={d} value={d}>{d} días vista</option>)}
             </select>
           </div>
         </div>

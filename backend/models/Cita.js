@@ -80,6 +80,8 @@ const CitaSchema = new mongoose.Schema(
     // --- DÍA Y HORA ---
     fecha: { type: String, required: true }, // "2026-03-15"
     hora: { type: String, required: true },  // "09:30"
+    // Minutos que dura esta cita (los que había configurados al reservarla)
+    duracionMin: { type: Number },
 
     // --- GESTIÓN DEL TALLER ---
     estado: { type: String, enum: ESTADOS, default: 'pendiente' },

@@ -103,7 +103,7 @@ export default function AdminPanel() {
             <div className="admin-welcome" style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: 16 }}>Bienvenido, {admin?.username}</div>
             <div className="admin-actions">
               <button onClick={() => setShowSettings(!showSettings)} className="btn btn-ghost admin-btn">⚙ Ajustes</button>
-              <button onClick={() => { setSeccion('coches'); (editingId ? cancel : () => setShowForm(!showForm))(); }} className="btn btn-primary admin-btn">{showForm ? '✕ Cancelar' : '+ Añadir coche'}</button>
+              <button onClick={() => { if (seccion !== 'coches') { setSeccion('coches'); setShowForm(true); return; } (editingId ? cancel : () => setShowForm(!showForm))(); }} className="btn btn-primary admin-btn">{showForm && seccion === 'coches' ? '✕ Cancelar' : '+ Añadir coche'}</button>
               <button onClick={logout} className="btn btn-ghost admin-btn">Salir</button>
             </div>
           </div>

@@ -60,7 +60,7 @@ export default function ChapaPintura() {
         <div className="container">
           <div className="section-label">Servicios</div>
           <h2 className="section-title">Qué hacemos</h2>
-          <div className="services-grid" style={{ marginTop: 32 }}>
+          <div className="services-grid" style={{ marginTop: 32, gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))' }}>
             {servicios.map((s, i) => <ServiceCard key={s.title} {...s} index={i} />)}
           </div>
         </div>

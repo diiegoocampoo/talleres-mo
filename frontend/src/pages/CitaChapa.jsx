@@ -26,7 +26,7 @@ const validarPaso = (paso, d) => {
   if (paso === 1) {
     if (d.nombre.trim().length < 2) e.nombre = 'Escribe tu nombre';
     if (!/^(?:\+34|0034)?[6789]\d{8}$/.test(d.telefono.replace(/\s+/g, ''))) e.telefono = 'Teléfono no válido (9 cifras)';
-    if (d.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) e.email = 'Email no válido';
+    if (d.email.trim() && !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(d.email.trim())) e.email = 'Email no válido';
     if (!/^[A-Z0-9]{4,12}$/.test(d.matricula.toUpperCase().replace(/[\s-]/g, ''))) e.matricula = 'Matrícula no válida';
     if (!d.marca.trim()) e.marca = 'Obligatorio';
     if (!d.modelo.trim()) e.modelo = 'Obligatorio';

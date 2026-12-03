@@ -56,8 +56,23 @@ const calcularDisponibilidad = async (desde, hasta) => {
   const ocupadas = await Cita.find({
     fecha: { $gte: desde, $lte: hasta },
     slotActivo: { $exists: true },
-  }).select('slotActivo').lean();
-  const ocupados = new Set(ocupadas.map((c) => c.slotActivo));
+  }).select('fecha hora duracionMin').lean();
+
+  // Agrupamos por día los tramos ocupados [inicio, fin) en minutos.
+  // Así, aunque el taller cambie la duración de las citas, no se ofrece
+  // ningún hueco que se solape con una cita ya reservada.
+  const ocupadosPorDia = {};
+  for (const c of ocupadas) {
+    const ini = horaAMinutos(c.hora);
+    const dur = Number(c.duracionMin) || Number(config.duracionMin) || 30;
+    (ocupadosPorDia[c.fecha] = ocupadosPorDia[c.fecha] || []).push([ini, ini + dur]);
+  }
+  const duracion = Number(config.duracionMin) || 30;
+  const seSolapa = (fecha, hora) => {
+    const ini = horaAMinutos(hora);
+    const fin = ini + duracion;
+    return (ocupadosPorDia[fecha] || []).some(([a, b]) => ini < b && a < fin);
+  };
 
   const dias = [];
   for (let fecha = desde; fecha <= hasta; fecha = sumarDias(fecha, 1)) {
@@ -69,7 +84,7 @@ const calcularDisponibilidad = async (desde, hasta) => {
     const posibles = generarHuecos(config, fecha);
     const abierto = posibles.length > 0 && !esDiaBloqueado(config, fecha);
     const huecos = posibles.filter(
-      (hora) => momento(fecha, hora) >= minimo && !ocupados.has(`${fecha} ${hora}`)
+      (hora) => momento(fecha, hora) >= minimo && !seSolapa(fecha, hora)
     );
     dias.push({ fecha, abierto, huecos });
   }
@@ -161,6 +176,9 @@ const citasLimiter = rateLimit({
   max: 5,
   keyGenerator: ipCliente,
   skip: esPruebaLocal,
+  // Solo cuentan los envíos que salen bien: un cliente que se equivoca
+  // al rellenar o que pilla un hueco recién ocupado no se queda bloqueado
+  skipFailedRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Has enviado demasiadas solicitudes. Inténtalo dentro de una hora o llámanos al 669 85 17 78.' },
@@ -221,13 +239,13 @@ const antispam = (req, res, next) => {
   }
 
   // Campo "t": momento en el que se abrió el formulario (milisegundos).
-  // Menos de 3 segundos = demasiado rápido para una persona. Más de 2 horas = formulario caducado.
+  // Menos de 3 segundos = demasiado rápido para una persona. Más de 12 horas = formulario caducado.
   const t = Number(req.body.t);
   const transcurrido = Date.now() - t;
   if (!req.body.t || !Number.isFinite(t) || transcurrido < 3000) {
     return res.status(400).json({ error: 'Envío demasiado rápido. Revisa los datos y vuelve a intentarlo.' });
   }
-  if (transcurrido > 2 * 60 * 60 * 1000) {
+  if (transcurrido > 12 * 60 * 60 * 1000) {
     return res.status(400).json({ error: 'El formulario ha caducado. Recarga la página y vuelve a intentarlo.' });
   }
   next();
@@ -292,7 +310,7 @@ router.post('/', citasLimiter, recibirFotos, antispam, validarCita, revisarError
 
   try {
     // 1) ¿El hueco sigue libre ahora mismo?
-    const { dias } = await calcularDisponibilidad(fecha, fecha);
+    const { config, dias } = await calcularDisponibilidad(fecha, fecha);
     if (!dias[0] || !dias[0].huecos.includes(hora)) {
       const ocupado = await Cita.exists({ slotActivo: `${fecha} ${hora}` });
       if (ocupado) {
@@ -323,6 +341,7 @@ router.post('/', citasLimiter, recibirFotos, antispam, validarCita, revisarError
       fotos,
       fecha,
       hora,
+      duracionMin: config.duracionMin,
       estado: 'pendiente',
       slotActivo: `${fecha} ${hora}`,
       ip: ipCliente(req),
@@ -507,8 +526,10 @@ router.get('/', protect, async (req, res) => {
       fin = fecha;
     } else {
       inicio = desde || hoy;
+      if (!esFechaValida(inicio) || (hasta !== undefined && !esFechaValida(hasta))) {
+        return res.status(400).json({ error: 'Fechas no válidas' });
+      }
       fin = hasta || sumarDias(inicio, 30);
-      if (!esFechaValida(inicio) || !esFechaValida(fin)) return res.status(400).json({ error: 'Fechas no válidas' });
       if (fin < inicio) return res.status(400).json({ error: '"hasta" no puede ser anterior a "desde"' });
       if (diasEntre(inicio, fin) > 366) return res.status(400).json({ error: 'El rango máximo es de un año' });
     }
