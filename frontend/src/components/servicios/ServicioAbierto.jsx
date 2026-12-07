@@ -215,7 +215,7 @@ export default function ServicioAbierto({ servicio, origen, reducida, onCerrada,
               </p>
             )}
             <button type="button" className="btn btn-primary btn-lg btn-block" onClick={() => cerrar('tarjeta', () => onAccion(servicio))}>
-              {(boton.icono ?? 'cita') === 'cita' && <IconCalendar size={18} />}{boton.texto}
+              {(boton.icono === undefined ? 'cita' : boton.icono) === 'cita' && <IconCalendar size={18} />}{boton.texto}
             </button>
             {nota && <p className="sv-dlg-nota">{nota}</p>}
           </div>

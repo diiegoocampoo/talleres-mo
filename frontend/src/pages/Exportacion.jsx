@@ -1,10 +1,14 @@
 import { Helmet } from 'react-helmet-async';
 import { useForm } from 'react-hook-form';
-import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { sendOrder } from '../services/api';
-import ServiceCard from '../components/ServiceCard';
+import ServiciosHero from '../components/servicios/ServiciosHero';
+import ServiciosCarrusel from '../components/servicios/ServiciosCarrusel';
+import { useReveal, fondoCss } from '../components/servicios/hooks';
+import { cabecera, seccionServicios, fondoPedido, accionServicio, servicios } from '../data/exportacion';
+import '../servicios.css';
 const PAISES = ['España', 'Portugal', 'Francia', 'Alemania', 'Italia', 'Marruecos', 'Senegal', 'Guinea', 'Costa de Marfil', 'Nigeria', 'Angola', 'Sudáfrica', 'Otro'];
 export default function Exportacion() {
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm();
@@ -16,39 +20,32 @@ export default function Exportacion() {
       if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
     }
   }, [hash]);
+  const navigate = useNavigate();
+  const serviciosRef = useRef(null);
+  useReveal(serviciosRef);
+
+  // Botón de la vista ampliada: otra página si el servicio la indica;
+  // si no, baja al formulario "Solicitar mi coche" (que no cambia)
+  const accion = (servicio) => {
+    if (servicio.accion?.to) { navigate(servicio.accion.to); return; }
+    document.getElementById('ped-nombre')?.focus({ preventScroll: true });
+    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('pedido')?.scrollIntoView({ behavior: suave ? 'smooth' : 'auto' });
+  };
+
   const onSubmit = async (data) => { try { await sendOrder(data); toast.success('¡Pedido enviado!'); reset(); } catch (e) { toast.error(e.message || 'Error al enviar'); } };
   return (
     <>
       <Helmet><title>Exportación — Talleres Mecánicos M.O.</title></Helmet>
-      <section className="page-hero">
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(ellipse 50% 80% at 80% 50%,rgba(247,183,49,0.07),transparent 60%)', pointerEvents: 'none' }} />
-        <div className="container">
-          <div className="section-label section-label-yellow">Internacional</div>
-          <h1 className="section-title animate-fadeInUp">Exportación<br />de Vehículos</h1>
-          <p className="section-desc animate-fadeInUp delay-1">Venta y exportación internacional desde Cantabria.</p>
-          <div className="hero-actions animate-fadeInUp delay-2">
-            <Link to="/catalogo" className="btn btn-primary">Ver catálogo</Link>
-            <Link to="/exportacion/ruta" className="btn btn-ghost">Solicitar bajo pedido</Link>
-          </div>
+      <ServiciosHero {...cabecera} />
+      <section ref={serviciosRef} className="sv-servicios" style={{ '--sv-fondo': fondoCss(seccionServicios.fondo) }} aria-labelledby="servicios-titulo">
+        <div className="container" data-reveal>
+          <h2 id="servicios-titulo" className="sv-servicios-titulo">{seccionServicios.titulo}</h2>
+          <p className="sv-servicios-intro">{seccionServicios.intro}</p>
         </div>
+        <ServiciosCarrusel servicios={servicios} accion={accionServicio} onAccion={accion} etiqueta="Servicios de exportación" />
       </section>
-      <section className="section" style={{ background: 'var(--bg-base)' }}>
-        <div className="container">
-          <div className="section-label">Qué ofrecemos</div>
-          <h2 className="section-title" style={{ marginBottom: 'clamp(24px, 4vw, 40px)' }}>Nuestros Servicios</h2>
-          <div className="services-grid">
-            {[
-              { icon: '🚗', title: 'Coches para exportar', image: '/img/coches.jpg', desc: 'Vehículos preparados y documentados para exportación inmediata.' },
-              { icon: '🔍', title: 'Búsqueda personalizada', image: '/img/evaluacion.jpg', desc: 'Dinos qué quieres y nosotros lo buscamos por ti.' },
-              { icon: '🚢', title: 'Transporte internacional', image: '/img/aexportar.jpg', desc: 'Gestionamos el envío hasta el destino final.' },
-              { icon: '📄', title: 'Gestión documentación', image: '/img/asesoria.jpg', desc: 'Trámites de exportación y homologación sin complicaciones.' },
-            ].map((s, i) => (
-              <ServiceCard key={s.title} icon={s.icon} title={s.title} description={s.desc} image={s.image} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="pedido" className="section" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)' }}>
+      <section id="pedido" className="section sv-fondo-suave" style={{ '--sv-fondo': fondoCss(fondoPedido) }}>
         <div className="container" style={{ maxWidth: 820 }}>
           <div className="section-label section-label-yellow">Bajo pedido</div>
           <h2 className="section-title">Solicitar mi Coche</h2>
