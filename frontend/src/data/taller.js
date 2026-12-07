@@ -15,6 +15,17 @@ export const cabecera = {
   titulo: ['Taller', 'mecánico'],
   frase: 'Mantenimiento, averías y revisiones para coches de todas las marcas.',
   foto: { webp: '/img/taller-hero.webp', original: '/hero-bg.png' },
+  // Botones de la cabecera. `href` = ancla, teléfono o web; `to` = página de la web.
+  acciones: [
+    { texto: 'Pedir cita', href: '#cita', icono: 'cita' },
+    { texto: `Llamar al ${telefono.visible}`, href: telefono.enlace, icono: 'telefono', estilo: 'claro' },
+  ],
+};
+
+// Botón de la vista ampliada de cada servicio
+export const accionServicio = {
+  texto: 'Pedir cita',
+  nota: (servicio) => `Te llevamos al formulario con «${servicio.titulo}» ya elegido.`,
 };
 
 export const seccionServicios = {

@@ -46,7 +46,8 @@
 .sv-hero-title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(4.4rem, 22vw, 11.5rem);
+  /* Grande, pero limitado por la línea más larga (--sv-letras, ver ServiciosHero) */
+  font-size: clamp(2.6rem, min(22vw, calc((min(100vw, 1240px) - 2 * var(--gutter)) / (var(--sv-letras, 8) * 0.5))), 11.5rem);
   line-height: 0.84;
   letter-spacing: -0.005em;
   text-transform: uppercase;
@@ -378,11 +379,16 @@
 .sv-grid {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--sv-cols, 4), 1fr);
   gap: 20px;
   max-width: 1240px;
   margin: 40px auto 0;
   padding: 0 var(--gutter)
+}
+
+/* Con 3 columnas o menos las tarjetas serían muy altas: se hacen cuadradas */
+.sv-grid .sv-card {
+  aspect-ratio: var(--sv-ratio, 4 / 5)
 }
 
 /* ---------- Vista ampliada ---------- */
@@ -662,15 +668,15 @@
   translate: 0 0
 }
 
-/* ---------- Fondo casi imperceptible bajo el formulario de cita ---------- */
-.sv-cita {
+/* ---------- Fondo casi imperceptible (formularios y secciones secundarias) ---------- */
+.sv-fondo-suave {
   position: relative;
   isolation: isolate;
   background: var(--bg-surface);
   border-top: 1px solid var(--border)
 }
 
-.sv-cita::before {
+.sv-fondo-suave::before {
   content: '';
   position: absolute;
   inset: 0;

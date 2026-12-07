@@ -5,9 +5,14 @@ import { useMediaQuery, useReducedMotion } from './hooks';
 
 const COPIAS = 3; // el carrusel pinta la lista 3 veces para el bucle infinito
 
+// Columnas de la cuadrícula de escritorio para que las filas queden completas
+// (4 servicios → 4; 6 → 3; 8 → 4)
+const columnas = (n) => (n <= 4 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 4);
+
 // Servicios en carrusel circular (móvil y tablet) o en cuadrícula (escritorio).
 // Al pulsar una tarjeta se abre su vista ampliada (ServicioAbierto).
-export default function ServiciosCarrusel({ servicios, onPedirCita, etiqueta = 'Servicios' }) {
+// accion / onAccion: botón principal de la vista ampliada y qué hace al pulsarlo.
+export default function ServiciosCarrusel({ servicios, accion, onAccion, etiqueta = 'Servicios' }) {
   const escritorio = useMediaQuery('(min-width: 1024px)');
   const reducida = useReducedMotion();
   const [abierto, setAbierto] = useState(null); // { servicio, el }
@@ -30,7 +35,7 @@ export default function ServiciosCarrusel({ servicios, onPedirCita, etiqueta = '
   return (
     <>
       {escritorio ? (
-        <ul className="sv-grid" aria-label={etiqueta}>
+        <ul className="sv-grid" aria-label={etiqueta} style={{ '--sv-cols': columnas(servicios.length), '--sv-ratio': columnas(servicios.length) < 4 ? '1 / 1' : '4 / 5' }}>
           {servicios.map((s, i) => (
             <li key={s.titulo} data-reveal style={{ '--reveal-i': i }}>
               <ServicioCard
@@ -49,7 +54,8 @@ export default function ServiciosCarrusel({ servicios, onPedirCita, etiqueta = '
           origen={origen}
           reducida={reducida}
           onCerrada={onCerrada}
-          onPedirCita={onPedirCita}
+          accion={accion}
+          onAccion={onAccion}
         />
       )}
     </>

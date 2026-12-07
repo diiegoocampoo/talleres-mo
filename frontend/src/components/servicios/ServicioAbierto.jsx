@@ -40,7 +40,11 @@ const tarjetaVisible = (el) => {
   return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
 };
 
-export default function ServicioAbierto({ servicio, origen, reducida, onCerrada, onPedirCita }) {
+// `accion`: botón principal de la vista ({ texto, icono, nota(servicio) }).
+// Un servicio puede cambiarlo con su propio `accion` en el archivo de datos.
+export default function ServicioAbierto({ servicio, origen, reducida, onCerrada, accion, onAccion }) {
+  const boton = { ...accion, ...servicio.accion };
+  const nota = typeof boton.nota === 'function' ? boton.nota(servicio) : boton.nota;
   const dlgRef = useRef(null);
   const panelRef = useRef(null);
   const mediaRef = useRef(null);
@@ -204,14 +208,16 @@ export default function ServicioAbierto({ servicio, origen, reducida, onCerrada,
             <ul className="sv-dlg-lista">
               {servicio.incluye.map((x) => <li key={x}>{x}</li>)}
             </ul>
-            <p className="sv-dlg-tiempo">
-              <IconClock size={18} />
-              <span><strong>Tiempo aproximado:</strong> {servicio.tiempo}</span>
-            </p>
-            <button type="button" className="btn btn-primary btn-lg btn-block" onClick={() => cerrar('tarjeta', () => onPedirCita(servicio))}>
-              <IconCalendar size={18} />Pedir cita
+            {servicio.tiempo && (
+              <p className="sv-dlg-tiempo">
+                <IconClock size={18} />
+                <span><strong>Tiempo aproximado:</strong> {servicio.tiempo}</span>
+              </p>
+            )}
+            <button type="button" className="btn btn-primary btn-lg btn-block" onClick={() => cerrar('tarjeta', () => onAccion(servicio))}>
+              {(boton.icono ?? 'cita') === 'cita' && <IconCalendar size={18} />}{boton.texto}
             </button>
-            <p className="sv-dlg-nota">Te llevamos al formulario con «{servicio.titulo}» ya elegido.</p>
+            {nota && <p className="sv-dlg-nota">{nota}</p>}
           </div>
         </div>
       </div>

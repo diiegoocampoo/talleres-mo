@@ -1,11 +1,25 @@
+import { Link } from 'react-router-dom';
 import Foto from './Foto';
 import { IconCalendar, IconPhone } from '../Icons';
 
+const ICONOS = { cita: IconCalendar, telefono: IconPhone };
+
+// Botón de la cabecera: `to` = ruta interna, `href` = ancla, teléfono o web
+function Accion({ texto, to, href, icono, estilo = 'primario' }) {
+  const Icono = ICONOS[icono];
+  const className = `btn btn-lg ${estilo === 'claro' ? 'sv-btn-light' : 'btn-primary'}`;
+  const contenido = <>{Icono && <Icono size={18} />}{texto}</>;
+  return to
+    ? <Link to={to} className={className}>{contenido}</Link>
+    : <a href={href} className={className}>{contenido}</a>;
+}
+
 // Cabecera a pantalla completa con foto oscurecida.
-// `citaHref` es el ancla o ruta del formulario de cita de la página.
-export default function ServiciosHero({ titulo, frase, foto, telefono, citaHref }) {
+// El tamaño del título se ajusta a su línea más larga para que nunca se salga.
+export default function ServiciosHero({ titulo, frase, foto, acciones = [] }) {
+  const letras = Math.max(...titulo.map((l) => l.length));
   return (
-    <section className="sv-hero">
+    <section className="sv-hero" style={{ '--sv-letras': letras }}>
       <Foto foto={foto} className="sv-hero-foto" prioridad />
       <div className="sv-hero-shade" aria-hidden="true" />
       <div className="container sv-hero-inner">
@@ -16,8 +30,7 @@ export default function ServiciosHero({ titulo, frase, foto, telefono, citaHref 
         </h1>
         <p className="sv-hero-frase">{frase}</p>
         <div className="sv-hero-actions">
-          <a href={citaHref} className="btn btn-primary btn-lg"><IconCalendar size={18} />Pedir cita</a>
-          <a href={telefono.enlace} className="btn btn-lg sv-btn-light"><IconPhone size={18} />Llamar al {telefono.visible}</a>
+          {acciones.map((a) => <Accion key={a.texto} {...a} />)}
         </div>
       </div>
     </section>

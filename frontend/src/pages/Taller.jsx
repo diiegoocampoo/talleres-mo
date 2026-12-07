@@ -9,7 +9,7 @@ import { sendAppointment } from '../services/api';
 import ServiciosHero from '../components/servicios/ServiciosHero';
 import ServiciosCarrusel from '../components/servicios/ServiciosCarrusel';
 import { useReveal, fondoCss } from '../components/servicios/hooks';
-import { cabecera, seccionServicios, fondoCita, servicios, telefono } from '../data/taller';
+import { cabecera, seccionServicios, fondoCita, servicios, accionServicio } from '../data/taller';
 import '../servicios.css';
 
 // Los títulos de los servicios son también las opciones del formulario de cita
@@ -52,15 +52,15 @@ export default function Taller() {
   return (
     <>
       <Helmet><title>Taller — Talleres Mecánicos M.O.</title></Helmet>
-      <ServiciosHero {...cabecera} telefono={telefono} citaHref="#cita" />
+      <ServiciosHero {...cabecera} />
       <section ref={serviciosRef} className="sv-servicios" style={{ '--sv-fondo': fondoCss(seccionServicios.fondo) }} aria-labelledby="servicios-titulo">
         <div className="container" data-reveal>
           <h2 id="servicios-titulo" className="sv-servicios-titulo">{seccionServicios.titulo}</h2>
           <p className="sv-servicios-intro">{seccionServicios.intro}</p>
         </div>
-        <ServiciosCarrusel servicios={servicios} onPedirCita={pedirCita} etiqueta="Servicios del taller" />
+        <ServiciosCarrusel servicios={servicios} accion={accionServicio} onAccion={pedirCita} etiqueta="Servicios del taller" />
       </section>
-      <section id="cita" className="section sv-cita" style={{ '--sv-fondo': fondoCss(fondoCita) }}>
+      <section id="cita" className="section sv-fondo-suave" style={{ '--sv-fondo': fondoCss(fondoCita) }}>
         <div className="container" style={{ maxWidth: 780 }}>
           <div className="section-label">Reserva online</div>
           <h2 className="section-title">Pedir Cita</h2>
