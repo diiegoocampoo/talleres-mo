@@ -1,0 +1,699 @@
+/* =========================================================
+   PÁGINAS DE SERVICIOS (Taller; después Chapa y Pintura y Exportación)
+   Cabecera con foto, tarjetas que se abren y carrusel circular.
+   Componentes en src/components/servicios/
+   ========================================================= */
+
+/* ---------- Cabecera a pantalla completa ---------- */
+.sv-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100svh - var(--nav-h));
+  padding: 96px 0 clamp(40px, 7vh, 88px);
+  background: #0e0f12;
+  color: #fff
+}
+
+.sv-hero-foto,
+.sv-hero-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2
+}
+
+.sv-hero-foto img {
+  animation: sv-hero-zoom 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both
+}
+
+.sv-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 10, 0.5) 0%, rgba(8, 8, 10, 0.12) 26%, rgba(8, 8, 10, 0.55) 58%, rgba(8, 8, 10, 0.95) 100%)
+}
+
+.sv-hero-inner {
+  width: 100%
+}
+
+.sv-hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.4rem, 22vw, 11.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  margin: 0
+}
+
+.sv-hero-title span {
+  display: block;
+  animation: sv-subir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both
+}
+
+.sv-hero-title span:nth-child(2) {
+  animation-delay: 0.08s
+}
+
+.sv-hero-frase {
+  max-width: 34ch;
+  margin-top: 20px;
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+  animation: sv-subir 0.9s 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both
+}
+
+.sv-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  animation: sv-subir 0.9s 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both
+}
+
+.sv-btn-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px)
+}
+
+.sv-btn-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.6)
+}
+
+@keyframes sv-hero-zoom {
+  from { transform: scale(1.08) }
+  to { transform: none }
+}
+
+@keyframes sv-subir {
+  from { opacity: 0; transform: translateY(24px) }
+  to { opacity: 1; transform: none }
+}
+
+@media (max-width: 768px) {
+  .sv-hero {
+    /* La barra fija inferior queda encima de la foto, no del texto */
+    padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px) + 28px)
+  }
+
+  .sv-hero-actions .btn {
+    flex: 1 1 100%
+  }
+}
+
+@media (min-width: 1024px) {
+  .sv-hero-shade {
+    background:
+      linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0.35) 45%, rgba(8, 8, 10, 0) 70%),
+      linear-gradient(180deg, rgba(8, 8, 10, 0.45) 0%, rgba(8, 8, 10, 0) 30%, rgba(8, 8, 10, 0.5) 70%, rgba(8, 8, 10, 0.9) 100%)
+  }
+}
+
+/* ---------- Sección de servicios (siempre oscura, con foto desenfocada) ---------- */
+.sv-servicios {
+  --focus: #f7b731;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--section-y) 0 calc(var(--section-y) * 0.8);
+  background: #15161b;
+  color: #fff
+}
+
+.sv-servicios::before,
+.sv-servicios::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1
+}
+
+.sv-servicios::before {
+  background: var(--sv-fondo) center / cover no-repeat;
+  filter: blur(22px) saturate(0.5);
+  transform: scale(1.15);
+  opacity: 0.55
+}
+
+.sv-servicios::after {
+  background: linear-gradient(180deg, #15161b 0%, rgba(21, 22, 27, 0.8) 28%, rgba(21, 22, 27, 0.86) 72%, #15161b 100%)
+}
+
+.sv-servicios-titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-2xl);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0
+}
+
+.sv-servicios-intro {
+  margin-top: 12px;
+  max-width: 44ch;
+  font-size: var(--fs-md);
+  color: rgba(255, 255, 255, 0.72)
+}
+
+/* ---------- Tarjeta ---------- */
+.sv-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #24252c;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  container-type: inline-size;
+  /* Sin transiciones propias: con "reducir movimiento" la regla global de index.css
+     convertiría el cambio de visibility en una transición y el foco no volvería */
+  transition: none
+}
+
+.sv-card:focus-visible {
+  border-radius: 14px;
+  outline-offset: 4px
+}
+
+.sv-card.is-abierta {
+  visibility: hidden
+}
+
+.sv-card-foto,
+.sv-card-foto img,
+.sv-card-shade,
+.sv-card-dim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%
+}
+
+.sv-card-foto img {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1)
+}
+
+.sv-card-shade {
+  background: linear-gradient(0deg, rgba(6, 6, 8, 0.94) 0%, rgba(6, 6, 8, 0.6) 30%, rgba(6, 6, 8, 0) 62%)
+}
+
+.sv-card-dim {
+  background: #050506;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2
+}
+
+.sv-card-title {
+  position: absolute;
+  left: 18px;
+  right: 58px;
+  bottom: 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 10.8cqi, 2.4rem); /* proporcional al ancho de la tarjeta */
+  line-height: 0.92;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-wrap: balance
+}
+
+.sv-card-mas {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff
+}
+
+/* Franja roja: tarjeta del centro (carrusel) o señalada (escritorio) */
+.sv-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 3
+}
+
+.sv-card.is-centro::after {
+  transform: scaleX(1)
+}
+
+@media (hover: hover) {
+  .sv-card:hover .sv-card-foto img {
+    transform: scale(1.05)
+  }
+
+  .sv-grid .sv-card:hover::after {
+    transform: scaleX(1)
+  }
+}
+
+.sv-grid .sv-card:focus-visible::after {
+  transform: scaleX(1)
+}
+
+/* Hueco para fotos que faltan */
+.sv-foto-pendiente {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(135deg, #26272e 0 14px, #2d2e36 14px 28px);
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase
+}
+
+.sv-foto-pendiente span {
+  padding: 6px 12px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 6px
+}
+
+/* ---------- Carrusel circular (móvil y tablet) ---------- */
+.sv-carrusel {
+  --card-w: min(66vw, 300px);
+  --slide: calc(var(--card-w) * 0.74);
+  margin-top: 12px
+}
+
+.sv-carrusel-pista {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 28px calc(50% - var(--slide) / 2) 30px
+}
+
+.sv-carrusel-pista::-webkit-scrollbar {
+  display: none
+}
+
+.sv-slide {
+  flex: 0 0 var(--slide);
+  min-width: 0; /* sin esto la ranura crecería al ancho de la tarjeta y no se solaparían */
+  display: flex;
+  justify-content: center;
+  scroll-snap-align: center
+}
+
+.sv-slide .sv-card {
+  flex: 0 0 var(--card-w);
+  will-change: transform
+}
+
+.sv-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 2px
+}
+
+.sv-punto {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none
+}
+
+.sv-punto::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s
+}
+
+.sv-punto.is-activo::before {
+  width: 22px;
+  background: var(--red)
+}
+
+@media (min-width: 768px) {
+  .sv-carrusel {
+    --card-w: min(34vw, 330px)
+  }
+}
+
+/* ---------- Cuadrícula (escritorio) ---------- */
+.sv-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1240px;
+  margin: 40px auto 0;
+  padding: 0 var(--gutter)
+}
+
+/* ---------- Vista ampliada ---------- */
+.sv-dlg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  color: #fff
+}
+
+.sv-dlg::backdrop {
+  background: transparent
+}
+
+.sv-dlg-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 6, 8, 0.76)
+}
+
+.sv-dlg-panel {
+  --focus: #f7b731;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: max(24px, 5svh);
+  display: flex;
+  flex-direction: column;
+  background: #1b1c22;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.5);
+  transform-origin: 0 0
+}
+
+.sv-dlg-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain
+}
+
+.sv-dlg-media {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  touch-action: none
+}
+
+.sv-dlg-media::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--red)
+}
+
+.sv-dlg-foto,
+.sv-dlg-foto img,
+.sv-dlg-media .sv-card-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%
+}
+
+.sv-dlg-foto img {
+  object-fit: cover
+}
+
+.sv-dlg-asa {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 5px;
+  margin-left: -22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4)
+}
+
+.sv-dlg-title {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.7rem, 12vw, 4.4rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  text-wrap: balance
+}
+
+.sv-dlg-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(10, 10, 12, 0.6);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px)
+}
+
+.sv-dlg-cerrar:focus-visible {
+  border-radius: 50%
+}
+
+.sv-dlg-body {
+  padding: 22px 22px calc(28px + env(safe-area-inset-bottom, 0px))
+}
+
+.sv-dlg-resumen {
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88)
+}
+
+.sv-dlg-sub {
+  margin: 24px 0 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-transform: uppercase
+}
+
+.sv-dlg-lista {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82)
+}
+
+.sv-dlg-lista li {
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.45
+}
+
+.sv-dlg-lista li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--steel-light)
+}
+
+.sv-dlg-tiempo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 22px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.45
+}
+
+.sv-dlg-tiempo svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--steel-light)
+}
+
+.sv-dlg-tiempo strong {
+  color: #fff;
+  font-weight: 600
+}
+
+.sv-dlg-nota {
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6)
+}
+
+@media (min-width: 768px) {
+  .sv-dlg-panel {
+    inset: 0;
+    width: min(800px, 92vw);
+    height: fit-content;
+    max-height: 90vh;
+    margin: auto;
+    border-radius: 16px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6)
+  }
+
+  .sv-dlg-scroll {
+    max-height: 90vh
+  }
+
+  .sv-dlg-media {
+    aspect-ratio: 16 / 8;
+    touch-action: auto
+  }
+
+  .sv-dlg-asa {
+    display: none
+  }
+
+  .sv-dlg-body {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    column-gap: 36px;
+    padding: 28px 32px 32px
+  }
+
+  .sv-dlg-resumen,
+  .sv-dlg-sub,
+  .sv-dlg-lista {
+    grid-column: 1
+  }
+
+  .sv-dlg-resumen {
+    margin-top: 0
+  }
+
+  .sv-dlg-tiempo,
+  .sv-dlg-body > .btn,
+  .sv-dlg-nota {
+    grid-column: 2
+  }
+
+  .sv-dlg-tiempo {
+    grid-row: 1 / span 2;
+    margin: 0 0 16px;
+    align-self: start
+  }
+
+  .sv-dlg-body > .btn {
+    grid-row: 3;
+    align-self: end
+  }
+
+  .sv-dlg-nota {
+    grid-row: 4
+  }
+}
+
+/* ---------- Entrada suave al hacer scroll (ver useReveal) ---------- */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--reveal-i, 0) * 70ms)
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0
+}
+
+/* ---------- Fondo casi imperceptible bajo el formulario de cita ---------- */
+.sv-cita {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border)
+}
+
+.sv-cita::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sv-fondo) center / cover no-repeat;
+  filter: grayscale(1);
+  opacity: 0.045
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-hero-foto img,
+  .sv-hero-title span,
+  .sv-hero-frase,
+  .sv-hero-actions {
+    animation: none
+  }
+
+  .sv-slide .sv-card {
+    will-change: auto
+  }
+}
+
+/* El título recibe el foco al abrir (para lectores de pantalla); no es interactivo */
+.sv-dlg-title:focus {
+  outline: none
+}
