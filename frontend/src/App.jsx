@@ -8,12 +8,15 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Taller from './pages/Taller';
+import ChapaPintura from './pages/ChapaPintura';
+import CitaChapa from './pages/CitaChapa';
 import Exportacion from './pages/Exportacion';
 import Catalogo from './pages/Catalogo';
 import CarDetailPage from './pages/CarDetailPage';
 import AdminLogin from './pages/AdminLogin';
 import AdminPanel from './pages/AdminPanel';
 import WhatsAppButton from './components/WhatsAppButton';
+import MobileActionBar from './components/MobileActionBar';
 import './index.css';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -36,6 +39,8 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/taller" element={<Taller />} />
+                <Route path="/chapa-y-pintura" element={<ChapaPintura />} />
+                <Route path="/chapa-y-pintura/cita" element={<CitaChapa />} />
                 <Route path="/exportacion" element={<Exportacion />} />
                 <Route path="/catalogo" element={<Catalogo />} />
                 <Route path="/catalogo/:id" element={<CarDetailPage />} />
@@ -45,6 +50,7 @@ export default function App() {
               </Routes>
             </main>
             <Footer />
+            <MobileActionBar />
             <WhatsAppButton />
           </BrowserRouter>
         </AuthProvider>

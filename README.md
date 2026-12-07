@@ -110,8 +110,23 @@ Con eso ya puedes entrar en `http://localhost:5173/admin`.
 - Previsualización de fotos antes de subirlas desde el panel admin
 - SEO dinámico por coche (meta tags distintas para cada ficha)
 - Rate limiting para evitar spam (máx. 5 citas / 3 pedidos por IP y hora)
-- Las fotos se guardan directamente en el servidor, sin depender de servicios externos como Cloudinary
+- Fotos del catálogo en Cloudinary (carpeta `cars`)
+- Sección Chapa y Pintura (`/chapa-y-pintura`) con citas de valoración online
 
-## Notas
+## Citas de Chapa y Pintura
 
-Las fotos se guardan en `backend/uploads/cars/`. Al desplegar hay que asegurarse de que esa carpeta persista entre despliegues.
+- Formulario público: `/chapa-y-pintura/cita` (datos, daño, seguro, hasta 3 fotos, día y hora libres).
+- Admin: pestaña **Citas** en el panel (agenda por día, detalle con fotos, estados, notas, horario, duración y días bloqueados).
+- Backend: `routes/citas.js` (`/api/citas`), modelos `Cita` (colección `citas`) y `CitaConfig` (colección `citaconfigs`).
+- Fotos de las citas en Cloudinary, carpeta `citas`.
+- No se pueden reservar dos citas en el mismo hueco (índice único en MongoDB + comprobación de solapes).
+- Antispam: límite por IP, campo trampa oculto y tiempo mínimo de rellenado.
+- Emails de citas: preparados en `utils/citasMailer.js` con Resend, **desactivados** hasta poner `CITAS_EMAIL_ENABLED=true` (+ `RESEND_API_KEY`, `CITAS_EMAIL_FROM`, `CITAS_EMAIL_TALLER`).
+
+## Pruebas en local
+
+- En local (`npm run dev`) el frontend usa el backend local `http://localhost:5000/api`. En producción (build de Vercel) siempre usa el de Render.
+- Usa una base de datos de pruebas en `MONGODB_URI`, nunca la real.
+- `node backend/scripts/test-citas-logic.js` → prueba las fechas y huecos (no necesita servidor).
+- `SMOKE_USER=... SMOKE_PASS=... node backend/scripts/smoke-test.js` → prueba completa contra el backend LOCAL (se niega a ejecutarse contra producción). Sube 2 fotos de prueba a Cloudinary e imprime sus nombres para borrarlas.
+- Si `npm run dev` da `EPERM ... node_modules\.vite\deps` (bloqueo de OneDrive), borra la carpeta `frontend/node_modules/.vite` y vuelve a arrancar.

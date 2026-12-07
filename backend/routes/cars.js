@@ -197,13 +197,14 @@ router.put('/:id', protect, upload.array('fotos', 10), async (req, res) => {
       carData.extras = carData.extras.split(',').map(e => e.trim()).filter(Boolean);
     }
 
-    // Si se suben fotos nuevas, añadirlas a las existentes
-    if (req.files && req.files.length > 0) {
-      const newPhotos = req.files.map(f => f.path);
+    // Persistir la lista editada aunque no se suban fotos nuevas
+    if (carData.fotosExistentes !== undefined || (req.files && req.files.length > 0)) {
       const existingPhotos = carData.fotosExistentes
         ? JSON.parse(carData.fotosExistentes)
         : [];
+      const newPhotos = (req.files || []).map(f => f.path);
       carData.fotos = [...existingPhotos, ...newPhotos];
+      delete carData.fotosExistentes;
     }
 
     const car = await Car.findByIdAndUpdate(

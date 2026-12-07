@@ -41,6 +41,7 @@ app.use('/api/auth',         require('./routes/auth'));          // Login admin
 app.use('/api/cars',         require('./routes/cars'));          // Catálogo de coches
 app.use('/api/appointments', require('./routes/appointments')); // Citas del taller
 app.use('/api/orders',       require('./routes/orders'));        // Pedidos de exportación
+app.use('/api/citas', require('./routes/citas'));
 
 // ============================================================
 // RUTA DE PRUEBA — para verificar que el servidor funciona

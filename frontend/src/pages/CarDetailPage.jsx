@@ -64,7 +64,7 @@ export default function CarDetailPage() {
       toast.success('¡Interés enviado! Te contactaremos pronto.');
       setShowForm(false);
       setForm({ nombre: '', telefono: '', email: '', mensaje: '' });
-    } catch (err) {
+    } catch {
       toast.error('Error al enviar el mensaje');
     } finally {
       setSending(false);
@@ -100,16 +100,16 @@ export default function CarDetailPage() {
       <Helmet><title>{car.marca} {car.modelo} — Talleres M.O.</title></Helmet>
 
       {/* Navegación Superior */}
-      <div style={{ background: 'var(--bg-card)', borderBottom: '1px solid var(--border)', padding: '15px 0' }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', textTransform: 'uppercase', letterSpacing: 1 }}>
-            <Link to="/" style={{ color: 'var(--text-muted)' }}>Inicio</Link>
-            <span>/</span>
+      <div style={{ background: 'var(--bg-card)', borderBottom: '1px solid var(--border)', padding: '10px 0' }}>
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+          <nav aria-label="Ruta de navegación" style={{ display: 'flex', gap: 8, alignItems: 'center', minWidth: 0, fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', textTransform: 'uppercase', letterSpacing: 1, whiteSpace: 'nowrap' }}>
+            <Link to="/" className="detail-crumb-hide" style={{ color: 'var(--text-muted)' }}>Inicio</Link>
+            <span className="detail-crumb-hide" aria-hidden="true">/</span>
             <Link to="/catalogo" style={{ color: 'var(--text-muted)' }}>Catálogo</Link>
-            <span>/</span>
-            <span style={{ color: 'var(--red)', fontWeight: 800 }}>{car.marca} {car.modelo}</span>
-          </div>
-          <button onClick={() => navigate(-1)} className="btn btn-ghost" style={{ fontSize: '0.75rem', padding: '6px 12px' }}>← VOLVER</button>
+            <span aria-hidden="true">/</span>
+            <span style={{ color: 'var(--red)', fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis' }} aria-current="page">{car.marca} {car.modelo}</span>
+          </nav>
+          <button onClick={() => navigate(-1)} className="btn btn-ghost btn-sm" style={{ flexShrink: 0 }}>← VOLVER</button>
         </div>
       </div>
 
@@ -118,9 +118,9 @@ export default function CarDetailPage() {
 
           {/* Galería */}
           <div className="gallery-section">
-            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', aspectRatio: '16/9', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 15, boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}>
+            <div className="car-detail-photo" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 15, boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}>
               {fotos[idx] ? (
-                <img key={fotos[idx]} src={getImgUrl(fotos[idx])} alt={car.modelo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img key={fotos[idx]} src={getImgUrl(fotos[idx])} alt={`${car.marca} ${car.modelo} — foto ${idx + 1} de ${fotos.length}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               ) : (
                 <div style={{ textAlign: 'center', opacity: 0.3 }}>
                   <div style={{ fontSize: '6rem' }}>🚗</div>
@@ -143,31 +143,31 @@ export default function CarDetailPage() {
           {/* Información Principal y Especificaciones */}
           <div className="specs-section" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             {/* Título y Precio */}
-            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: 35 }}>
-              <div style={{ display: 'flex', gap: 8, marginBottom: 15 }}>
+            <div className="detail-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
+              <div style={{ display: 'flex', gap: 8, marginBottom: 15, flexWrap: 'wrap' }}>
                 <span className={`badge badge-${car.combustible || 'gasolina'}`}>{combustibleLbl}</span>
                 <span className="badge badge-diesel">{car.cambio === 'automatico' ? 'Automático' : 'Manual'}</span>
               </div>
-              <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: '2.5rem', textTransform: 'uppercase', lineHeight: 1.1, marginBottom: 10 }}>{car.marca}<br />{car.modelo}</h1>
-              <div style={{ fontSize: '1.2rem', color: 'var(--text-muted)', marginBottom: 25, fontFamily: 'var(--font-display)' }}>Año {car.año} · {formatNum(car.kilometros)} km</div>
-              <div style={{ fontSize: '3rem', fontWeight: 900, color: 'var(--red)', fontFamily: 'var(--font-display)', borderTop: '1px solid var(--border)', paddingTop: 20 }}>{formatNum(car.precio)} €</div>
+              <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(1.9rem, 1.4rem + 2.4vw, 2.5rem)', textTransform: 'uppercase', lineHeight: 1.05, letterSpacing: 1, marginBottom: 10 }}>{car.marca}<br />{car.modelo}</h1>
+              <div style={{ fontSize: '1.15rem', color: 'var(--text-muted)', marginBottom: 20, fontFamily: 'var(--font-display)', letterSpacing: 0.5 }}>Año {car.año} · {formatNum(car.kilometros)} km</div>
+              <div style={{ fontSize: 'clamp(2.3rem, 1.8rem + 2.4vw, 3rem)', lineHeight: 1.1, fontWeight: 900, color: 'var(--red)', fontFamily: 'var(--font-display)', borderTop: '1px solid var(--border)', paddingTop: 18 }}>{formatNum(car.precio)} €</div>
             </div>
 
             {/* DESCRIPCIÓN (Ahora aquí encima de equipamiento) */}
-            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: 35 }}>
+            <div className="detail-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
               <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.9rem', letterSpacing: 2, textTransform: 'uppercase', color: 'var(--red)', marginBottom: 15, borderBottom: '1px solid var(--border)', paddingBottom: 12 }}>Descripción</h3>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, whiteSpace: 'pre-wrap', fontSize: '1.02rem', margin: 0 }}>{car.descripcion || 'No hay descripción disponible para este vehículo.'}</p>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: 30 }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.8rem', letterSpacing: 2, color: 'var(--steel)', marginBottom: 20, textTransform: 'uppercase' }}>Equipamiento Destacado</div>
+            <div className="detail-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.85rem', letterSpacing: 2, color: 'var(--steel)', marginBottom: 16, textTransform: 'uppercase' }}>Equipamiento Destacado</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {extras.length > 0 ? extras.map(ex => <span key={ex} className="badge badge-diesel" style={{ fontSize: '0.7rem' }}>{ex}</span>) : <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Equipamiento de serie</span>}
               </div>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: 30 }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.8rem', letterSpacing: 2, color: 'var(--steel)', marginBottom: 20, textTransform: 'uppercase' }}>Ficha técnica</div>
+            <div className="detail-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.85rem', letterSpacing: 2, color: 'var(--steel)', marginBottom: 8, textTransform: 'uppercase' }}>Ficha técnica</div>
               {[
                 ['🏗', 'Carrocería', car.tipo || 'Berlina'],
                 ['⚡', 'Potencia', car.potencia ? `${car.potencia} CV` : 'N/D'],
@@ -181,15 +181,15 @@ export default function CarDetailPage() {
               ))}
             </div>
 
-            <button className="btn btn-primary" onClick={() => setShowForm(!showForm)} style={{ width: '100%', padding: 20, fontSize: '1.1rem', justifyContent: 'center' }}>
+            <button className="btn btn-primary btn-lg" onClick={() => setShowForm(!showForm)} aria-expanded={showForm} style={{ width: '100%', minHeight: 58, fontSize: '1.1rem', justifyContent: 'center' }}>
               {showForm ? '✕ CERRAR FORMULARIO' : '✉ SOLICITAR INFORMACIÓN'}
             </button>
 
             {showForm && (
-              <form onSubmit={send} style={{ background: 'var(--bg-raised)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: 30, animation: 'fadeIn 0.3s' }}>
-                <input className="form-input" placeholder="Tu nombre" style={{ marginBottom: 15 }} value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} required />
-                <input className="form-input" placeholder="Teléfono" style={{ marginBottom: 15 }} value={form.telefono} onChange={e => setForm({ ...form, telefono: e.target.value })} required />
-                <textarea className="form-textarea" placeholder="¿En qué podemos ayudarte?" style={{ marginBottom: 15 }} value={form.mensaje} onChange={e => setForm({ ...form, mensaje: e.target.value })} />
+              <form onSubmit={send} className="detail-card" style={{ background: 'var(--bg-raised)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', animation: 'fadeIn 0.3s' }}>
+                <input className="form-input" aria-label="Tu nombre" autoComplete="name" placeholder="Tu nombre" style={{ marginBottom: 15 }} value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} required />
+                <input className="form-input" aria-label="Teléfono" autoComplete="tel" inputMode="tel" placeholder="Teléfono" style={{ marginBottom: 15 }} value={form.telefono} onChange={e => setForm({ ...form, telefono: e.target.value })} required />
+                <textarea className="form-textarea" aria-label="Mensaje" placeholder="¿En qué podemos ayudarte?" style={{ marginBottom: 15 }} value={form.mensaje} onChange={e => setForm({ ...form, mensaje: e.target.value })} />
                 <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} disabled={sending}>{sending ? 'ENVIANDO...' : 'ENVIAR CONSULTA'}</button>
               </form>
             )}
@@ -199,14 +199,21 @@ export default function CarDetailPage() {
       <style>{`
         .detail-grid { 
           display: grid; 
-          grid-template-columns: 1fr 400px; 
+          grid-template-columns: minmax(0, 1fr) 400px; 
           gap: 40px; 
         }
+        .gallery-section { min-width: 0; }
+        .detail-card { padding: clamp(20px, 4vw, 32px); }
+        .car-detail-photo { width: 100%; aspect-ratio: 16 / 9; }
         @media (max-width: 1024px) { 
           .detail-grid { 
-            grid-template-columns: 1fr !important; 
+            grid-template-columns: minmax(0, 1fr) !important; 
             gap: 20px !important;
           } 
+        }
+        @media (max-width: 640px) {
+          .car-detail-photo { aspect-ratio: 4 / 3; }
+          .detail-crumb-hide { display: none; }
         }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
       `}</style>

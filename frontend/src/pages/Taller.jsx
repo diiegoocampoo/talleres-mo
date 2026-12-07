@@ -7,6 +7,7 @@ import { z } from 'zod';
 import toast from 'react-hot-toast';
 import { sendAppointment } from '../services/api';
 import ServiceCard from '../components/ServiceCard';
+import { IconCalendar, IconPhone } from '../components/Icons';
 const services = [
   {
     icon: '🛢️', title: 'Mantenimiento', image: '/img/mantenimiento.jpg',
@@ -68,8 +69,16 @@ export default function Taller() {
   return (
     <>
       <Helmet><title>Taller — Talleres Mecánicos M.O.</title></Helmet>
-      <section style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--border)', padding: '72px 0 60px' }}>
-        <div className="container"><div className="section-label animate-fadeInUp">Nuestros servicios</div><h1 className="section-title animate-fadeInUp delay-1">Taller Mecánico</h1><p className="section-desc animate-fadeInUp delay-2">Especialistas en todo tipo de vehículos.</p></div>
+      <section className="page-hero">
+        <div className="container">
+          <div className="section-label animate-fadeInUp">Nuestros servicios</div>
+          <h1 className="section-title animate-fadeInUp delay-1">Taller Mecánico</h1>
+          <p className="section-desc animate-fadeInUp delay-2">Especialistas en todo tipo de vehículos.</p>
+          <div className="hero-actions animate-fadeInUp delay-3">
+            <a href="#cita" className="btn btn-primary"><IconCalendar size={18} />Pedir cita</a>
+            <a href="tel:669851778" className="btn btn-ghost"><IconPhone size={18} />669 85 17 78</a>
+          </div>
+        </div>
       </section>
       <section className="section" style={{ background: 'var(--bg-base)' }}>
         <div className="container">
@@ -81,27 +90,27 @@ export default function Taller() {
       <section id="cita" className="section" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)' }}>
         <div className="container" style={{ maxWidth: 780 }}>
           <div className="section-label">Reserva online</div>
-          <h2 className="section-title" style={{ marginBottom: 8 }}>Pedir Cita</h2>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: 40 }}>Rellena el formulario y te confirmamos la cita en menos de 24h.</p>
-          <form onSubmit={handleSubmit(onSubmit)} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '36px 40px' }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: 4, color: 'var(--red)', textTransform: 'uppercase', marginBottom: 20 }}>— Datos del cliente</div>
+          <h2 className="section-title">Pedir Cita</h2>
+          <p className="form-intro">Rellena el formulario y te confirmamos la cita en menos de 24h. ¿Prefieres llamar? <a href="tel:669851778">669 85 17 78</a></p>
+          <form onSubmit={handleSubmit(onSubmit)} className="form-card">
+            <div className="form-section-title">— Datos del cliente</div>
             <div className="form-grid-2">
-              <div className="form-group"><label className="form-label">Nombre *</label><input className={`form-input${errors.nombre ? ' error' : ''}`} placeholder="Tu nombre" {...register('nombre')} />{errors.nombre && <span className="form-error">{errors.nombre.message}</span>}</div>
-              <div className="form-group"><label className="form-label">Teléfono *</label><input className={`form-input${errors.telefono ? ' error' : ''}`} placeholder="666 000 000" {...register('telefono')} />{errors.telefono && <span className="form-error">{errors.telefono.message}</span>}</div>
+              <div className="form-group"><label className="form-label" htmlFor="cita-nombre">Nombre *</label><input id="cita-nombre" autoComplete="name" className={`form-input${errors.nombre ? ' error' : ''}`} placeholder="Tu nombre" {...register('nombre')} />{errors.nombre && <span className="form-error">{errors.nombre.message}</span>}</div>
+              <div className="form-group"><label className="form-label" htmlFor="cita-telefono">Teléfono *</label><input id="cita-telefono" autoComplete="tel" inputMode="tel" className={`form-input${errors.telefono ? ' error' : ''}`} placeholder="666 000 000" {...register('telefono')} />{errors.telefono && <span className="form-error">{errors.telefono.message}</span>}</div>
             </div>
-            <div className="form-group"><label className="form-label">Email *</label><input type="email" className={`form-input${errors.email ? ' error' : ''}`} placeholder="correo@ejemplo.com" {...register('email')} />{errors.email && <span className="form-error">{errors.email.message}</span>}</div>
-            <div className="divider" style={{ margin: '28px 0' }}>Datos del vehículo</div>
+            <div className="form-group"><label className="form-label" htmlFor="cita-email">Email *</label><input id="cita-email" autoComplete="email" type="email" className={`form-input${errors.email ? ' error' : ''}`} placeholder="correo@ejemplo.com" {...register('email')} />{errors.email && <span className="form-error">{errors.email.message}</span>}</div>
+            <div className="divider">Datos del vehículo</div>
             <div className="form-grid-2">
-              <div className="form-group"><label className="form-label">Marca *</label><input className={`form-input${errors.marca ? ' error' : ''}`} placeholder="Ford, Seat..." {...register('marca')} />{errors.marca && <span className="form-error">{errors.marca.message}</span>}</div>
-              <div className="form-group"><label className="form-label">Modelo *</label><input className={`form-input${errors.modelo ? ' error' : ''}`} placeholder="Focus, Ibiza..." {...register('modelo')} />{errors.modelo && <span className="form-error">{errors.modelo.message}</span>}</div>
-              <div className="form-group"><label className="form-label">Año *</label><input className={`form-input${errors.año ? ' error' : ''}`} placeholder="2018" type="number" {...register('año')} />{errors.año && <span className="form-error">{errors.año.message}</span>}</div>
-              <div className="form-group"><label className="form-label">Matrícula *</label><input className={`form-input${errors.matricula ? ' error' : ''}`} placeholder="1234 ABC" {...register('matricula')} />{errors.matricula && <span className="form-error">{errors.matricula.message}</span>}</div>
+              <div className="form-group"><label className="form-label" htmlFor="cita-marca">Marca *</label><input id="cita-marca" className={`form-input${errors.marca ? ' error' : ''}`} placeholder="Ford, Seat..." {...register('marca')} />{errors.marca && <span className="form-error">{errors.marca.message}</span>}</div>
+              <div className="form-group"><label className="form-label" htmlFor="cita-modelo">Modelo *</label><input id="cita-modelo" className={`form-input${errors.modelo ? ' error' : ''}`} placeholder="Focus, Ibiza..." {...register('modelo')} />{errors.modelo && <span className="form-error">{errors.modelo.message}</span>}</div>
+              <div className="form-group"><label className="form-label" htmlFor="cita-anio">Año *</label><input id="cita-anio" inputMode="numeric" className={`form-input${errors.año ? ' error' : ''}`} placeholder="2018" type="number" {...register('año')} />{errors.año && <span className="form-error">{errors.año.message}</span>}</div>
+              <div className="form-group"><label className="form-label" htmlFor="cita-matricula">Matrícula *</label><input id="cita-matricula" autoCapitalize="characters" className={`form-input${errors.matricula ? ' error' : ''}`} placeholder="1234 ABC" {...register('matricula')} />{errors.matricula && <span className="form-error">{errors.matricula.message}</span>}</div>
             </div>
-            <div className="divider" style={{ margin: '28px 0' }}>Servicio y fecha</div>
-            <div className="form-group"><label className="form-label">Tipo de servicio *</label><select className={`form-select${errors.servicio ? ' error' : ''}`} {...register('servicio')}><option value="">— Selecciona —</option>{services.map(s => <option key={s.title} value={s.title}>{s.title}</option>)}<option value="Otro">Otro</option></select>{errors.servicio && <span className="form-error">{errors.servicio.message}</span>}</div>
-            <div className="form-group"><label className="form-label">Descripción del problema</label><textarea className="form-textarea" rows={3} placeholder="Describe el problema..." {...register('descripcion')} /></div>
-            <div className="form-group"><label className="form-label">Fecha y hora deseada *</label><input type="datetime-local" className={`form-input${errors.fechaHora ? ' error' : ''}`} {...register('fechaHora')} />{errors.fechaHora && <span className="form-error">{errors.fechaHora.message}</span>}</div>
-            <button type="submit" className="btn btn-primary" disabled={isSubmitting} style={{ width: '100%', justifyContent: 'center', marginTop: 8, fontSize: '1.05rem', padding: 15 }}>{isSubmitting ? 'Enviando...' : '✓ Solicitar Cita'}</button>
+            <div className="divider">Servicio y fecha</div>
+            <div className="form-group"><label className="form-label" htmlFor="cita-servicio">Tipo de servicio *</label><select id="cita-servicio" className={`form-select${errors.servicio ? ' error' : ''}`} {...register('servicio')}><option value="">— Selecciona —</option>{services.map(s => <option key={s.title} value={s.title}>{s.title}</option>)}<option value="Otro">Otro</option></select>{errors.servicio && <span className="form-error">{errors.servicio.message}</span>}</div>
+            <div className="form-group"><label className="form-label" htmlFor="cita-descripcion">Descripción del problema</label><textarea id="cita-descripcion" className="form-textarea" rows={3} placeholder="Describe el problema..." {...register('descripcion')} /></div>
+            <div className="form-group"><label className="form-label" htmlFor="cita-fecha">Fecha y hora deseada *</label><input id="cita-fecha" type="datetime-local" className={`form-input${errors.fechaHora ? ' error' : ''}`} {...register('fechaHora')} />{errors.fechaHora && <span className="form-error">{errors.fechaHora.message}</span>}</div>
+            <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={isSubmitting} style={{ marginTop: 8 }}>{isSubmitting ? 'Enviando...' : '✓ Solicitar Cita'}</button>
           </form>
         </div>
       </section>
