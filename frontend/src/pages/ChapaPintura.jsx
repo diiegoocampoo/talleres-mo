@@ -12,12 +12,12 @@ const CITA_URL = '/chapa-y-pintura/cita';
 
 // Para añadir fotos: guárdalas en frontend/public/img/ y pon image: '/img/nombre.jpg'
 const servicios = [
-  { icon: '🔨', title: 'Golpes y abolladuras', description: 'Reparamos golpes y abolladuras de cualquier tamaño, devolviendo la forma original a la chapa.' },
-  { icon: '🎨', title: 'Pintura parcial y completa', description: 'Desde una pieza suelta hasta el coche entero, con el color exacto de fábrica.' },
-  { icon: '✨', title: 'Arañazos', description: 'Eliminamos rayones y arañazos para que no se note dónde estaban.' },
-  { icon: '💎', title: 'Pulido y abrillantado', description: 'Recuperamos el brillo de la pintura y quitamos marcas y manchas.' },
-  { icon: '🚘', title: 'Reparación de paragolpes', description: 'Reparamos grietas, roturas y anclajes de paragolpes delanteros y traseros.' },
-  { icon: '📄', title: 'Trabajos con seguros', description: 'Trabajamos con tu compañía de seguros y te ayudamos con el parte y la peritación.' },
+  { icon: '🔨', image: '/img/abolladura.jpg', title: 'Golpes y abolladuras', description: 'Reparamos golpes y abolladuras de cualquier tamaño, devolviendo la forma original a la chapa.' },
+  { icon: '🎨', image: '/img/pintadocoche.png', title: 'Pintura parcial y completa', description: 'Desde una pieza suelta hasta el coche entero, con el color exacto de fábrica.' },
+  { icon: '✨', image: '/img/aranazos-coche.png', title: 'Arañazos', description: 'Eliminamos rayones y arañazos para que no se note dónde estaban.' },
+  { icon: '💎', image: '/img/pulido.png', title: 'Pulido y abrillantado', description: 'Recuperamos el brillo de la pintura y quitamos marcas y manchas.' },
+  { icon: '🚘', image: '/img/reparar-un-paragolpes.png', title: 'Reparación de paragolpes', description: 'Reparamos grietas, roturas y anclajes de paragolpes delanteros y traseros.' },
+  { icon: '📄', image: '/img/seguro.png', title: 'Trabajos con seguros', description: 'Trabajamos con tu compañía de seguros y te ayudamos con el parte y la peritación.' },
 ];
 
 const pasos = [
