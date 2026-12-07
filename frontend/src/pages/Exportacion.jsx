@@ -1,12 +1,21 @@
 import { Helmet } from 'react-helmet-async';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { sendOrder } from '../services/api';
 import ServiceCard from '../components/ServiceCard';
 const PAISES = ['España', 'Portugal', 'Francia', 'Alemania', 'Italia', 'Marruecos', 'Senegal', 'Guinea', 'Costa de Marfil', 'Nigeria', 'Angola', 'Sudáfrica', 'Otro'];
 export default function Exportacion() {
   const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm();
+  // Si se llega con /exportacion#pedido (p. ej. desde "La ruta de tu coche"), baja al formulario
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash === '#pedido') {
+      const el = document.getElementById('pedido');
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
+    }
+  }, [hash]);
   const onSubmit = async (data) => { try { await sendOrder(data); toast.success('¡Pedido enviado!'); reset(); } catch (e) { toast.error(e.message || 'Error al enviar'); } };
   return (
     <>
@@ -19,7 +28,7 @@ export default function Exportacion() {
           <p className="section-desc animate-fadeInUp delay-1">Venta y exportación internacional desde Cantabria.</p>
           <div className="hero-actions animate-fadeInUp delay-2">
             <Link to="/catalogo" className="btn btn-primary">Ver catálogo</Link>
-            <a href="#pedido" className="btn btn-ghost">Solicitar bajo pedido</a>
+            <Link to="/exportacion/ruta" className="btn btn-ghost">Solicitar bajo pedido</Link>
           </div>
         </div>
       </section>

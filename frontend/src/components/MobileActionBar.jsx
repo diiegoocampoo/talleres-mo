@@ -7,6 +7,8 @@ export default function MobileActionBar() {
   const { pathname } = useLocation();
   // En /admin y en el propio formulario de cita de chapa no se muestra
   if (pathname.startsWith('/admin') || pathname === '/chapa-y-pintura/cita') return null;
+  // "La ruta de tu coche" tiene su propia barra fija (ver pages/RutaCoche.jsx)
+  if (pathname === '/exportacion/ruta') return null;
   if (pathname.startsWith('/chapa-y-pintura')) {
     return (
       <>
