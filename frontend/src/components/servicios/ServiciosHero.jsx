@@ -16,10 +16,15 @@ function Accion({ texto, to, href, icono, estilo = 'primario' }) {
 
 // Cabecera a pantalla completa con foto oscurecida.
 // El tamaño del título se ajusta a su línea más larga para que nunca se salga.
-export default function ServiciosHero({ titulo, frase, foto, acciones = [] }) {
+// Opcionales: `encuadre` = object-position de la foto (p. ej. '50% 10%' para no cortar una cara);
+// `sombra: 'fuerte'` = degradado más oscuro para fotos muy claras.
+export default function ServiciosHero({ titulo, frase, foto, acciones = [], encuadre, sombra }) {
   const letras = Math.max(...titulo.map((l) => l.length));
   return (
-    <section className="sv-hero" style={{ '--sv-letras': letras }}>
+    <section
+      className={`sv-hero ${sombra === 'fuerte' ? 'sv-hero--sombra-fuerte' : ''}`}
+      style={{ '--sv-letras': letras, ...(encuadre ? { '--sv-encuadre': encuadre } : {}) }}
+    >
       <Foto foto={foto} className="sv-hero-foto" prioridad />
       <div className="sv-hero-shade" aria-hidden="true" />
       <div className="container sv-hero-inner">

@@ -29,6 +29,8 @@
 }
 
 .sv-hero-foto img {
+  /* Encuadre por página (campo `encuadre` de la cabecera); por defecto centrado */
+  object-position: var(--sv-encuadre, 50% 50%);
   animation: sv-hero-zoom 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both
 }
 
@@ -125,6 +127,20 @@
     background:
       linear-gradient(90deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0.35) 45%, rgba(8, 8, 10, 0) 70%),
       linear-gradient(180deg, rgba(8, 8, 10, 0.45) 0%, rgba(8, 8, 10, 0) 30%, rgba(8, 8, 10, 0.5) 70%, rgba(8, 8, 10, 0.9) 100%)
+  }
+}
+
+/* Fotos muy claras (cielo, coches blancos): `sombra: 'fuerte'` en la cabecera */
+.sv-hero--sombra-fuerte .sv-hero-shade {
+  background:
+    linear-gradient(180deg, rgba(8, 8, 10, 0.62) 0%, rgba(8, 8, 10, 0.66) 40%, rgba(8, 8, 10, 0.8) 70%, rgba(8, 8, 10, 0.95) 100%)
+}
+
+@media (min-width: 1024px) {
+  .sv-hero--sombra-fuerte .sv-hero-shade {
+    background:
+      linear-gradient(90deg, rgba(8, 8, 10, 0.86) 0%, rgba(8, 8, 10, 0.74) 45%, rgba(8, 8, 10, 0.5) 72%, rgba(8, 8, 10, 0.3) 100%),
+      linear-gradient(180deg, rgba(8, 8, 10, 0.4) 0%, rgba(8, 8, 10, 0.1) 30%, rgba(8, 8, 10, 0.5) 70%, rgba(8, 8, 10, 0.9) 100%)
   }
 }
 

@@ -8,7 +8,7 @@ import { IconFilter } from '../components/Icons';
 import '../servicios.css';
 import '../catalogo.css';
 
-const fotoCabecera = { webp: '/img/coches.webp', original: '/img/coches.jpg' };
+const fotoCabecera = { webp: '/img/coches.webp', original: '/img/coches-web.jpg' };
 
 export default function Catalogo() {
   const [cars, setCars] = useState([]);
