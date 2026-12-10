@@ -541,7 +541,7 @@ a.info-chip:hover {
   align-self: flex-start
 }
 
-/* ---------- Tarjeta de coche ---------- */
+/* ---------- Tarjeta de coche (catálogo y portada) ---------- */
 .car-card-link {
   display: block;
   height: 100%;
@@ -549,133 +549,213 @@ a.info-chip:hover {
 }
 
 .car-card {
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
-  cursor: pointer
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s
 }
 
+/* Foto protagonista */
 .car-card-image {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--bg-raised)
 }
 
 .car-card-image img {
-  transition: transform 0.5s var(--ease), opacity 0.5s ease
+  transition: transform 0.6s var(--ease), opacity 0.5s ease
+}
+
+/* Degradado inferior para que la pegatina del precio y las etiquetas siempre se lean */
+.car-card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 10, 0.45) 0%, rgba(8, 8, 10, 0) 28%),
+    linear-gradient(0deg, rgba(8, 8, 10, 0.55) 0%, rgba(8, 8, 10, 0) 35%)
 }
 
 @media (hover: hover) {
+  .car-card-link:hover .car-card {
+    transform: translateY(-4px);
+    border-color: var(--border-steel);
+    box-shadow: var(--shadow-lg)
+  }
+
   .car-card-link:hover .car-card-image img {
-    transform: scale(1.05)
+    transform: scale(1.07)
   }
 }
 
+.car-card-link:focus-visible {
+  outline: none
+}
+
+.car-card-link:focus-visible .car-card {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px
+}
+
 .car-card-noimg {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
-  font-size: 3rem;
-  color: var(--text-muted)
+  color: var(--text-muted);
+  opacity: 0.6
 }
 
-.car-card-image .badge {
+/* Etiquetas sobre la foto */
+.car-card-tags {
   position: absolute;
-  top: 10px;
-  background-color: rgba(18, 18, 24, 0.78);
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap
+}
+
+.car-tag,
+.car-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  text-transform: uppercase
+}
+
+.car-tag-featured {
+  background: rgba(14, 15, 18, 0.82);
+  color: var(--yellow);
+  border: 1px solid rgba(247, 183, 49, 0.55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px)
 }
 
+.car-tag-new {
+  background: var(--red);
+  color: #fff
+}
+
+/* Estado (Disponible / Vendido) a la derecha de la misma fila */
 .car-card-status {
-  right: 10px
+  margin-left: auto;
+  background: rgba(14, 15, 18, 0.82);
+  color: #4ade80;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px)
 }
 
-.car-card-featured {
-  left: 10px
+.car-card-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor
 }
 
-html.light .car-card-image .badge-hibrido {
-  color: #4ade80
+.car-card-status.is-sold {
+  color: #ff8a80
 }
 
-html.light .car-card-image .badge-gasolina {
-  color: var(--yellow)
+/* Precio: pegatina amarilla de parabrisas, anclada abajo a la izquierda de la foto */
+.car-card-price {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 6px 12px 5px;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: #14141a;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35)
+}
+
+.car-card-price span {
+  font-size: 0.7em;
+  font-weight: 800
+}
+
+/* Coche vendido: foto apagada y pegatina gris */
+.car-card.is-sold .car-card-image img {
+  filter: grayscale(0.85) brightness(0.8)
+}
+
+.car-card.is-sold .car-card-price {
+  background: var(--steel-light)
 }
 
 .car-card-body {
-  padding: 16px 18px 18px;
+  padding: 16px 18px 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   flex: 1
-}
-
-.car-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px
-}
-
-.car-card-titles {
-  min-width: 0
 }
 
 .car-card-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.2rem;
-  line-height: 1.15;
+  font-size: 1.35rem;
+  line-height: 1.1;
   letter-spacing: 0.8px;
   text-transform: uppercase;
+  color: var(--text-primary);
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical
 }
 
-.car-card-year {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  font-family: var(--font-display);
-  letter-spacing: 1px;
-  margin-top: 2px
-}
-
-.car-card-price {
-  flex-shrink: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.45rem;
-  line-height: 1.1;
-  color: var(--red);
-  white-space: nowrap
-}
-
-.car-card-badges {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap
-}
-
+/* Datos clave: cuadrícula 2 × 2 con iconos */
 .car-card-specs {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  font-size: 0.9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  font-size: 0.92rem;
   color: var(--text-secondary)
 }
 
-.car-card-specs span {
-  display: inline-flex;
+.car-card-specs li {
+  display: flex;
   align-items: center;
-  gap: 6px
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
 }
 
 .car-card-specs svg {
+  flex-shrink: 0;
   color: var(--steel)
 }
 
@@ -686,25 +766,43 @@ html.light .car-card-image .badge-gasolina {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--text-muted)
+}
+
+.car-card-cta {
+  color: var(--text-primary);
   transition: color 0.2s
 }
 
-.car-card-more span {
+.car-card-cta span {
+  display: inline-block;
   transition: transform 0.2s var(--ease)
 }
 
-.car-card-link:hover .car-card-more {
+.car-card-link:hover .car-card-cta {
   color: var(--red)
 }
 
-.car-card-link:hover .car-card-more span {
+.car-card-link:hover .car-card-cta span {
   transform: translateX(4px)
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car-card,
+  .car-card-image img {
+    transition: none
+  }
+
+  .car-card-link:hover .car-card,
+  .car-card-link:hover .car-card-image img {
+    transform: none
+  }
 }
 
 /* ---------- Tarjeta de servicio ---------- */
@@ -1044,26 +1142,38 @@ html.light .badge-electrico {
   z-index: 0
 }
 
+/* La foto va en su propia capa (z-index 0) y los degradados encima (z-index 1).
+   Antes la animación de entrada subía la foto por encima del degradado y el texto quedaba sobre la foto sin oscurecer. */
 .home-hero-bg img {
+  position: relative;
+  z-index: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0.45
+  object-fit: cover
 }
 
 .home-hero-bg::before,
 .home-hero-bg::after {
   content: '';
   position: absolute;
-  inset: 0
+  inset: 0;
+  z-index: 1
 }
 
+/* Oscuro a la izquierda (donde va el texto) y se aclara hacia la derecha para que la foto se vea */
 .home-hero-bg::before {
-  background: linear-gradient(90deg, var(--bg-surface) 30%, transparent 80%)
+  background: linear-gradient(90deg, rgba(14, 15, 18, 0.94) 0%, rgba(14, 15, 18, 0.86) 32%, rgba(14, 15, 18, 0.5) 58%, rgba(14, 15, 18, 0.12) 85%)
 }
 
 .home-hero-bg::after {
-  background: linear-gradient(to top, var(--bg-surface), transparent 40%)
+  background: linear-gradient(to top, var(--bg-surface) 0%, transparent 30%)
+}
+
+/* En móvil el texto ocupa todo el ancho: oscurecemos de arriba abajo en vez de izquierda a derecha */
+@media (max-width: 768px) {
+  .home-hero-bg::before {
+    background: linear-gradient(180deg, rgba(14, 15, 18, 0.72) 0%, rgba(14, 15, 18, 0.84) 40%, rgba(14, 15, 18, 0.9) 100%)
+  }
 }
 
 .home-hero-content {
@@ -1078,18 +1188,31 @@ html.light .badge-electrico {
   font-size: var(--fs-hero);
   text-transform: uppercase;
   letter-spacing: 2px;
-  line-height: 0.92;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45)
+  /* 1 para que la tilde de MECÁNICOS no toque TALLERES */
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55)
 }
 
+/* Rojo de marca un punto más claro para superar 3:1 sobre la foto (AA, texto grande) */
 .home-hero-title span {
-  color: var(--red)
+  color: #e83a34
+}
+
+/* Etiqueta pequeña: rojo más claro que el de marca para que se lea sobre fondo oscuro (AA) */
+.home-hero .section-label {
+  color: #ff6b63;
+  font-size: 0.8rem;
+  letter-spacing: 3.5px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7)
 }
 
 .home-hero-text {
   font-size: var(--fs-lg);
-  color: var(--text-secondary);
-  line-height: 1.7;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+  line-height: 1.65;
   margin: clamp(18px, 3vw, 28px) 0 clamp(26px, 4vw, 40px);
   max-width: 540px
 }

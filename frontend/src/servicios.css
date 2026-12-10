@@ -10,9 +10,10 @@
   isolation: isolate;
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  /* Bloque centrado y algo por encima del centro (más relleno abajo que arriba) */
+  align-items: center;
   min-height: calc(100svh - var(--nav-h));
-  padding: 96px 0 clamp(40px, 7vh, 88px);
+  padding: clamp(32px, 5vh, 56px) 0 clamp(56px, 11vh, 120px);
   background: #0e0f12;
   color: #fff
 }
@@ -36,7 +37,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(8, 8, 10, 0.5) 0%, rgba(8, 8, 10, 0.12) 26%, rgba(8, 8, 10, 0.55) 58%, rgba(8, 8, 10, 0.95) 100%)
+    /* El texto queda en el centro: el tramo central también va oscurecido */
+    linear-gradient(180deg, rgba(8, 8, 10, 0.5) 0%, rgba(8, 8, 10, 0.4) 22%, rgba(8, 8, 10, 0.66) 50%, rgba(8, 8, 10, 0.8) 75%, rgba(8, 8, 10, 0.95) 100%)
 }
 
 .sv-hero-inner {
@@ -47,8 +49,10 @@
   font-family: var(--font-display);
   font-weight: 900;
   /* Grande, pero limitado por la línea más larga (--sv-letras, ver ServiciosHero) */
-  font-size: clamp(2.6rem, min(22vw, calc((min(100vw, 1240px) - 2 * var(--gutter)) / (var(--sv-letras, 8) * 0.5))), 11.5rem);
-  line-height: 0.84;
+  /* También limitado por el alto de pantalla (21svh) para que en portátiles quepa todo sin scroll */
+  font-size: clamp(2.6rem, min(22vw, 21svh, calc((min(100vw, 1240px) - 2 * var(--gutter)) / (var(--sv-letras, 8) * 0.5))), 11.5rem);
+  /* 0.9: las tildes (MECÁNICO, VEHÍCULOS) ya no tocan la línea de arriba */
+  line-height: 0.9;
   letter-spacing: -0.005em;
   text-transform: uppercase;
   margin: 0
@@ -68,7 +72,8 @@
   margin-top: 20px;
   font-size: var(--fs-md);
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
   animation: sv-subir 0.9s 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both
 }
 
@@ -105,8 +110,9 @@
 
 @media (max-width: 768px) {
   .sv-hero {
+    padding-top: 40px;
     /* La barra fija inferior queda encima de la foto, no del texto */
-    padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px) + 28px)
+    padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px) + 40px)
   }
 
   .sv-hero-actions .btn {

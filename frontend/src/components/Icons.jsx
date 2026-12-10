@@ -63,3 +63,31 @@ export function IconBolt({ size = 16 }) {
     <svg viewBox="0 0 24 24" {...stroke} {...base(size)}><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
   );
 }
+
+// Surtidor de combustible
+export function IconFuel({ size = 16 }) {
+  return (
+    <svg viewBox="0 0 24 24" {...stroke} {...base(size)}><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16" /><path d="M3 21h12M4 10h10" /><path d="M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3" /></svg>
+  );
+}
+
+// Palanca de cambios (esquema H)
+export function IconGearbox({ size = 16 }) {
+  return (
+    <svg viewBox="0 0 24 24" {...stroke} {...base(size)}><circle cx="5" cy="5" r="2" /><circle cx="12" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="12" cy="19" r="2" /><path d="M5 7v10M12 7v10M19 7v5H5" /></svg>
+  );
+}
+
+// Silueta de coche (hueco cuando no hay foto)
+export function IconCar({ size = 40 }) {
+  return (
+    <svg viewBox="0 0 24 24" {...stroke} {...base(size)}><path d="M5 17H3v-5l2-5h10l4 5h2v5h-2" /><path d="M9 17h6" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /><path d="M5.5 12h13" /></svg>
+  );
+}
+
+// Embudo de filtros
+export function IconFilter({ size = 18 }) {
+  return (
+    <svg viewBox="0 0 24 24" {...stroke} {...base(size)}><path d="M3 5h18l-7 8.5V19l-4 2v-7.5L3 5z" /></svg>
+  );
+}
