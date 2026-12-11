@@ -8,13 +8,15 @@
 // IMPORTANTE: el `titulo` de cada servicio es también la opción que se envía
 // en el formulario de cita. Si lo cambias, cambia también lo que llega al taller.
 
+import { fotoTaller } from './fotos';
+
 export const telefono = { enlace: 'tel:669851778', visible: '669 85 17 78' };
 
 export const cabecera = {
   // Cada elemento es una línea del título
   titulo: ['Taller', 'mecánico'],
   frase: 'Mantenimiento, averías y revisiones para coches de todas las marcas.',
-  foto: { webp: '/img/taller-hero.webp', original: '/hero-bg.png' },
+  foto: fotoTaller,
   // Botones de la cabecera. `href` = ancla, teléfono o web; `to` = página de la web.
   acciones: [
     { texto: 'Pedir cita', href: '#cita', icono: 'cita' },

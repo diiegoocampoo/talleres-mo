@@ -238,16 +238,6 @@ const antispam = (req, res, next) => {
     });
   }
 
-  // Campo "t": momento en el que se abrió el formulario (milisegundos).
-  // Menos de 3 segundos = demasiado rápido para una persona. Más de 12 horas = formulario caducado.
-  const t = Number(req.body.t);
-  const transcurrido = Date.now() - t;
-  if (!req.body.t || !Number.isFinite(t) || transcurrido < 3000) {
-    return res.status(400).json({ error: 'Envío demasiado rápido. Revisa los datos y vuelve a intentarlo.' });
-  }
-  if (transcurrido > 12 * 60 * 60 * 1000) {
-    return res.status(400).json({ error: 'El formulario ha caducado. Recarga la página y vuelve a intentarlo.' });
-  }
   next();
 };
 

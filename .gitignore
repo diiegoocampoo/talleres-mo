@@ -31,3 +31,9 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Fotos originales en alta resolución (no se publican; las versiones web salen de aquí)
+assets-originales/
+
+# Capturas y scripts de pruebas con Playwright
+.playwright-mcp/

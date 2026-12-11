@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { getFeaturedCars } from '../services/api';
 import CarCard from '../components/CarCard';
 import { IconPin, IconClock, IconPhone, IconCalendar } from '../components/Icons';
+import { fotoTaller, srcsetDe, anchoMedio } from '../data/fotos';
 export default function Home() {
   const [featured, setFeatured] = useState([]);
   useEffect(() => { getFeaturedCars().then(setFeatured).catch(() => { }); }, []);
@@ -12,7 +13,12 @@ export default function Home() {
       <Helmet><title>Talleres Mecánicos M.O. — Maliaño, Cantabria</title><meta name="description" content="Taller mecánico en Maliaño. Reparación, mantenimiento y exportación. C. Alday 36." /></Helmet>
       <section className="home-hero">
         <div className="home-hero-bg" aria-hidden="true">
-          <img src="/hero-bg.png" alt="" className="animate-fadeIn" fetchPriority="high" />
+          {/* Foto de portada: carga con prioridad (sin lazy). Cada pantalla descarga solo la anchura que necesita. */}
+          <picture>
+            <source type="image/avif" srcSet={srcsetDe(fotoTaller, 'avif')} sizes="100vw" />
+            <source type="image/webp" srcSet={srcsetDe(fotoTaller, 'webp')} sizes="100vw" />
+            <img sizes="100vw" srcSet={srcsetDe(fotoTaller, 'jpg')} src={`${fotoTaller.nombre}-${anchoMedio(fotoTaller)}.jpg`} alt="" className="animate-fadeIn" fetchPriority="high" loading="eager" />
+          </picture>
         </div>
         <div className="container" style={{ position: 'relative', zIndex: 1, width: '100%' }}>
           <div className="home-hero-content">

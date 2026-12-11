@@ -14,7 +14,7 @@ const ServicioCard = forwardRef(function ServicioCard({ servicio, clon = false, 
       tabIndex={clon ? -1 : undefined}
       {...props}
     >
-      <Foto foto={servicio.foto} className="sv-card-foto" />
+      <Foto foto={servicio.foto} className="sv-card-foto" sizes="(min-width: 1024px) 400px, 70vw" />
       <span className="sv-card-shade" aria-hidden="true" />
       <span className="sv-card-dim" aria-hidden="true" />
       <span className="sv-card-title">{servicio.titulo}</span>

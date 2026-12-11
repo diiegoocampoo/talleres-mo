@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
+import { anchoMedio } from '../../data/fotos';
 
 // Estado de una media query (se actualiza al girar el móvil o cambiar el tamaño)
 export function useMediaQuery(query) {
@@ -46,5 +47,12 @@ export function useReveal(ref) {
 }
 
 // Valor CSS para usar una foto (WebP + respaldo) como fondo: style={{ '--sv-fondo': fondoCss(foto) }}
-export const fondoCss = (foto) =>
-  foto ? `image-set(url("${foto.webp}") type("image/webp"), url("${foto.original}"))` : 'none';
+// Las fotos responsivas usan su anchura media (~1280 px) en AVIF, WebP o JPG: son fondos oscurecidos.
+export const fondoCss = (foto) => {
+  if (!foto) return 'none';
+  if (Array.isArray(foto.anchos)) {
+    const base = `${foto.nombre}-${anchoMedio(foto)}`;
+    return `image-set(url("${base}.avif") type("image/avif"), url("${base}.webp") type("image/webp"), url("${base}.jpg") type("image/jpeg"))`;
+  }
+  return `image-set(url("${foto.webp}") type("image/webp"), url("${foto.original}"))`;
+};

@@ -5,11 +5,13 @@
 // respaldo. Si un servicio no tiene foto, pon `foto: null` y se verá un
 // hueco marcado "FOTO PENDIENTE".
 
+import { fotoExportar, fotoCoches } from './fotos';
+
 export const cabecera = {
   // Cada elemento es una línea del título
   titulo: ['Exportación', 'de vehículos'],
   frase: 'Venta y exportación internacional de vehículos desde Cantabria.',
-  foto: { webp: '/img/aexportar.webp', original: '/img/aexportar-web.jpg' },
+  foto: fotoExportar,
   // Foto muy clara (cielo y coches blancos): degradado más oscuro para que el texto se lea
   sombra: 'fuerte',
   // Botones de la cabecera. `to` = página de la web; `href` = ancla, teléfono o web.
@@ -23,11 +25,11 @@ export const seccionServicios = {
   titulo: 'Qué ofrecemos',
   intro: 'Elige un servicio para ver qué incluye.',
   // Fondo de la sección: se muestra muy oscurecido y desenfocado
-  fondo: { webp: '/img/coches.webp', original: '/img/coches-web.jpg' },
+  fondo: fotoCoches,
 };
 
 // Fondo casi imperceptible bajo el formulario de pedido
-export const fondoPedido = { webp: '/img/aexportar.webp', original: '/img/aexportar-web.jpg' };
+export const fondoPedido = fotoExportar;
 
 // Botón de la vista ampliada: baja al formulario "Solicitar mi coche".
 // Un servicio puede llevar a otra página con su propio `accion: { texto, to }`.
@@ -43,7 +45,7 @@ export const accionServicio = {
 export const servicios = [
   {
     titulo: 'Coches para exportar',
-    foto: { webp: '/img/coches.webp', original: '/img/coches-web.jpg' },
+    foto: fotoCoches,
     resumen: 'Vehículos preparados y documentados para exportación inmediata.',
     incluye: [
       'Coches revisados en el taller',
@@ -66,7 +68,7 @@ export const servicios = [
   },
   {
     titulo: 'Transporte internacional',
-    foto: { webp: '/img/aexportar.webp', original: '/img/aexportar-web.jpg' },
+    foto: fotoExportar,
     resumen: 'Gestionamos el envío hasta el destino final.',
     incluye: [
       'Envío hasta el país de destino',

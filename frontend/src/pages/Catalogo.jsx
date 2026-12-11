@@ -3,12 +3,13 @@ import { useState, useEffect, useRef } from 'react';
 import { getCars } from '../services/api';
 import CarCard from '../components/CarCard';
 import Foto from '../components/servicios/Foto';
+import { fotoCoches } from '../data/fotos';
 import { useReveal } from '../components/servicios/hooks';
 import { IconFilter } from '../components/Icons';
 import '../servicios.css';
 import '../catalogo.css';
 
-const fotoCabecera = { webp: '/img/coches.webp', original: '/img/coches-web.jpg' };
+const fotoCabecera = fotoCoches;
 
 export default function Catalogo() {
   const [cars, setCars] = useState([]);

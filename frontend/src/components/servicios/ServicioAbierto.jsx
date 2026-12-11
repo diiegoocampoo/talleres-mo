@@ -198,7 +198,7 @@ export default function ServicioAbierto({ servicio, origen, reducida, onCerrada,
             onPointerCancel={onPointerUp}
           >
             <span className="sv-dlg-asa" aria-hidden="true" />
-            <Foto foto={servicio.foto} className="sv-dlg-foto" />
+            <Foto foto={servicio.foto} className="sv-dlg-foto" sizes="(min-width: 768px) min(800px, 92vw), 100vw" />
             <span className="sv-card-shade" aria-hidden="true" />
             <h2 id={tituloId} ref={tituloRef} className="sv-dlg-title" tabIndex={-1}>{servicio.titulo}</h2>
           </div>

@@ -6,6 +6,7 @@
 // hueco marcado "FOTO PENDIENTE".
 
 import { telefono } from './taller';
+import { fotoAbolladura } from './fotos';
 
 // Página de reserva de cita de chapa y pintura
 export const CITA_URL = '/chapa-y-pintura/cita';
@@ -14,7 +15,7 @@ export const cabecera = {
   // Cada elemento es una línea del título
   titulo: ['Chapa y', 'pintura'],
   frase: 'Reparamos golpes, arañazos y daños de carrocería con acabado de fábrica. Te damos presupuesto sin compromiso.',
-  foto: { webp: '/img/abolladura.webp', original: '/img/abolladura-web.jpg' },
+  foto: fotoAbolladura,
   // La cara del chapista está arriba en la foto: encuadre hacia arriba para no cortarla
   encuadre: '50% 8%',
   // Botones de la cabecera. `to` = página de la web; `href` = teléfono o web.
@@ -55,7 +56,7 @@ export const pasos = {
 export const servicios = [
   {
     titulo: 'Golpes y abolladuras',
-    foto: { webp: '/img/abolladura.webp', original: '/img/abolladura-web.jpg' },
+    foto: fotoAbolladura,
     resumen: 'Reparamos golpes y abolladuras de cualquier tamaño, devolviendo la forma original a la chapa.',
     incluye: [
       'Valoración del golpe en el taller',
