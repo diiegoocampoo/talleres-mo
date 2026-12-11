@@ -1,6 +1,6 @@
 # Novedades de la web de Talleres Mecánicos M.O.
 
-Resumen de lo que cambia respecto a la web que está publicada ahora.
+Resumen de todo lo que se ha renovado en la web. **Publicado el 11 de diciembre de 2026** en talleresmo.com.
 
 ---
 
@@ -71,9 +71,12 @@ Resumen de lo que cambia respecto a la web que está publicada ahora.
 ## Seguridad y rendimiento
 
 - **Formularios protegidos contra spam** y con límite de envíos.
-- **Fotos optimizadas**: pesan mucho menos y la web carga más rápido con datos móviles.
+- **Fotos optimizadas sin perder calidad**: cada móvil, tablet u ordenador descarga solo el tamaño de foto que necesita. La foto de la portada ha pasado de **9 MB a unos 100 KB en el móvil** y 160 KB en el ordenador. La web carga mucho más rápido con datos móviles.
+- Las fotos originales en alta calidad se guardan aparte, para poder sacar nuevas versiones cuando haga falta.
 - La web respeta la opción del móvil de **"reducir movimiento"**, para quien se marea con las animaciones.
-- **Claves y contraseñas fuera del código**, y se cambian antes de publicar.
+- **Claves y contraseñas fuera del código.**
+- **Revisión completa antes de publicar**: todas las páginas probadas en móvil, tablet y ordenador, el catálogo, el panel de administrador y el sistema de citas.
+- **Arreglado un fallo del panel**: no se podía editar un coche si no tenía la potencia (CV) rellenada. Ahora sí.
 
 ---
 
@@ -86,4 +89,4 @@ Cosas que se han dejado preparadas o apuntadas para más adelante:
 - **Videollamadas de importación con reserva en la web.** Ahora el botón abre WhatsApp. Más adelante se puede reservar la videollamada con día y hora.
 - **Citas online para el taller mecánico**, igual que en Chapa y Pintura. Ahora el formulario del taller envía la petición por email.
 - **Fotos reales del taller y de trabajos hechos**, para sustituir poco a poco las de catálogo.
-- **Marcar los festivos** en el panel antes de cada temporada (Navidad, Semana Santa, fiestas locales), para que no se reserven citas esos días.
+- **Marcar los festivos** en el panel antes de cada temporada (Navidad, Semana Santa, fiestas locales), para que no se reserven citas esos días. **Ahora mismo hay que bloquear el 24, 25 y 31 de diciembre y el 1 y 6 de enero.**
