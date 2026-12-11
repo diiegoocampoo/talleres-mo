@@ -2,10 +2,14 @@ import { Helmet } from 'react-helmet-async';
 import { useState, useEffect, useRef } from 'react';
 import { getCars } from '../services/api';
 import CarCard from '../components/CarCard';
+import Foto from '../components/servicios/Foto';
+import { fotoCoches } from '../data/fotos';
+import { useReveal } from '../components/servicios/hooks';
+import { IconFilter } from '../components/Icons';
+import '../servicios.css';
+import '../catalogo.css';
 
-// fontSize 1rem (16px): evita el zoom automático de iOS al tocar un filtro
-const sel = { padding:'10px 12px', minHeight:44, background:'var(--bg-raised)', border:'1.5px solid var(--border-steel)', borderRadius:'var(--radius)', color:'var(--text-primary)', fontFamily:'var(--font-body)', fontSize:'1rem', width:'100%', WebkitAppearance:'none', appearance:'none' };
-const filterLabel = { fontFamily: 'var(--font-display)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: 2, color: 'var(--steel)', textTransform: 'uppercase', marginBottom: 6 };
+const fotoCabecera = fotoCoches;
 
 export default function Catalogo() {
   const [cars, setCars] = useState([]);
@@ -13,8 +17,11 @@ export default function Catalogo() {
   const [pagination, setPagination] = useState({});
   const [page, setPage] = useState(1);
   const [filters, setFilters] = useState({ marca: '', combustible: '', tipo: '', cambio: '', precioMax: '', kmMax: '' });
-  
+
   const timeoutRef = useRef(null);
+  // Solo visual: aparición suave de las tarjetas al hacer scroll
+  const galeriaRef = useRef(null);
+  useReveal(galeriaRef);
 
   const fetch = async (pg = 1, flt = filters) => {
     setLoading(true);
@@ -58,47 +65,50 @@ export default function Catalogo() {
 
   const [showFilters, setShowFilters] = useState(false);
   const hasF = Object.values(filters).some(Boolean);
+  // Clave de la cuadrícula: cambia con los resultados para que las tarjetas nuevas entren con animación
+  const claveResultados = cars.map(c => c._id).join('|');
 
   return (
     <>
       <Helmet><title>Catálogo — Talleres Mecánicos M.O.</title></Helmet>
-      
-      <section className="page-hero">
+
+      {/* Cabecera con foto, mismo sistema que Taller y Chapa y Pintura (más baja) */}
+      <section className="cat-hero">
+        <Foto foto={fotoCabecera} className="sv-hero-foto" prioridad />
+        <div className="cat-hero-shade" aria-hidden="true" />
         <div className="container">
-          <div className="section-label">Vehículos disponibles</div>
-          <h1 className="section-title">Catálogo</h1>
-          <p className="section-desc">Todos nuestros coches disponibles para compra y exportación.</p>
+          <h1 className="cat-hero-title"><span>Catálogo</span></h1>
+          <p className="cat-hero-frase">Todos nuestros coches disponibles para compra y exportación.</p>
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--bg-base)', paddingTop: 'clamp(24px, 4vw, 40px)' }}>
+      <section className="section cat-section">
         <div className="container">
-          
+
           {/* Botón de Filtros para Móvil */}
-          <button 
-            className="mobile-only btn btn-ghost"
+          <button
+            className="mobile-only btn btn-ghost cat-toggle"
             onClick={() => setShowFilters(!showFilters)}
             aria-expanded={showFilters}
-            style={{ width: '100%', marginBottom: 16, justifyContent: 'center', display: 'none' }}
           >
-            {showFilters ? '✕ Ocultar Filtros' : '🔍 Filtrar Resultados'}
+            <IconFilter />{showFilters ? 'Ocultar filtros' : 'Filtrar resultados'}
           </button>
 
-          <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-            
+          <div className="cat-layout">
+
             {/* Panel de Filtros */}
-            <div style={{ width: 240, flexShrink: 0 }} className={`filters-panel ${showFilters ? 'show' : ''}`}>
-              <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '20px 18px', position: 'sticky', top: 'calc(var(--nav-h) + 16px)', boxShadow: 'var(--shadow-sm)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, minHeight: 36 }}>
-                  <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1rem', letterSpacing: 2, textTransform: 'uppercase' }}>Filtros</span>
-                  {hasF && <button onClick={clear} style={{ background: 'none', border: 'none', color: 'var(--red)', fontSize: '0.85rem', fontWeight: 700, fontFamily: 'var(--font-display)', letterSpacing: 1, textTransform: 'uppercase', cursor: 'pointer', minHeight: 36, padding: '0 4px' }}>Limpiar</button>}
+            <div className={`filters-panel ${showFilters ? 'show' : ''}`}>
+              <div className="cat-filters">
+                <div className="cat-filters-head">
+                  <span className="cat-filters-title">Filtros</span>
+                  {hasF && <button onClick={clear} className="cat-clear">Limpiar</button>}
                 </div>
 
                 <div className="filters-grid-mobile">
                   {/* Filtro Marca con Buscador */}
-                  <div style={{ marginBottom: 14 }}>
-                    <div style={filterLabel}>Marca</div>
-                    <input type="text" value={filters.marca} onChange={e => hf('marca', e.target.value)} placeholder="Escribe..." style={sel} />
+                  <div className="cat-field">
+                    <label className="form-label" htmlFor="f-marca">Marca</label>
+                    <input id="f-marca" type="text" className="form-input" value={filters.marca} onChange={e => hf('marca', e.target.value)} placeholder="Escribe..." />
                   </div>
 
                   {[
@@ -106,53 +116,56 @@ export default function Catalogo() {
                     { label: 'Tipo', k: 'tipo', opts: ['', 'pequeño', 'berlina', 'suv', 'furgoneta', 'deportivo'], lbs: ['Todos', 'Pequeño', 'Berlina', 'SUV', 'Furgoneta', 'Deportivo'] },
                     { label: 'Cambio', k: 'cambio', opts: ['', 'manual', 'automatico'], lbs: ['Todos', 'Manual', 'Automático'] }
                   ].map(f => (
-                    <div key={f.k} style={{ marginBottom: 14 }}>
-                      <div style={filterLabel}>{f.label}</div>
-                      <select value={filters[f.k]} onChange={e => hf(f.k, e.target.value)} style={sel}>
+                    <div key={f.k} className="cat-field">
+                      <label className="form-label" htmlFor={`f-${f.k}`}>{f.label}</label>
+                      <select id={`f-${f.k}`} className="form-select" value={filters[f.k]} onChange={e => hf(f.k, e.target.value)}>
                         {f.opts.map((o, i) => <option key={o} value={o}>{f.lbs ? f.lbs[i] : (o || 'Todos')}</option>)}
                       </select>
                     </div>
                   ))}
 
-                  <div style={{ marginBottom: 14 }}>
-                    <div style={filterLabel}>Precio máx</div>
-                    <input type="number" value={filters.precioMax} onChange={e => hf('precioMax', e.target.value)} placeholder="Sin límite" style={sel} />
+                  <div className="cat-field">
+                    <label className="form-label" htmlFor="f-precio">Precio máx</label>
+                    <input id="f-precio" type="number" className="form-input" value={filters.precioMax} onChange={e => hf('precioMax', e.target.value)} placeholder="Sin límite" />
                   </div>
-                  <div>
-                    <div style={filterLabel}>Km máx</div>
-                    <input type="number" value={filters.kmMax} onChange={e => hf('kmMax', e.target.value)} placeholder="Sin límite" style={sel} />
+                  <div className="cat-field">
+                    <label className="form-label" htmlFor="f-km">Km máx</label>
+                    <input id="f-km" type="number" className="form-input" value={filters.kmMax} onChange={e => hf('kmMax', e.target.value)} placeholder="Sin límite" />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Galería de Coches */}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.88rem', fontFamily: 'var(--font-display)', letterSpacing: 1, textTransform: 'uppercase' }}>
-                  {`${pagination.total || 0} vehículos encontrados`}
-                </span>
+            <div className="cat-results" ref={galeriaRef}>
+              <div className="cat-count" aria-live="polite">
+                {`${pagination.total || 0} vehículos encontrados`}
               </div>
 
               {loading && cars.length === 0 ? (
                 <div className="cars-grid">
-                  {[...Array(6)].map((_, i) => <div key={i} className="skeleton" style={{ height: 360 }} aria-hidden="true" />)}
+                  {[...Array(6)].map((_, i) => <div key={i} className="skeleton cat-skeleton" aria-hidden="true" />)}
                 </div>
               ) : cars.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '80px 20px', color: 'var(--text-muted)' }}>
-                  <div style={{ fontSize: '3rem', marginBottom: 16 }}>🔍</div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', letterSpacing: 2, textTransform: 'uppercase' }}>Sin resultados</div>
+                <div className="cat-empty">
+                  <IconFilter size={40} />
+                  <div className="cat-empty-title">Sin resultados</div>
+                  {hasF && <p className="cat-empty-text">Prueba a quitar algún filtro para ver más coches.</p>}
                 </div>
               ) : (
-                <div className="cars-grid">
-                  {cars.map(car => <CarCard key={car._id} car={car} />)}
+                <div key={claveResultados} className={`cars-grid ${loading ? 'is-loading' : ''}`}>
+                  {cars.map((car, i) => (
+                    <div key={car._id} data-reveal style={{ '--reveal-i': i % 3 }}>
+                      <CarCard car={car} />
+                    </div>
+                  ))}
                 </div>
               )}
 
               {pagination.pages > 1 && (
-                <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginTop: 36 }}>
+                <div className="cat-pages">
                   {[...Array(pagination.pages)].map((_, i) => (
-                    <button key={i} onClick={() => { setPage(i + 1); fetch(i + 1); }} aria-label={`Página ${i + 1}`} aria-current={page === i + 1 ? 'page' : undefined} style={{ minWidth: 44, height: 44, borderRadius: 'var(--radius)', border: `1px solid ${page === i + 1 ? 'var(--red)' : 'var(--border-steel)'}`, background: page === i + 1 ? 'var(--red)' : 'var(--bg-raised)', color: page === i + 1 ? 'white' : 'var(--text-secondary)', fontFamily: 'var(--font-display)', fontWeight: 700, cursor: 'pointer' }}>
+                    <button key={i} onClick={() => { setPage(i + 1); fetch(i + 1); }} aria-label={`Página ${i + 1}`} aria-current={page === i + 1 ? 'page' : undefined} className={`cat-page ${page === i + 1 ? 'is-active' : ''}`}>
                       {i + 1}
                     </button>
                   ))}
@@ -162,14 +175,6 @@ export default function Catalogo() {
           </div>
         </div>
       </section>
-      <style>{`
-        @media(max-width:768px){
-          .mobile-only { display: flex !important; }
-          .filters-panel { display: none; width: 100% !important; }
-          .filters-panel.show { display: block; }
-          .filters-grid-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        }
-      `}</style>
     </>
   );
 }

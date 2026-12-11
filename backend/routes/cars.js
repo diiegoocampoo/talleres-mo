@@ -32,6 +32,14 @@ const storage = new CloudinaryStorage({
   },
 });
 
+// Campos numéricos opcionales (potencia, puertas). FormData envía todo como texto:
+// un campo vacío llega como '' y uno que estaba vacío en la base de datos llega como 'null'.
+// En ambos casos se guarda vacío (null) en vez de fallar al convertirlo a número.
+const numeroOpcional = (valor) => {
+  if (valor === null || valor === '' || valor === 'null' || valor === 'undefined') return null;
+  return Number(valor);
+};
+
 const upload = multer({
   storage,
   limits: { fileSize: 10 * 1024 * 1024 } // 10MB máximo
@@ -145,8 +153,8 @@ router.post('/', protect, upload.array('fotos', 10), async (req, res) => {
     if (carData['año'] !== undefined) carData['año'] = Number(carData['año']);
     if (carData.kilometros !== undefined) carData.kilometros = Number(carData.kilometros);
     if (carData.precio !== undefined) carData.precio = Number(carData.precio);
-    if (carData.potencia !== undefined && carData.potencia !== '') carData.potencia = Number(carData.potencia);
-    if (carData.puertas !== undefined && carData.puertas !== '') carData.puertas = Number(carData.puertas);
+    if (carData.potencia !== undefined) carData.potencia = numeroOpcional(carData.potencia);
+    if (carData.puertas !== undefined) carData.puertas = numeroOpcional(carData.puertas);
     // Convertir booleans (FormData los envía como 'true'/'false')
     if (typeof carData.disponible === 'string') carData.disponible = carData.disponible === 'true';
     if (typeof carData.destacado === 'string') carData.destacado = carData.destacado === 'true';
@@ -188,8 +196,8 @@ router.put('/:id', protect, upload.array('fotos', 10), async (req, res) => {
     if (carData['año'] !== undefined) carData['año'] = Number(carData['año']);
     if (carData.kilometros !== undefined) carData.kilometros = Number(carData.kilometros);
     if (carData.precio !== undefined) carData.precio = Number(carData.precio);
-    if (carData.potencia !== undefined && carData.potencia !== '') carData.potencia = Number(carData.potencia);
-    if (carData.puertas !== undefined && carData.puertas !== '') carData.puertas = Number(carData.puertas);
+    if (carData.potencia !== undefined) carData.potencia = numeroOpcional(carData.potencia);
+    if (carData.puertas !== undefined) carData.puertas = numeroOpcional(carData.puertas);
     if (typeof carData.disponible === 'string') carData.disponible = carData.disponible === 'true';
     if (typeof carData.destacado === 'string') carData.destacado = carData.destacado === 'true';
 

@@ -1,0 +1,43 @@
+import { Link } from 'react-router-dom';
+import Foto from './Foto';
+import { IconCalendar, IconPhone } from '../Icons';
+
+const ICONOS = { cita: IconCalendar, telefono: IconPhone };
+
+// Botón de la cabecera: `to` = ruta interna, `href` = ancla, teléfono o web
+function Accion({ texto, to, href, icono, estilo = 'primario' }) {
+  const Icono = ICONOS[icono];
+  const className = `btn btn-lg ${estilo === 'claro' ? 'sv-btn-light' : 'btn-primary'}`;
+  const contenido = <>{Icono && <Icono size={18} />}{texto}</>;
+  return to
+    ? <Link to={to} className={className}>{contenido}</Link>
+    : <a href={href} className={className}>{contenido}</a>;
+}
+
+// Cabecera a pantalla completa con foto oscurecida.
+// El tamaño del título se ajusta a su línea más larga para que nunca se salga.
+// Opcionales: `encuadre` = object-position de la foto (p. ej. '50% 10%' para no cortar una cara);
+// `sombra: 'fuerte'` = degradado más oscuro para fotos muy claras.
+export default function ServiciosHero({ titulo, frase, foto, acciones = [], encuadre, sombra }) {
+  const letras = Math.max(...titulo.map((l) => l.length));
+  return (
+    <section
+      className={`sv-hero ${sombra === 'fuerte' ? 'sv-hero--sombra-fuerte' : ''}`}
+      style={{ '--sv-letras': letras, ...(encuadre ? { '--sv-encuadre': encuadre } : {}) }}
+    >
+      <Foto foto={foto} className="sv-hero-foto" prioridad />
+      <div className="sv-hero-shade" aria-hidden="true" />
+      <div className="container sv-hero-inner">
+        <h1 className="sv-hero-title">
+          {titulo.map((linea) => (
+            <span key={linea}>{linea} </span>
+          ))}
+        </h1>
+        <p className="sv-hero-frase">{frase}</p>
+        <div className="sv-hero-actions">
+          {acciones.map((a) => <Accion key={a.texto} {...a} />)}
+        </div>
+      </div>
+    </section>
+  );
+}

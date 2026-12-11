@@ -11,6 +11,7 @@ import Taller from './pages/Taller';
 import ChapaPintura from './pages/ChapaPintura';
 import CitaChapa from './pages/CitaChapa';
 import Exportacion from './pages/Exportacion';
+import RutaCoche from './pages/RutaCoche';
 import Catalogo from './pages/Catalogo';
 import CarDetailPage from './pages/CarDetailPage';
 import AdminLogin from './pages/AdminLogin';
@@ -42,6 +43,7 @@ export default function App() {
                 <Route path="/chapa-y-pintura" element={<ChapaPintura />} />
                 <Route path="/chapa-y-pintura/cita" element={<CitaChapa />} />
                 <Route path="/exportacion" element={<Exportacion />} />
+                <Route path="/exportacion/ruta" element={<RutaCoche />} />
                 <Route path="/catalogo" element={<Catalogo />} />
                 <Route path="/catalogo/:id" element={<CarDetailPage />} />
                 <Route path="/admin" element={<AdminLogin />} />

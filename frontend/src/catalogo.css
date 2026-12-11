@@ -1,0 +1,296 @@
+/* =========================================================
+   CATÁLOGO — solo estilos (la lógica de filtros está en pages/Catalogo.jsx)
+   La tarjeta de coche está en index.css porque también la usa la portada.
+   ========================================================= */
+
+/* ---------- Cabecera con foto (versión baja de .sv-hero) ---------- */
+.cat-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(300px, 46svh, 460px);
+  padding: clamp(40px, 7vh, 72px) 0;
+  background: #0e0f12;
+  color: #fff
+}
+
+.cat-hero > .container {
+  width: 100%
+}
+
+.cat-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(8, 8, 10, 0.9) 0%, rgba(8, 8, 10, 0.72) 40%, rgba(8, 8, 10, 0.3) 75%, rgba(8, 8, 10, 0.15) 100%),
+    linear-gradient(180deg, rgba(8, 8, 10, 0.2) 0%, rgba(8, 8, 10, 0) 40%, var(--bg-base) 100%)
+}
+
+/* Raya roja inferior, igual que las cabeceras interiores antiguas */
+.cat-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 80px;
+  height: 3px;
+  background: var(--red)
+}
+
+.cat-hero-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.4rem, 1.6rem + 9vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45)
+}
+
+.cat-hero-title span {
+  display: block;
+  animation: sv-subir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both
+}
+
+.cat-hero-frase {
+  max-width: 38ch;
+  margin-top: 16px;
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+  animation: sv-subir 0.9s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both
+}
+
+/* ---------- Sección de resultados ---------- */
+.cat-section {
+  background: var(--bg-base);
+  padding-top: clamp(24px, 4vw, 44px)
+}
+
+.cat-layout {
+  display: flex;
+  gap: clamp(20px, 2.5vw, 32px);
+  align-items: flex-start
+}
+
+.filters-panel {
+  width: 260px;
+  flex-shrink: 0
+}
+
+.cat-results {
+  flex: 1;
+  min-width: 0
+}
+
+/* ---------- Panel de filtros ---------- */
+.cat-filters {
+  position: sticky;
+  top: calc(var(--nav-h) + 16px);
+  padding: 20px 18px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--red);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md)
+}
+
+.cat-filters-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: 14px
+}
+
+.cat-filters-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase
+}
+
+.cat-clear {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border-steel);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s
+}
+
+.cat-clear:hover {
+  border-color: var(--red);
+  color: var(--red)
+}
+
+.cat-field + .cat-field {
+  margin-top: 14px
+}
+
+/* Campos algo más compactos que en los formularios de cita */
+.cat-filters .form-input,
+.cat-filters .form-select {
+  min-height: 44px;
+  padding-top: 9px;
+  padding-bottom: 9px
+}
+
+/* ---------- Cabecera de resultados ---------- */
+.cat-count {
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary)
+}
+
+/* Tres columnas junto al panel de filtros en portátil.
+   Mientras llegan resultados nuevos, la cuadrícula anterior se atenúa */
+.cat-results .cars-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  transition: opacity 0.25s ease
+}
+
+.cars-grid.is-loading {
+  opacity: 0.5
+}
+
+.cat-skeleton {
+  height: 400px
+}
+
+.cat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 72px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1.5px dashed var(--border-steel);
+  border-radius: var(--radius-lg)
+}
+
+.cat-empty-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-primary)
+}
+
+.cat-empty-text {
+  color: var(--text-secondary)
+}
+
+/* ---------- Paginación ---------- */
+.cat-pages {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 40px
+}
+
+.cat-page {
+  min-width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border-steel);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s
+}
+
+.cat-page:hover {
+  border-color: var(--steel);
+  color: var(--text-primary)
+}
+
+.cat-page.is-active {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff
+}
+
+/* ---------- Móvil ---------- */
+.cat-toggle {
+  display: none;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 16px
+}
+
+@media (max-width: 768px) {
+  .cat-hero {
+    min-height: 260px
+  }
+
+  .cat-layout {
+    flex-direction: column;
+    align-items: stretch
+  }
+
+  .cat-toggle {
+    display: flex
+  }
+
+  .filters-panel {
+    display: none;
+    width: 100%
+  }
+
+  .filters-panel.show {
+    display: block;
+    margin-bottom: 8px
+  }
+
+  .cat-filters {
+    position: static;
+    box-shadow: none
+  }
+
+  .filters-grid-mobile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+  }
+
+  .cat-field + .cat-field {
+    margin-top: 0
+  }
+
+  .cat-hero-shade {
+    background:
+      linear-gradient(180deg, rgba(8, 8, 10, 0.55) 0%, rgba(8, 8, 10, 0.75) 55%, var(--bg-base) 100%)
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-hero-title span,
+  .cat-hero-frase {
+    animation: none
+  }
+}

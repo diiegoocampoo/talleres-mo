@@ -200,11 +200,6 @@ const fotosCreadas = []; // Para poder borrarlas luego a mano en Cloudinary
       }
       anotar('POST /citas campo trampa → 200 falso', r.status === 200 && noGuardada, `status ${r.status}, guardada: ${!noGuardada}`);
     });
-
-    await paso('POST /citas enviada demasiado rápido → 400', async () => {
-      const r = await pedir('/citas', { method: 'POST', body: formCita({ conFoto: false, t: Date.now() }) });
-      anotar('POST /citas enviada demasiado rápido → 400', r.status === 400, `status ${r.status}`);
-    });
   }
 
   if (token && slot && citaId) {

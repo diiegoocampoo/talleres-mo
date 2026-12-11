@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useForm } from 'react-hook-form';
@@ -6,42 +6,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import toast from 'react-hot-toast';
 import { sendAppointment } from '../services/api';
-import ServiceCard from '../components/ServiceCard';
-import { IconCalendar, IconPhone } from '../components/Icons';
-const services = [
-  {
-    icon: '🛢️', title: 'Mantenimiento', image: '/img/mantenimiento.jpg',
-    description: 'Cambio de aceite, filtros y revisiones periódicas.'
-  },
-  {
-    icon: '⚙️', title: 'Reparación mecánica', image: '/img/reparacion.jpg',
-    description: 'Diagnóstico y reparación de cualquier avería.'
-  },
-  {
-    icon: '🛞', title: 'Neumáticos', image: '/img/neumaticos.jpg',
-    description: 'Montaje, equilibrado y alineación. Todas las marcas.'
-  },
-  {
-    icon: '🛑', title: 'Frenos', image: '/img/frenos.jpg',
-    description: 'Revisión y cambio de pastillas, discos y líquido.'
-  },
-  {
-    icon: '💻', title: 'Diagnóstico electrónico', image: '/img/diagnostico.jpg',
-    description: 'Lectura de códigos y diagnóstico completo.'
-  },
-  {
-    icon: '❄️', title: 'Aire acondicionado', image: '/img/aire.jpg',
-    description: 'Recarga de gas y mantenimiento del sistema.'
-  },
-  {
-    icon: '📋', title: 'ITV / Revisión', image: '/img/itv.jpg',
-    description: 'Revisión previa para pasar la ITV sin problemas.'
-  },
-  {
-    icon: '📋', title: 'Otros servicios', image: '/img/otros.jpg',
-    description: 'Servicios a peticion del cliente.'
-  },
-];
+import ServiciosHero from '../components/servicios/ServiciosHero';
+import ServiciosCarrusel from '../components/servicios/ServiciosCarrusel';
+import { useReveal, fondoCss } from '../components/servicios/hooks';
+import { cabecera, seccionServicios, fondoCita, servicios, accionServicio } from '../data/taller';
+import '../servicios.css';
+
+// Los títulos de los servicios son también las opciones del formulario de cita
+const services = servicios.map((s) => ({ title: s.titulo }));
 const schema = z.object({
   nombre: z.string().min(2, 'Mínimo 2 caracteres'),
   telefono: z.string().min(9, 'Teléfono no válido'),
@@ -56,7 +28,18 @@ const schema = z.object({
 });
 export default function Taller() {
   const { hash } = useLocation();
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, reset, setValue, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(schema) });
+  const serviciosRef = useRef(null);
+  useReveal(serviciosRef);
+
+  // "Pedir cita" desde la vista ampliada de un servicio: baja al formulario
+  // con ese servicio ya elegido (solo rellena el campo; el envío no cambia)
+  const pedirCita = (servicio) => {
+    setValue('servicio', servicio.titulo);
+    document.getElementById('cita-nombre')?.focus({ preventScroll: true });
+    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('cita')?.scrollIntoView({ behavior: suave ? 'smooth' : 'auto' });
+  };
 
   useEffect(() => {
     if (hash === '#cita') {
@@ -69,25 +52,15 @@ export default function Taller() {
   return (
     <>
       <Helmet><title>Taller — Talleres Mecánicos M.O.</title></Helmet>
-      <section className="page-hero">
-        <div className="container">
-          <div className="section-label animate-fadeInUp">Nuestros servicios</div>
-          <h1 className="section-title animate-fadeInUp delay-1">Taller Mecánico</h1>
-          <p className="section-desc animate-fadeInUp delay-2">Especialistas en todo tipo de vehículos.</p>
-          <div className="hero-actions animate-fadeInUp delay-3">
-            <a href="#cita" className="btn btn-primary"><IconCalendar size={18} />Pedir cita</a>
-            <a href="tel:669851778" className="btn btn-ghost"><IconPhone size={18} />669 85 17 78</a>
-          </div>
+      <ServiciosHero {...cabecera} />
+      <section ref={serviciosRef} className="sv-servicios" style={{ '--sv-fondo': fondoCss(seccionServicios.fondo) }} aria-labelledby="servicios-titulo">
+        <div className="container" data-reveal>
+          <h2 id="servicios-titulo" className="sv-servicios-titulo">{seccionServicios.titulo}</h2>
+          <p className="sv-servicios-intro">{seccionServicios.intro}</p>
         </div>
+        <ServiciosCarrusel servicios={servicios} accion={accionServicio} onAccion={pedirCita} etiqueta="Servicios del taller" />
       </section>
-      <section className="section" style={{ background: 'var(--bg-base)' }}>
-        <div className="container">
-          <div className="services-grid">
-            {services.map((s, i) => <ServiceCard key={s.title} {...s} index={i} />)}
-          </div>
-        </div>
-      </section>
-      <section id="cita" className="section" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)' }}>
+      <section id="cita" className="section sv-fondo-suave" style={{ '--sv-fondo': fondoCss(fondoCita) }}>
         <div className="container" style={{ maxWidth: 780 }}>
           <div className="section-label">Reserva online</div>
           <h2 className="section-title">Pedir Cita</h2>

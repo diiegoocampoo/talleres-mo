@@ -1,6 +1,9 @@
-import React from 'react';
+import { useLocation } from 'react-router-dom';
 
 export default function WhatsAppButton() {
+  const { pathname } = useLocation();
+  // En "La ruta de tu coche" el botón de su barra fija ya abre WhatsApp: no se duplica
+  if (pathname === '/exportacion/ruta') return null;
   const phoneNumber = '34669851778';
   const message = 'Hola! Te escribo desde la web de Talleres M.O. y me gustaría recibir información.';
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;

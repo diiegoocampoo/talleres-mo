@@ -9,7 +9,7 @@ export default function LazyImage({ src, alt, style={} }) {
     return () => o.disconnect();
   }, []);
   return (
-    <div ref={ref} style={{ ...style, overflow:'hidden', background:'var(--bg-raised)' }}>
+    <div ref={ref} style={{ overflow:'hidden', background:'var(--bg-raised)', ...style }}>
       {inView && <img src={src} alt={alt} onLoad={()=>setLoaded(true)} className={`img-lazy ${loaded?'loaded':''}`} style={{ width:'100%', height:'100%', objectFit:'cover' }} />}
     </div>
   );
