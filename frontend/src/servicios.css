@@ -144,6 +144,45 @@
   }
 }
 
+/* Datos rápidos bajo los botones (solo Inicio): línea discreta con iconos, sin cajas */
+.sv-hero-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+  animation: sv-subir 0.9s 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both
+}
+
+.sv-hero-datos li,
+.sv-hero-datos a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px
+}
+
+.sv-hero-datos a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 4px
+}
+
+.sv-hero-datos a:hover {
+  color: #fff;
+  text-decoration-color: var(--red)
+}
+
+.sv-hero-datos svg {
+  flex-shrink: 0;
+  color: var(--red)
+}
+
 /* ---------- Sección de servicios (siempre oscura, con foto desenfocada) ---------- */
 .sv-servicios {
   --focus: #f7b731;
@@ -274,6 +313,36 @@
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, 0.55);
   color: #fff
+}
+
+/* Tarjeta que lleva a otra página (Inicio): título y frase corta encima de la foto */
+.sv-card-texto {
+  position: absolute;
+  left: 18px;
+  right: 58px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px
+}
+
+.sv-card-texto .sv-card-title {
+  position: static
+}
+
+.sv-card-frase {
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: pretty
+}
+
+/* Algo más de degradado: el texto ocupa más alto que solo el título */
+.sv-card--enlace .sv-card-shade {
+  background: linear-gradient(0deg, rgba(6, 6, 8, 0.96) 0%, rgba(6, 6, 8, 0.72) 38%, rgba(6, 6, 8, 0) 72%)
 }
 
 /* Franja roja: tarjeta del centro (carrusel) o señalada (escritorio) */

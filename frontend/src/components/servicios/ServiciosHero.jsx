@@ -18,7 +18,8 @@ function Accion({ texto, to, href, icono, estilo = 'primario' }) {
 // El tamaño del título se ajusta a su línea más larga para que nunca se salga.
 // Opcionales: `encuadre` = object-position de la foto (p. ej. '50% 10%' para no cortar una cara);
 // `sombra: 'fuerte'` = degradado más oscuro para fotos muy claras.
-export default function ServiciosHero({ titulo, frase, foto, acciones = [], encuadre, sombra }) {
+// `frase` es opcional; `children` se pinta debajo de los botones (Inicio: datos de contacto).
+export default function ServiciosHero({ titulo, frase, foto, acciones = [], encuadre, sombra, children }) {
   const letras = Math.max(...titulo.map((l) => l.length));
   return (
     <section
@@ -33,10 +34,11 @@ export default function ServiciosHero({ titulo, frase, foto, acciones = [], encu
             <span key={linea}>{linea} </span>
           ))}
         </h1>
-        <p className="sv-hero-frase">{frase}</p>
+        {frase && <p className="sv-hero-frase">{frase}</p>}
         <div className="sv-hero-actions">
           {acciones.map((a) => <Accion key={a.texto} {...a} />)}
         </div>
+        {children}
       </div>
     </section>
   );

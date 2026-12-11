@@ -12,17 +12,19 @@ const columnas = (n) => (n <= 4 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 4);
 // Servicios en carrusel circular (móvil y tablet) o en cuadrícula (escritorio).
 // Al pulsar una tarjeta se abre su vista ampliada (ServicioAbierto).
 // accion / onAccion: botón principal de la vista ampliada y qué hace al pulsarlo.
-export default function ServiciosCarrusel({ servicios, accion, onAccion, etiqueta = 'Servicios' }) {
+// onElegir (opcional): las tarjetas no se abren, llaman a onElegir(servicio) (Inicio: ir a su página).
+export default function ServiciosCarrusel({ servicios, accion, onAccion, onElegir, etiqueta = 'Servicios' }) {
   const escritorio = useMediaQuery('(min-width: 1024px)');
   const reducida = useReducedMotion();
   const [abierto, setAbierto] = useState(null); // { servicio, el }
   const origen = useRef(null);
 
   const abrir = useCallback((servicio, el) => {
+    if (onElegir) { onElegir(servicio); return; }
     origen.current = el;
     el.classList.add('is-abierta'); // la tarjeta se oculta: es la que "se abre"
     setAbierto({ servicio, el });
-  }, []);
+  }, [onElegir]);
 
   const onCerrada = useCallback((despues) => {
     const el = abierto?.el;
@@ -40,13 +42,14 @@ export default function ServiciosCarrusel({ servicios, accion, onAccion, etiquet
             <li key={s.titulo} data-reveal style={{ '--reveal-i': i }}>
               <ServicioCard
                 servicio={s}
+                enlace={!!onElegir}
                 onClick={(e) => abrir(s, e.currentTarget)}
               />
             </li>
           ))}
         </ul>
       ) : (
-        <Carrusel servicios={servicios} reducida={reducida} etiqueta={etiqueta} onAbrir={abrir} />
+        <Carrusel servicios={servicios} reducida={reducida} etiqueta={etiqueta} onAbrir={abrir} enlace={!!onElegir} />
       )}
       {abierto && (
         <ServicioAbierto
@@ -62,7 +65,7 @@ export default function ServiciosCarrusel({ servicios, accion, onAccion, etiquet
   );
 }
 
-function Carrusel({ servicios, reducida, etiqueta, onAbrir }) {
+function Carrusel({ servicios, reducida, etiqueta, onAbrir, enlace }) {
   const N = servicios.length;
   const slides = Array.from({ length: N * COPIAS }, (_, i) => servicios[i % N]);
   const scroller = useRef(null);
@@ -197,6 +200,7 @@ function Carrusel({ servicios, reducida, etiqueta, onAbrir }) {
                 ref={(el) => { tarjetas.current[i] = el; }}
                 servicio={s}
                 clon={clon}
+                enlace={enlace}
                 aria-label={clon ? undefined : `${s.titulo} (${(i % N) + 1} de ${N})`}
                 onClick={(e) => pulsar(i, e)}
                 onFocus={() => { if (i !== activoRef.current) irA(i); }}

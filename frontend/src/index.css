@@ -275,46 +275,6 @@ html.light .section-label-yellow {
   flex-wrap: wrap
 }
 
-/* Chips informativos (ubicación, horario, teléfono) */
-.info-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px
-}
-
-.info-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.5px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px)
-}
-
-html.light .info-chip {
-  background: rgba(255, 255, 255, 0.7);
-  border-color: var(--border-steel)
-}
-
-a.info-chip:hover {
-  border-color: var(--red)
-}
-
-.info-chip svg {
-  flex-shrink: 0;
-  color: var(--red)
-}
-
 /* =========================================================
    BOTONES
    ========================================================= */
@@ -492,53 +452,6 @@ a.info-chip:hover {
   border-radius: var(--radius-lg);
   padding: clamp(20px, 4vw, 35px);
   box-shadow: var(--shadow-sm)
-}
-
-/* ---------- Home: tarjetas de servicio principal ---------- */
-.home-feature {
-  padding: clamp(26px, 5vw, 40px) clamp(22px, 4.5vw, 36px);
-  display: flex;
-  flex-direction: column
-}
-
-.home-feature-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  background: rgba(214, 40, 40, 0.12);
-  border: 1px solid rgba(214, 40, 40, 0.25);
-  margin-bottom: 20px
-}
-
-.home-feature-icon.is-yellow {
-  background: rgba(247, 183, 49, 0.12);
-  border-color: rgba(247, 183, 49, 0.3)
-}
-
-.home-feature-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--fs-xl);
-  letter-spacing: 1.5px;
-  line-height: 1.05;
-  text-transform: uppercase;
-  margin-bottom: 14px
-}
-
-.home-feature-text {
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 28px;
-  font-size: 1rem;
-  flex: 1
-}
-
-.home-feature .btn {
-  align-self: flex-start
 }
 
 /* ---------- Tarjeta de coche (catálogo y portada) ---------- */
@@ -1114,113 +1027,6 @@ html.light .badge-electrico {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: clamp(14px, 2.5vw, 22px)
-}
-
-.home-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(16px, 3vw, 24px)
-}
-
-/* =========================================================
-   HOME HERO
-   ========================================================= */
-.home-hero {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  min-height: min(88vh, 860px);
-  min-height: min(88svh, 860px);
-  padding: clamp(56px, 10vw, 96px) 0;
-  background: var(--bg-nav)
-}
-
-.home-hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0
-}
-
-/* La foto va en su propia capa (z-index 0) y los degradados encima (z-index 1).
-   Antes la animación de entrada subía la foto por encima del degradado y el texto quedaba sobre la foto sin oscurecer. */
-.home-hero-bg img {
-  position: relative;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover
-}
-
-.home-hero-bg::before,
-.home-hero-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1
-}
-
-/* Oscuro a la izquierda (donde va el texto) y se aclara hacia la derecha para que la foto se vea */
-.home-hero-bg::before {
-  background: linear-gradient(90deg, rgba(14, 15, 18, 0.94) 0%, rgba(14, 15, 18, 0.86) 32%, rgba(14, 15, 18, 0.5) 58%, rgba(14, 15, 18, 0.12) 85%)
-}
-
-.home-hero-bg::after {
-  background: linear-gradient(to top, var(--bg-surface) 0%, transparent 30%)
-}
-
-/* En móvil el texto ocupa todo el ancho: oscurecemos de arriba abajo en vez de izquierda a derecha */
-@media (max-width: 768px) {
-  .home-hero-bg::before {
-    background: linear-gradient(180deg, rgba(14, 15, 18, 0.72) 0%, rgba(14, 15, 18, 0.84) 40%, rgba(14, 15, 18, 0.9) 100%)
-  }
-}
-
-.home-hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 720px
-}
-
-.home-hero-title {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--fs-hero);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  /* 1 para que la tilde de MECÁNICOS no toque TALLERES */
-  line-height: 1;
-  color: #fff;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55)
-}
-
-/* Rojo de marca un punto más claro para superar 3:1 sobre la foto (AA, texto grande) */
-.home-hero-title span {
-  color: #e83a34
-}
-
-/* Etiqueta pequeña: rojo más claro que el de marca para que se lea sobre fondo oscuro (AA) */
-.home-hero .section-label {
-  color: #ff6b63;
-  font-size: 0.8rem;
-  letter-spacing: 3.5px;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7)
-}
-
-.home-hero-text {
-  font-size: var(--fs-lg);
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
-  line-height: 1.65;
-  margin: clamp(18px, 3vw, 28px) 0 clamp(26px, 4vw, 40px);
-  max-width: 540px
-}
-
-.home-hero .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px)
 }
 
 /* Banda roja de CTA */
@@ -2171,9 +1977,6 @@ html.light .skeleton::after {
    RESPONSIVE
    ========================================================= */
 @media (max-width: 768px) {
-  .home-grid {
-    grid-template-columns: 1fr !important
-  }
 
   .form-label {
     font-size: 0.75rem
@@ -2185,8 +1988,7 @@ html.light .skeleton::after {
   }
 
   /* Botones principales del hero a ancho completo en móvil */
-  .hero-actions .btn,
-  .home-hero .hero-actions .btn {
+  .hero-actions .btn {
     flex: 1 1 100%
   }
 
@@ -2270,14 +2072,6 @@ html.light .skeleton::after {
   .whatsapp-btn {
     animation: none
   }
-}
-
-/* =========================================================
-   CHAPA Y PINTURA
-   ========================================================= */
-/* Tarjeta de la portada que ocupa todo el ancho de la rejilla */
-.home-feature-wide {
-  grid-column: 1 / -1
 }
 
 /* "Cómo funciona" en 3 pasos */
