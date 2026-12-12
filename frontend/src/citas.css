@@ -170,7 +170,7 @@
 .cita-vacio { padding: 20px; text-align: center; color: var(--text-secondary) }
 .cita-vacio a,
 .cita-pie a,
-.cita-ok-sub a { color: var(--red); font-weight: 600 }
+.cita-ok-sub a { color: var(--red-texto); font-weight: 600 }
 .cita-pie { margin-top: 16px; text-align: center; font-size: 0.85rem; color: var(--text-muted) }
 .cita-pie a { display: inline-flex; align-items: center; gap: 4px }
 
@@ -352,7 +352,7 @@
   font-size: 0.8rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--red-texto);
   margin: 18px 0 10px
 }
 .ac-estados { display: flex; flex-wrap: wrap; gap: 6px }

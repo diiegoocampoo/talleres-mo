@@ -22,8 +22,11 @@
 
   /* Texto */
   --text-primary: #f0f0f4;
-  --text-secondary: #b3b3c2;
-  --text-muted: #8d8d9f;
+  /* Contraste AA (≥4.5:1) sobre las tarjetas #42444f */
+  --text-secondary: #c2c2cf;
+  --text-muted: #b0b0c0;
+  /* Rojo para TEXTO sobre fondo oscuro (el --red de los botones no llega a 4.5:1 como texto) */
+  --red-texto: #ff7a7a;
   --text-on-dark: #f0f0f4;
 
   --border: rgba(255, 255, 255, 0.08);
@@ -78,6 +81,7 @@ html.light {
   --text-primary: #14141a;
   --text-secondary: #3f3f4e;
   --text-muted: #67677a;
+  --red-texto: #b3261e;
   --border: rgba(0, 0, 0, 0.09);
   --border-steel: rgba(0, 0, 0, 0.16);
   --focus: #a31515;
@@ -189,11 +193,11 @@ section[id] {
    ========================================================= */
 .section-label {
   font-family: var(--font-display);
-  font-size: var(--fs-xs);
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--red-texto);
   margin-bottom: 10px;
   display: flex;
   align-items: center;
@@ -803,10 +807,10 @@ html.light .section-label-yellow {
 
 .form-section-title {
   font-family: var(--font-display);
-  font-size: var(--fs-xs);
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 4px;
-  color: var(--red);
+  letter-spacing: 2px;
+  color: var(--red-texto);
   text-transform: uppercase;
   margin-bottom: 20px
 }
@@ -833,9 +837,9 @@ html.light .section-label-yellow {
 .form-label {
   display: block;
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--steel-light);
   margin-bottom: 7px
@@ -1418,7 +1422,7 @@ html.light .badge-electrico {
 }
 
 .mobile-menu-link.active {
-  color: var(--red);
+  color: var(--red-texto);
   background: rgba(214, 40, 40, 0.1);
   box-shadow: inset 3px 0 0 var(--red)
 }
@@ -1555,8 +1559,8 @@ html.light .badge-electrico {
   }
 
   .nav-logo-sub {
-    font-size: 0.52rem;
-    letter-spacing: 2px
+    font-size: 0.7rem;
+    letter-spacing: 1.5px
   }
 
   .nav-mobile-actions .nav-icon-btn {
@@ -1643,7 +1647,7 @@ html.light .badge-electrico {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 3px;
-  color: var(--red);
+  color: var(--red-texto);
   text-transform: uppercase;
   margin-bottom: 14px
 }
@@ -2041,10 +2045,6 @@ html.light .skeleton::after {
    RESPONSIVE
    ========================================================= */
 @media (max-width: 768px) {
-
-  .form-label {
-    font-size: 0.75rem
-  }
 
   .divider {
     margin: 28px 0 !important;
