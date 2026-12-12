@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { enlaceWhatsApp, mensajeWhatsApp } from '../data/contacto';
 import { useCocheActual } from '../data/cocheActual';
@@ -5,8 +6,20 @@ import { useCocheActual } from '../data/cocheActual';
 export default function WhatsAppButton() {
   const { pathname } = useLocation();
   const coche = useCocheActual();
+  // Mientras se escribe en un formulario el botón se aparta para no tapar campos ni el teclado
+  const [escribiendo, setEscribiendo] = useState(false);
+  useEffect(() => {
+    const esCampo = (el) => el && el.matches?.('input:not([type=checkbox]):not([type=radio]), textarea, select');
+    const entra = (e) => { if (esCampo(e.target)) setEscribiendo(true); };
+    const sale = (e) => { if (esCampo(e.target) && !esCampo(e.relatedTarget)) setEscribiendo(false); };
+    document.addEventListener('focusin', entra);
+    document.addEventListener('focusout', sale);
+    return () => { document.removeEventListener('focusin', entra); document.removeEventListener('focusout', sale); };
+  }, []);
   // En "La ruta de tu coche" el botón de su barra fija ya abre WhatsApp: no se duplica
   if (pathname === '/exportacion/ruta') return null;
+  // En el panel de administración y en el formulario de cita de chapa (con su propio enlace de teléfono) no se muestra
+  if (pathname.startsWith('/admin') || pathname === '/chapa-y-pintura/cita') return null;
   // El mensaje ya escrito depende de la página (y del coche en la ficha)
   const whatsappUrl = enlaceWhatsApp(mensajeWhatsApp(pathname, pathname.startsWith('/catalogo/') ? coche : null));
 
@@ -15,7 +28,9 @@ export default function WhatsAppButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="whatsapp-btn"
+      className={`whatsapp-btn${escribiendo ? ' is-oculto' : ''}`}
+      aria-hidden={escribiendo || undefined}
+      tabIndex={escribiendo ? -1 : undefined}
       aria-label="Contactar por WhatsApp"
     >
       <svg viewBox="0 0 448 512" width="28" height="28" fill="currentColor" aria-hidden="true">

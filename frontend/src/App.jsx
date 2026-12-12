@@ -16,6 +16,7 @@ import Catalogo from './pages/Catalogo';
 import CarDetailPage from './pages/CarDetailPage';
 import AdminLogin from './pages/AdminLogin';
 import AdminPanel from './pages/AdminPanel';
+import NotFound from './pages/NotFound';
 import WhatsAppButton from './components/WhatsAppButton';
 import MobileActionBar from './components/MobileActionBar';
 import './index.css';
@@ -48,7 +49,7 @@ export default function App() {
                 <Route path="/catalogo/:id" element={<CarDetailPage />} />
                 <Route path="/admin" element={<AdminLogin />} />
                 <Route path="/admin/panel" element={<PrivateRoute><AdminPanel /></PrivateRoute>} />
-                <Route path="*" element={<div style={{ textAlign: 'center', padding: '120px 20px', fontFamily: 'var(--font-display)', letterSpacing: 3 }}><div style={{ fontSize: '5rem', marginBottom: 16 }}>404</div><div style={{ fontSize: '1.5rem', textTransform: 'uppercase', marginBottom: 24 }}>Página no encontrada</div><a href="/" style={{ color: 'var(--red)' }}>Volver →</a></div>} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
             <Footer />

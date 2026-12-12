@@ -645,3 +645,14 @@
     flex: 1 1 100%
   }
 }
+
+/* Página 404 */
+.no-encontrada-codigo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(5rem, 3rem + 10vw, 9rem);
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--red);
+  letter-spacing: 4px
+}

@@ -1819,9 +1819,17 @@ a.footer-contact:hover {
   justify-content: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   z-index: 999;
-  transition: transform 0.22s var(--ease), background-color 0.22s, bottom 0.22s;
+  transition: transform 0.22s var(--ease), background-color 0.22s, bottom 0.22s, opacity 0.22s;
   text-decoration: none;
   animation: pulse-wa 2s infinite
+}
+
+/* Se aparta mientras se escribe en un formulario */
+.whatsapp-btn.is-oculto {
+  opacity: 0;
+  transform: translateY(24px) scale(0.8);
+  pointer-events: none;
+  animation: none
 }
 
 .whatsapp-btn:hover {
