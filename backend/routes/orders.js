@@ -38,8 +38,18 @@ router.post('/', orderLimiter, validateOrder, async (req, res) => {
 });
 
 // POST /api/orders/interest — Interés en un coche del catálogo
-router.post('/interest', orderLimiter, async (req, res) => {
+const validateInterest = [
+  body('nombre').trim().notEmpty().withMessage('El nombre es obligatorio').isLength({ max: 100 }),
+  body('telefono').trim().notEmpty().withMessage('El teléfono es obligatorio').isLength({ max: 30 }),
+  body('email').optional({ values: 'falsy' }).isEmail().withMessage('Email no válido'),
+  body('mensaje').optional().isLength({ max: 2000 }).withMessage('El mensaje es demasiado largo'),
+  body('cocheId').trim().notEmpty().withMessage('Falta el coche')
+];
+
+router.post('/interest', orderLimiter, validateInterest, async (req, res) => {
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
     sendCarInterestEmail(req.body).catch(err => console.error('Error enviando email de interés:', err));
     res.json({ message: '¡Mensaje enviado! El equipo de Talleres M.O. te contactará pronto.' });
   } catch (error) {
