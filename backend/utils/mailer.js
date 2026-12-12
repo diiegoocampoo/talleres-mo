@@ -105,7 +105,7 @@ const sendOrderEmail = async (data) => {
   const mailToWorkshop = {
     from: `"Web Talleres M.O." <${process.env.EMAIL_USER}>`,
     to: process.env.EMAIL_TO,
-    subject: `Nuevo pedido bajo demanda — ${data.nombre} — ${data.marca} ${data.modelo}`,
+    subject: `Nuevo pedido bajo demanda — ${data.nombre}${data.marca ? ` — ${data.marca} ${data.modelo || ''}` : ''}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="background: #1a1a2e; color: #e94560; padding: 20px; margin: 0;">
@@ -115,8 +115,8 @@ const sendOrderEmail = async (data) => {
           <h3>Datos del cliente</h3>
           <p><strong>Nombre:</strong> ${data.nombre}</p>
           <p><strong>Teléfono:</strong> ${data.telefono}</p>
-          <p><strong>Email:</strong> ${data.email}</p>
-          <p><strong>País de destino:</strong> ${data.paisDestino}</p>
+          <p><strong>Email:</strong> ${data.email || 'No indicado'}</p>
+          <p><strong>País de destino:</strong> ${data.paisDestino || 'No indicado'}</p>
           ${data.whatsapp ? '<p>✅ <strong>Quiere contacto por WhatsApp</strong></p>' : ''}
           ${data.urgente ? '<p>⚠️ <strong>ES URGENTE</strong></p>' : ''}
           

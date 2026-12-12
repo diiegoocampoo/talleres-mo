@@ -16,8 +16,9 @@ const orderLimiter = rateLimit({
 const validateOrder = [
   body('nombre').trim().notEmpty().withMessage('El nombre es obligatorio'),
   body('telefono').trim().notEmpty().withMessage('El teléfono es obligatorio'),
-  body('email').isEmail().withMessage('Email no válido'),
-  body('paisDestino').trim().notEmpty().withMessage('El país de destino es obligatorio'),
+  // Email y país son opcionales: basta con nombre, teléfono y qué coche busca
+  body('email').optional({ values: 'falsy' }).isEmail().withMessage('Email no válido'),
+  body('descripcion').trim().notEmpty().withMessage('Cuéntanos qué coche buscas'),
 ];
 
 // POST /api/orders — Pedido bajo demanda

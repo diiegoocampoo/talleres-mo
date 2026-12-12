@@ -919,6 +919,70 @@ html.light .form-error {
   min-width: 0
 }
 
+/* Bloque plegable de campos opcionales (Exportación: Afinar búsqueda) */
+.form-mas {
+  margin: 4px 0 18px;
+  border: 1.5px solid var(--border-steel);
+  border-radius: var(--radius)
+}
+
+.form-mas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-primary)
+}
+
+.form-mas summary::-webkit-details-marker {
+  display: none
+}
+
+.form-mas summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--red)
+}
+
+.form-mas[open] summary::after {
+  content: '–'
+}
+
+.form-mas[open] summary {
+  border-bottom: 1px solid var(--border)
+}
+
+.form-mas > .form-grid-2 {
+  padding: 18px 16px 0
+}
+
+/* Línea pequeña bajo el botón de enviar */
+.form-nota {
+  margin-top: 14px;
+  text-align: center;
+  font-size: var(--fs-base);
+  color: var(--text-secondary)
+}
+
+.form-nota a {
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px
+}
+
 .form-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
