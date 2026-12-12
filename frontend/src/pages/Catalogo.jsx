@@ -74,7 +74,10 @@ export default function Catalogo() {
 
   return (
     <>
-      <Helmet><title>Catálogo — Talleres Mecánicos M.O.</title></Helmet>
+      <Helmet>
+        <title>Coches en venta — Catálogo de Talleres Mecánicos M.O.</title>
+        <meta name="description" content="Coches disponibles en Talleres M.O., Maliaño (Cantabria). Consulta precio y disponibilidad por WhatsApp o llama al 669 85 17 78." />
+      </Helmet>
 
       {/* Cabecera con foto, mismo sistema que Taller y Chapa y Pintura (más baja) */}
       <section className="cat-hero">

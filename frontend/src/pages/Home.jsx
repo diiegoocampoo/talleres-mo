@@ -18,7 +18,7 @@ export default function Home() {
   useReveal(serviciosRef);
   return (
     <>
-      <Helmet><title>Talleres Mecánicos M.O. — Maliaño, Cantabria</title><meta name="description" content="Taller mecánico en Maliaño. Reparación, mantenimiento y exportación. C. Alday 36." /></Helmet>
+      <Helmet><title>Talleres Mecánicos M.O. — Maliaño, Cantabria</title><meta name="description" content="Taller mecánico, chapa y pintura y venta de coches en Maliaño (Cantabria). C. Alday 36. Pide cita online, llama al 669 85 17 78 o escríbenos por WhatsApp." /></Helmet>
       {/* Misma cabecera que Taller, Chapa y Pintura y Exportación (foto con prioridad, sin lazy) */}
       <ServiciosHero {...cabecera}>
         <ul className="sv-hero-datos" aria-label="Datos de contacto">

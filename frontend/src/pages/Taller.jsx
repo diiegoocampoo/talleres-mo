@@ -51,7 +51,10 @@ export default function Taller() {
   const onSubmit = async (data) => { try { await sendAppointment(data); toast.success('¡Solicitud enviada!'); reset(); } catch (e) { toast.error(e.message || 'Error al enviar'); } };
   return (
     <>
-      <Helmet><title>Taller — Talleres Mecánicos M.O.</title></Helmet>
+      <Helmet>
+        <title>Taller mecánico en Maliaño — Talleres Mecánicos M.O.</title>
+        <meta name="description" content="Taller mecánico en Maliaño (Cantabria): mantenimiento, reparación, neumáticos, frenos, diagnóstico, aire acondicionado e ITV. Pide cita online o llama al 669 85 17 78." />
+      </Helmet>
       <ServiciosHero {...cabecera} />
       <section ref={serviciosRef} className="sv-servicios" style={{ '--sv-fondo': fondoCss(seccionServicios.fondo) }} aria-labelledby="servicios-titulo">
         <div className="container" data-reveal>

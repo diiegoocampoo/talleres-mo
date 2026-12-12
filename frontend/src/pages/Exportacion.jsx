@@ -68,7 +68,10 @@ export default function Exportacion() {
   const onInvalido = () => toast.error('Revisa los campos marcados');
   return (
     <>
-      <Helmet><title>Exportación — Talleres Mecánicos M.O.</title></Helmet>
+      <Helmet>
+        <title>Exportación de coches — Talleres Mecánicos M.O.</title>
+        <meta name="description" content="Venta y exportación internacional de vehículos desde Cantabria, con catálogo y búsqueda personalizada. Cuéntanos qué coche buscas y lo encontramos por ti." />
+      </Helmet>
       <ServiciosHero {...cabecera} />
       <section ref={serviciosRef} className="sv-servicios" style={{ '--sv-fondo': fondoCss(seccionServicios.fondo) }} aria-labelledby="servicios-titulo">
         <div className="container" data-reveal>

@@ -14,7 +14,7 @@ export default function AdminLogin() {
   const submit = async (e) => { e.preventDefault(); setLoading(true); try { const d = await loginAdmin(username, password); login(d.token, d.admin); navigate('/admin/panel'); } catch(err){ toast.error(err.message||'Credenciales incorrectas'); } finally{ setLoading(false); } };
   return (
     <>
-      <Helmet><title>Admin — Talleres M.O.</title></Helmet>
+      <Helmet><title>Admin — Talleres M.O.</title><meta name="robots" content="noindex, nofollow" /></Helmet>
       <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', background:'var(--bg-base)', padding:24 }}>
         <div style={{ width:'100%', maxWidth:380 }}>
           <div style={{ textAlign:'center', marginBottom:36 }}>

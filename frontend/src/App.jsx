@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
+import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -23,6 +23,15 @@ import './index.css';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+// Dirección oficial de cada página para Google (evita duplicados con ?parámetros o barras finales)
+const DOMINIO = 'https://talleresmo.com';
+function Canonica() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/admin')) return null;
+  const ruta = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
+  return <Helmet><link rel="canonical" href={DOMINIO + ruta} /></Helmet>;
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -35,6 +44,7 @@ export default function App() {
         <AuthProvider>
           <BrowserRouter>
             <ScrollToTop />
+            <Canonica />
             <Toaster position="top-right" toastOptions={{ style: { background: 'var(--bg-card)', color: 'var(--text-primary)', border: '1px solid var(--border)', fontFamily: 'var(--font-body)' } }} />
             <Navbar />
             <main>
