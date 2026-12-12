@@ -165,6 +165,12 @@
 .cita-nav { display: flex; gap: 10px; margin-top: 24px }
 .cita-nav .btn { flex: 1; justify-content: center }
 .cita-nav .btn-ghost { flex: 0 0 auto }
+.cita-nav .btn { white-space: nowrap }
+/* Móvil estrecho: el botón principal a todo el ancho y Atrás debajo, para que no se parta en dos líneas */
+@media (max-width: 440px) {
+  .cita-nav { flex-direction: column-reverse }
+  .cita-nav .btn, .cita-nav .btn-ghost { flex: none; width: 100% }
+}
 
 .cita-cargando,
 .cita-vacio { padding: 20px; text-align: center; color: var(--text-secondary) }
