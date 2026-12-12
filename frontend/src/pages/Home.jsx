@@ -3,11 +3,12 @@ import { Helmet } from 'react-helmet-async';
 import { useState, useEffect, useRef } from 'react';
 import { getFeaturedCars } from '../services/api';
 import CarCard from '../components/CarCard';
-import { IconPin, IconClock, IconPhone } from '../components/Icons';
+import { IconPin, IconClock, IconPhone, IconCar } from '../components/Icons';
 import ServiciosHero from '../components/servicios/ServiciosHero';
 import ServiciosCarrusel from '../components/servicios/ServiciosCarrusel';
 import { useReveal, fondoCss } from '../components/servicios/hooks';
 import { cabecera, datos, seccionServicios, servicios } from '../data/inicio';
+import { direccion, horario, telefono } from '../data/contacto';
 import '../servicios.css';
 export default function Home() {
   const [featured, setFeatured] = useState([]);
@@ -24,6 +25,7 @@ export default function Home() {
           <li><IconPin size={16} />{datos.lugar}</li>
           <li><IconClock size={16} />{datos.horario}</li>
           <li><a href={datos.telefono.enlace}><IconPhone size={16} />{datos.telefono.visible}</a></li>
+          <li><Link to={datos.catalogo.to}><IconCar size={16} />{datos.catalogo.texto}</Link></li>
         </ul>
       </ServiciosHero>
 
@@ -47,12 +49,31 @@ export default function Home() {
           </div>
         </section>
       )}
+      {/* Dónde estamos: dirección, horario y cómo llegar (mismos datos que el pie) */}
+      <section className="donde" aria-labelledby="donde-titulo">
+        <div className="container donde-inner">
+          <div className="donde-cabeza">
+            <h2 id="donde-titulo" className="section-title">Dónde estamos</h2>
+            <p className="donde-calle">{direccion.calle}<span>{direccion.cp} {direccion.localidad}, {direccion.provincia}</span></p>
+          </div>
+          <dl className="donde-horario">
+            {horario.map((h) => (
+              <div key={h.dias}><dt>{h.dias}</dt><dd>{h.horas}</dd></div>
+            ))}
+          </dl>
+          <div className="donde-acciones">
+            <a href={direccion.mapa} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg"><IconPin size={18} />Cómo llegar</a>
+            <a href={telefono.enlace} className="btn btn-ghost btn-lg"><IconPhone size={18} />{telefono.visible}</a>
+          </div>
+        </div>
+      </section>
+
       <section className="section-sm cta-band">
         <div className="container">
           <h2 className="cta-band-title">¿Necesitas ayuda con tu vehículo?</h2>
           <p>Llámanos o rellena el formulario online.</p>
           <div className="cta-band-actions">
-            <a href="tel:669851778" className="btn btn-white btn-lg"><IconPhone size={18} />669 85 17 78</a>
+            <a href={telefono.enlace} className="btn btn-white btn-lg"><IconPhone size={18} />{telefono.visible}</a>
             <Link to="/taller#cita" className="btn btn-outline-light btn-lg">Pedir cita online</Link>
           </div>
         </div>

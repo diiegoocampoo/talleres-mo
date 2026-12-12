@@ -1,15 +1,21 @@
 // Contenido de la portada (/). Aquí se cambian textos y fotos sin tocar el diseño.
 // Las fotos son las versiones responsivas de src/data/fotos.js.
 import { fotoTaller, fotoAbolladura, fotoExportar } from './fotos';
+import { telefono, enlaceWhatsApp, mensajeWhatsApp } from './contacto';
 
 export const cabecera = {
+  // Línea pequeña encima del título (nombre del taller)
+  etiqueta: 'Talleres Mecánicos M.O. · Maliaño',
   // Cada elemento es una línea del título
-  titulo: ['Talleres', 'mecánicos', 'M.O.'],
+  titulo: ['Tu taller', 'de confianza', 'en Maliaño'],
+  frase: 'Mecánica, chapa y pintura y venta de coches. Presupuesto sin compromiso y te confirmamos la cita en menos de 24 h.',
   foto: fotoTaller,
-  // Botones de la cabecera. `to` = página de la web.
+  // En móvil la cabecera no ocupa toda la pantalla: se ve el principio de "Qué hacemos"
+  compacta: true,
+  // Botones de la cabecera. `to` = página de la web, `href` = enlace externo.
   acciones: [
-    { texto: 'Reservar cita', to: '/taller#cita', icono: 'cita' },
-    { texto: 'Ver catálogo', to: '/catalogo', estilo: 'claro' },
+    { texto: 'Pedir cita', to: '/taller#cita', icono: 'cita' },
+    { texto: 'Escríbenos por WhatsApp', href: enlaceWhatsApp(mensajeWhatsApp('/')), icono: 'whatsapp', estilo: 'claro', externo: true },
   ],
 };
 
@@ -17,7 +23,8 @@ export const cabecera = {
 export const datos = {
   lugar: 'Maliaño, Cantabria',
   horario: 'L–V 7:00–17:00',
-  telefono: { enlace: 'tel:669851778', visible: '669 85 17 78' },
+  telefono,
+  catalogo: { texto: 'Coches en venta', to: '/catalogo' },
 };
 
 export const seccionServicios = {

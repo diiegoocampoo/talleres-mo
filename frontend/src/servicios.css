@@ -183,6 +183,39 @@
   color: var(--red)
 }
 
+/* Línea pequeña sobre el título (Inicio: nombre del taller) */
+.sv-hero-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+  animation: sv-subir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both
+}
+
+.sv-hero-etiqueta::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  background: var(--red);
+  flex-shrink: 0
+}
+
+/* Cabecera compacta (Inicio) en móvil y tableta: mide lo que su contenido
+   y deja ver el principio de la sección siguiente */
+@media (max-width: 1023px) {
+  .sv-hero--compacta {
+    min-height: 0;
+    padding-top: 36px;
+    padding-bottom: 40px
+  }
+}
+
 /* ---------- Sección de servicios (siempre oscura, con foto desenfocada) ---------- */
 .sv-servicios {
   --focus: #f7b731;
@@ -793,4 +826,130 @@
 /* El título recibe el foco al abrir (para lectores de pantalla); no es interactivo */
 .sv-dlg-title:focus {
   outline: none
+}
+
+/* ---------- Inicio: Dónde estamos ---------- */
+.donde {
+  padding: clamp(48px, 3rem + 3vw, 88px) 0;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border)
+}
+
+.donde-inner {
+  display: grid;
+  gap: 28px
+}
+
+.donde-calle {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary)
+}
+
+.donde-calle span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--fs-md);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-secondary)
+}
+
+.donde-horario {
+  margin: 0
+}
+
+.donde-horario div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-base)
+}
+
+.donde-horario div:first-child {
+  border-top: 1px solid var(--border)
+}
+
+.donde-horario dt {
+  font-weight: 600;
+  color: var(--text-primary)
+}
+
+.donde-horario dd {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: right
+}
+
+.donde-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px
+}
+
+@media (max-width: 768px) {
+  .donde-acciones .btn {
+    flex: 1 1 100%
+  }
+}
+
+@media (min-width: 1024px) {
+  .donde-inner {
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-areas: 'cabeza horario' 'acciones horario';
+    column-gap: 64px;
+    align-items: start
+  }
+
+  .donde-cabeza { grid-area: cabeza }
+  .donde-horario { grid-area: horario }
+  .donde-acciones { grid-area: acciones }
+}
+
+/* Móvil: zonas de toque de al menos 44 px (puntos del carrusel y enlaces de la cabecera) */
+@media (max-width: 1023px) {
+  .sv-punto {
+    width: 44px;
+    height: 44px
+  }
+
+  .sv-puntos {
+    gap: 0
+  }
+
+  .sv-hero-datos {
+    gap: 0 24px
+  }
+
+  .sv-hero-datos a {
+    min-height: 44px
+  }
+
+  .sv-hero-datos li {
+    min-height: 32px
+  }
+}
+
+/* Inicio en ordenador: con etiqueta y frase hay más contenido; el título baja un poco
+   para que botones y datos quepan en la primera pantalla */
+@media (min-width: 1024px) {
+  .sv-hero--compacta .sv-hero-title {
+    font-size: clamp(2.6rem, min(15svh, calc((min(100vw, 1240px) - 2 * var(--gutter)) / (var(--sv-letras, 8) * 0.5))), 9rem)
+  }
+}
+
+/* Móvil: menos aire entre la cabecera y "Qué hacemos" */
+@media (max-width: 1023px) {
+  .sv-servicios {
+    padding-top: 48px
+  }
 }
