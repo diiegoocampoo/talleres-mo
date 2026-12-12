@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { enlaceWhatsApp, mensajeWhatsApp } from '../data/contacto';
+import { useCocheActual } from '../data/cocheActual';
 import { IconInstagram, IconTikTok, IconWhatsApp, IconPhone, IconPin, IconClock } from './Icons';
 export default function Footer() {
+  const { pathname } = useLocation();
+  const coche = useCocheActual();
   const [now, setNow] = useState(new Date());
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 60000);
@@ -22,7 +26,7 @@ export default function Footer() {
             <p className="footer-text">Taller mecánico y exportación de vehículos. Maliaño, Cantabria.</p>
             <div className="footer-actions">
               <a href="tel:669851778" className="btn btn-primary btn-sm"><IconPhone size={15} />Llamar</a>
-              <a href="https://wa.me/34669851778" target="_blank" rel="noopener noreferrer" className="btn btn-steel btn-sm"><IconWhatsApp size={15} />WhatsApp</a>
+              <a href={enlaceWhatsApp(mensajeWhatsApp(pathname, pathname.startsWith('/catalogo/') ? coche : null))} target="_blank" rel="noopener noreferrer" className="btn btn-steel btn-sm"><IconWhatsApp size={15} />WhatsApp</a>
               <a href="https://www.instagram.com/mecanicosmoexport/" target="_blank" rel="noopener noreferrer" className="btn btn-steel btn-sm"><IconInstagram size={15} />Instagram</a>
               <a href="https://www.tiktok.com/@mecanicosmoexport" target="_blank" rel="noopener noreferrer" className="btn btn-steel btn-sm"><IconTikTok size={15} />TikTok</a>
             </div>

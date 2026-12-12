@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import toast from 'react-hot-toast';
 import { getCarById, API_BASE, sendCarInterest } from '../services/api';
+import { setCocheActual } from '../data/cocheActual';
 
 const fuel = { gasolina: 'Gasolina', diesel: 'Diésel', hibrido: 'Híbrido', electrico: 'Eléctrico' };
 
@@ -48,6 +49,12 @@ export default function CarDetailPage() {
 
     return () => { mounted = false; };
   }, [id]);
+
+  // El botón de WhatsApp y la barra del móvil escriben "me interesa el …" con este coche
+  useEffect(() => {
+    setCocheActual(car);
+    return () => setCocheActual(null);
+  }, [car]);
 
   const send = async (e) => {
     e.preventDefault();
