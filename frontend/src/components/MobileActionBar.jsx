@@ -14,8 +14,8 @@ function AccionPrincipal({ pathname, coche }) {
   if (pathname.startsWith('/chapa-y-pintura')) {
     return <Link to="/chapa-y-pintura/cita" className="mobile-bar-btn mobile-bar-cita"><IconCalendar size={18} />Pedir cita</Link>;
   }
-  // Coche vendido: en vez de 'Me interesa', se ofrece buscar uno parecido
-  if (pathname.startsWith('/catalogo/') && coche?.disponible === false) {
+  // Coche vendido (o que no ha cargado): en vez de 'Me interesa', se ofrece buscar uno parecido
+  if (pathname.startsWith('/catalogo/') && (!coche || coche.disponible === false)) {
     return <Link to="/exportacion#pedido" className="mobile-bar-btn mobile-bar-cita"><IconCar size={18} />Buscar uno parecido</Link>;
   }
   if (pathname.startsWith('/catalogo/')) {

@@ -5,7 +5,8 @@ import CarCard from '../components/CarCard';
 import Foto from '../components/servicios/Foto';
 import { fotoCoches } from '../data/fotos';
 import { useReveal } from '../components/servicios/hooks';
-import { IconFilter } from '../components/Icons';
+import { IconFilter, IconWhatsApp } from '../components/Icons';
+import { enlaceWhatsApp, mensajeWhatsApp } from '../data/contacto';
 import '../servicios.css';
 import '../catalogo.css';
 
@@ -14,6 +15,8 @@ const fotoCabecera = fotoCoches;
 export default function Catalogo() {
   const [cars, setCars] = useState([]);
   const [loading, setLoading] = useState(true);
+  // Mensaje si no se han podido cargar los coches (servidor caído o sin conexión)
+  const [error, setError] = useState('');
   const [pagination, setPagination] = useState({});
   const [page, setPage] = useState(1);
   const [filters, setFilters] = useState({ marca: '', combustible: '', tipo: '', cambio: '', precioMax: '', kmMax: '' });
@@ -25,6 +28,7 @@ export default function Catalogo() {
 
   const fetch = async (pg = 1, flt = filters) => {
     setLoading(true);
+    setError('');
     try {
       const p = { page: pg, limit: 12 };
       Object.entries(flt).forEach(([k, v]) => { if (v) p[k] = v; });
@@ -32,7 +36,7 @@ export default function Catalogo() {
       setCars(d.cars);
       setPagination(d.pagination);
     } catch (e) {
-      console.error(e);
+      setError(e.message || 'No hemos podido cargar los coches.');
     } finally {
       setLoading(false);
     }
@@ -139,10 +143,19 @@ export default function Catalogo() {
             {/* Galería de Coches */}
             <div className="cat-results" ref={galeriaRef}>
               <div className="cat-count" aria-live="polite">
-                {`${pagination.total || 0} vehículos encontrados`}
+                {error ? '' : `${pagination.total || 0} vehículos encontrados`}
               </div>
 
-              {loading && cars.length === 0 ? (
+              {error && !loading ? (
+                <div className="cat-empty" role="alert">
+                  <div className="cat-empty-title">No hemos podido cargar los coches</div>
+                  <p className="cat-empty-text">{error}</p>
+                  <div className="cat-empty-acciones">
+                    <button type="button" className="btn btn-primary" onClick={() => fetch(page)}>Reintentar</button>
+                    <a href={enlaceWhatsApp(mensajeWhatsApp('/catalogo'))} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><IconWhatsApp size={18} />Pregúntanos por WhatsApp</a>
+                  </div>
+                </div>
+              ) : loading && cars.length === 0 ? (
                 <div className="cars-grid">
                   {[...Array(6)].map((_, i) => <div key={i} className="skeleton cat-skeleton" aria-hidden="true" />)}
                 </div>

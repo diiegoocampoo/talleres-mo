@@ -18,6 +18,9 @@ export default function CarDetailPage() {
   const navigate = useNavigate();
   const [car, setCar] = useState(null);
   const [loading, setLoading] = useState(true);
+  // 'no-existe' (404) o 'conexion' (servidor caído / sin red)
+  const [fallo, setFallo] = useState(null);
+  const [intento, setIntento] = useState(0);
   const [idx, setIdx] = useState(0);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ nombre: '', telefono: '', email: '', mensaje: '' });
@@ -40,6 +43,7 @@ export default function CarDetailPage() {
   useEffect(() => {
     let mounted = true;
     setLoading(true);
+    setFallo(null);
     setIdx(0);
     setRotas([]);
 
@@ -51,15 +55,15 @@ export default function CarDetailPage() {
         }
       })
       .catch(err => {
-        console.error("Error cargando coche:", err);
         if (mounted) {
-          toast.error('No se pudo encontrar el coche');
+          setCar(null);
+          setFallo(err.status === 404 ? 'no-existe' : 'conexion');
           setLoading(false);
         }
       });
 
     return () => { mounted = false; };
-  }, [id]);
+  }, [id, intento]);
 
   // El botón de WhatsApp y la barra del móvil escriben "me interesa el …" con este coche
   useEffect(() => {
@@ -79,11 +83,11 @@ export default function CarDetailPage() {
         cocheModelo: car.modelo,
         cocheAño: car.año,
       });
-      toast.success('¡Interés enviado! Te contactaremos pronto.');
+      toast.success('¡Enviado! Te llamamos pronto.');
       setShowForm(false);
       setForm({ nombre: '', telefono: '', email: '', mensaje: '' });
-    } catch {
-      toast.error('Error al enviar el mensaje');
+    } catch (e) {
+      toast.error(e.message || 'No se pudo enviar. Llámanos al 669 85 17 78.');
     } finally {
       setSending(false);
     }
@@ -100,11 +104,22 @@ export default function CarDetailPage() {
   }
 
   if (!car) {
+    const conexion = fallo === 'conexion';
     return (
-      <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, background: 'var(--bg-base)' }}>
-        <span style={{ fontSize: '5rem' }}>🚫</span>
-        <h2 style={{ fontFamily: 'var(--font-display)', letterSpacing: 2 }}>VEHÍCULO NO ENCONTRADO</h2>
-        <Link to="/catalogo" className="btn btn-primary">Volver al catálogo</Link>
+      <div className="ficha-aviso">
+        <IconCar size={56} />
+        <h1 className="ficha-aviso-titulo">{conexion ? 'No hemos podido cargar el coche' : 'Este coche ya no está en el catálogo'}</h1>
+        <p className="ficha-aviso-texto">
+          {conexion
+            ? 'Puede que el servidor esté arrancando. Inténtalo de nuevo en unos segundos.'
+            : 'Puede que el enlace esté mal o que el coche ya se haya vendido.'}
+        </p>
+        <div className="ficha-aviso-acciones">
+          {conexion
+            ? <button type="button" className="btn btn-primary btn-lg" onClick={() => setIntento((n) => n + 1)}>Reintentar</button>
+            : <Link to="/catalogo" className="btn btn-primary btn-lg">Ver coches disponibles</Link>}
+          <a href={enlaceWhatsApp(mensajeWhatsApp('/catalogo'))} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg"><IconWhatsApp size={18} />Pregúntanos por WhatsApp</a>
+        </div>
       </div>
     );
   }
