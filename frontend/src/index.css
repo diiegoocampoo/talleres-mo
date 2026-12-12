@@ -2190,3 +2190,48 @@ html.light .skeleton::after {
   color: var(--text-secondary);
   line-height: 1.6
 }
+
+/* Móvil: los 3 pasos como lista con línea vertical (ocupan la mitad de alto) */
+@media (max-width: 640px) {
+  .pasos-grid {
+    gap: 0;
+    margin-top: 24px
+  }
+
+  .paso-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 16px;
+    padding: 0 0 22px;
+    background: none;
+    border: 0;
+    border-radius: 0
+  }
+
+  /* Línea que une los números */
+  .paso-card:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 44px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border-steel)
+  }
+
+  .paso-num {
+    grid-row: span 2;
+    margin-bottom: 0
+  }
+
+  .paso-title {
+    align-self: center;
+    margin: 0;
+    padding-top: 10px
+  }
+
+  .paso-text {
+    grid-column: 2
+  }
+}

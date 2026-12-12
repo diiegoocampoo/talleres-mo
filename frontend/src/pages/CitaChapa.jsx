@@ -130,7 +130,7 @@ export default function CitaChapa() {
               <div className="cita-ok-icon" aria-hidden="true">✓</div>
               <h1 className="section-title">¡Cita solicitada!</h1>
               <p className="cita-ok-text">Te esperamos el <strong>{fechaLarga(confirmada.fecha)}</strong> a las <strong>{confirmada.hora}</strong> para valorar el daño.</p>
-              <p className="cita-ok-sub">Te llamaremos para confirmarla. Si necesitas cambiarla, llámanos al <a href="tel:669851778">669 85 17 78</a>.</p>
+              <p className="cita-ok-sub">Te llamaremos para confirmarla. Si necesitas cambiarla, llámanos al <a href="tel:+34669851778">669 85 17 78</a>.</p>
               <div className="hero-actions" style={{ justifyContent: 'center' }}>
                 <Link to="/" className="btn btn-primary">Volver al inicio</Link>
                 <Link to="/chapa-y-pintura" className="btn btn-ghost">Chapa y Pintura</Link>
@@ -268,7 +268,7 @@ export default function CitaChapa() {
                 {dias !== null && dias.length === 0 && (
                   <div className="cita-vacio">
                     <p>{errorDias || 'Ahora mismo no hay huecos libres online.'}</p>
-                    <p>Llámanos y te buscamos un hueco: <a href="tel:669851778">669 85 17 78</a></p>
+                    <p>Llámanos y te buscamos un hueco: <a href="tel:+34669851778">669 85 17 78</a></p>
                     {errorDias && <button type="button" className="btn btn-ghost btn-sm" onClick={cargarDias}>Reintentar</button>}
                   </div>
                 )}
@@ -318,7 +318,7 @@ export default function CitaChapa() {
             )}
           </div>
 
-          <p className="cita-pie">¿Prefieres llamar? <a href="tel:669851778"><IconPhone size={14} /> 669 85 17 78</a> · Tus datos solo se usan para gestionar la cita.</p>
+          <p className="cita-pie">¿Prefieres llamar? <a href="tel:+34669851778"><IconPhone size={14} /> 669 85 17 78</a> · Tus datos solo se usan para gestionar la cita.</p>
         </div>
       </section>
     </>

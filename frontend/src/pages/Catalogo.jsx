@@ -1,11 +1,12 @@
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { getCars } from '../services/api';
 import CarCard from '../components/CarCard';
 import Foto from '../components/servicios/Foto';
 import { fotoCoches } from '../data/fotos';
 import { useReveal } from '../components/servicios/hooks';
-import { IconFilter, IconWhatsApp } from '../components/Icons';
+import { IconFilter, IconWhatsApp, IconCar } from '../components/Icons';
 import { enlaceWhatsApp, mensajeWhatsApp } from '../data/contacto';
 import '../servicios.css';
 import '../catalogo.css';
@@ -69,6 +70,9 @@ export default function Catalogo() {
 
   const [showFilters, setShowFilters] = useState(false);
   const hasF = Object.values(filters).some(Boolean);
+  const total = pagination.total || 0;
+  // Con pocos coches y sin filtros puestos, en el móvil el botón de filtros no aporta nada
+  const pocos = !hasF && !error && !loading && total <= 3;
   // Clave de la cuadrícula: cambia con los resultados para que las tarjetas nuevas entren con animación
   const claveResultados = cars.map(c => c._id).join('|');
 
@@ -94,7 +98,7 @@ export default function Catalogo() {
 
           {/* Botón de Filtros para Móvil */}
           <button
-            className="mobile-only btn btn-ghost cat-toggle"
+            className={`mobile-only btn btn-ghost cat-toggle${pocos ? ' cat-toggle--oculto' : ''}`}
             onClick={() => setShowFilters(!showFilters)}
             aria-expanded={showFilters}
           >
@@ -146,7 +150,7 @@ export default function Catalogo() {
             {/* Galería de Coches */}
             <div className="cat-results" ref={galeriaRef}>
               <div className="cat-count" aria-live="polite">
-                {error ? '' : `${pagination.total || 0} vehículos encontrados`}
+                {error ? '' : `${total} ${total === 1 ? 'coche' : 'coches'}${hasF ? (total === 1 ? ' encontrado' : ' encontrados') : ' en el catálogo'}`}
               </div>
 
               {error && !loading ? (
@@ -175,6 +179,13 @@ export default function Catalogo() {
                       <CarCard car={car} />
                     </div>
                   ))}
+                  {/* Tarjeta final: si no está el coche que busca, se lo buscamos (formulario de Exportación) */}
+                  <div className="cat-pedido">
+                    <IconCar size={40} />
+                    <h2 className="cat-pedido-titulo">¿No está el que buscas?</h2>
+                    <p className="cat-pedido-texto">Te lo buscamos en Holanda, Alemania y toda Europa.</p>
+                    <Link to="/exportacion#pedido" className="btn btn-primary btn-lg">Solicitar bajo pedido</Link>
+                  </div>
                 </div>
               )}
 

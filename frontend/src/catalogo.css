@@ -656,3 +656,53 @@
   -webkit-text-stroke: 2px var(--red);
   letter-spacing: 4px
 }
+
+/* Con pocos coches (≤3) y sin filtros, en el móvil se oculta el botón de filtros */
+@media (max-width: 768px) {
+  .cat-toggle.cat-toggle--oculto {
+    display: none
+  }
+}
+
+/* Tarjeta final "¿No está el que buscas?" (mismo tamaño que las de coche) */
+.cat-pedido {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  min-height: 320px;
+  padding: clamp(24px, 4vw, 32px);
+  border: 2px dashed var(--border-steel);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--text-secondary)
+}
+
+.cat-pedido svg {
+  color: var(--red-texto)
+}
+
+.cat-pedido-titulo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--fs-xl);
+  line-height: 1.05;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-primary)
+}
+
+.cat-pedido-texto {
+  font-size: var(--fs-md)
+}
+
+@media (max-width: 560px) {
+  .cat-pedido {
+    min-height: 0
+  }
+
+  .cat-pedido .btn {
+    width: 100%
+  }
+}

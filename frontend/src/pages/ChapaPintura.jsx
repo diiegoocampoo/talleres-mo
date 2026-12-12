@@ -70,7 +70,7 @@ export default function ChapaPintura() {
           <p>Pide cita de valoración y te decimos cuánto cuesta dejarlo perfecto.</p>
           <div className="cta-band-actions">
             <BotonCita className="btn btn-white btn-lg" />
-            <a href="tel:669851778" className="btn btn-outline-light btn-lg"><IconPhone size={18} />Llamar</a>
+            <a href="tel:+34669851778" className="btn btn-outline-light btn-lg"><IconPhone size={18} />Llamar</a>
           </div>
         </div>
       </section>
