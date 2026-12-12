@@ -4,8 +4,14 @@ import { Helmet } from 'react-helmet-async';
 import toast from 'react-hot-toast';
 import { getCarById, API_BASE, sendCarInterest } from '../services/api';
 import { setCocheActual } from '../data/cocheActual';
+import { telefono, enlaceWhatsApp, mensajeWhatsApp, formatoPrecio } from '../data/contacto';
+import { IconCar, IconPhone, IconWhatsApp, IconMail } from '../components/Icons';
+import '../catalogo.css';
 
 const fuel = { gasolina: 'Gasolina', diesel: 'Diésel', hibrido: 'Híbrido', electrico: 'Eléctrico' };
+const CAMBIOS = { manual: 'Manual', automatico: 'Automático' };
+const TIPOS = { 'pequeño': 'Pequeño', berlina: 'Berlina', suv: 'SUV', furgoneta: 'Furgoneta', deportivo: 'Deportivo', otro: 'Otro' };
+const mayuscula = (t) => (t && typeof t === 'string' ? t.charAt(0).toUpperCase() + t.slice(1) : null);
 
 export default function CarDetailPage() {
   const { id } = useParams();
@@ -16,6 +22,9 @@ export default function CarDetailPage() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ nombre: '', telefono: '', email: '', mensaje: '' });
   const [sending, setSending] = useState(false);
+  // Fotos que no han cargado (se muestra la silueta en su lugar)
+  const [rotas, setRotas] = useState([]);
+  const marcarRota = (i) => setRotas((r) => (r.includes(i) ? r : [...r, i]));
 
   const formatNum = (val) => {
     if (val === null || val === undefined) return '0';
@@ -31,6 +40,8 @@ export default function CarDetailPage() {
   useEffect(() => {
     let mounted = true;
     setLoading(true);
+    setIdx(0);
+    setRotas([]);
 
     getCarById(id)
       .then(res => {
@@ -99,131 +110,156 @@ export default function CarDetailPage() {
   }
 
   const fotos = Array.isArray(car.fotos) ? car.fotos : [];
-  const extras = Array.isArray(car.extras) ? car.extras : [];
-  const combustibleLbl = fuel[car.combustible] || car.combustible || 'Gasolina';
+  const extras = Array.isArray(car.extras) ? car.extras.filter(Boolean) : [];
+  const nombre = `${car.marca} ${car.modelo}`;
+  const disponible = car.disponible !== false;
+  const fotoActualRota = rotas.includes(idx);
+  // Solo se muestran los datos que existen (nada de 'N/D' ni valores inventados)
+  const ficha = [
+    ['Carrocería', TIPOS[car.tipo] || mayuscula(car.tipo)],
+    ['Combustible', fuel[car.combustible]],
+    ['Cambio', CAMBIOS[car.cambio]],
+    ['Potencia', car.potencia ? `${car.potencia} CV` : null],
+    ['Color', mayuscula(car.color)],
+    ['Puertas', car.puertas || null],
+  ].filter(([, v]) => v);
+  const descripcionMeta = `${nombre} ${car.año || ''} · ${formatNum(car.kilometros)} km · ${formatoPrecio(car.precio)}. Coche en venta en Talleres M.O., Maliaño (Cantabria). Pregunta por WhatsApp o llama al 669 85 17 78.`.replace(/\s+/g, ' ');
 
   return (
     <>
-      <Helmet><title>{car.marca} {car.modelo} — Talleres M.O.</title></Helmet>
+      <Helmet>
+        <title>{`${nombre} ${car.año || ''} — ${formatoPrecio(car.precio)} | Talleres M.O. Maliaño`.replace(/\s+/g, ' ')}</title>
+        <meta name="description" content={descripcionMeta} />
+        <meta property="og:title" content={`${nombre} ${car.año || ''} — Talleres M.O.`} />
+        <meta property="og:description" content={descripcionMeta} />
+        {fotos[0] && <meta property="og:image" content={getImgUrl(fotos[0])} />}
+      </Helmet>
 
-      {/* Navegación Superior */}
-      <div style={{ background: 'var(--bg-card)', borderBottom: '1px solid var(--border)', padding: '10px 0' }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-          <nav aria-label="Ruta de navegación" style={{ display: 'flex', gap: 8, alignItems: 'center', minWidth: 0, fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', textTransform: 'uppercase', letterSpacing: 1, whiteSpace: 'nowrap' }}>
-            <Link to="/" className="detail-crumb-hide" style={{ color: 'var(--text-muted)' }}>Inicio</Link>
+      {/* Navegación superior */}
+      <div className="ficha-migas">
+        <div className="container ficha-migas-inner">
+          <nav aria-label="Ruta de navegación" className="ficha-migas-nav">
+            <Link to="/" className="detail-crumb-hide">Inicio</Link>
             <span className="detail-crumb-hide" aria-hidden="true">/</span>
-            <Link to="/catalogo" style={{ color: 'var(--text-muted)' }}>Catálogo</Link>
+            <Link to="/catalogo">Catálogo</Link>
             <span aria-hidden="true">/</span>
-            <span style={{ color: 'var(--red)', fontWeight: 800, overflow: 'hidden', textOverflow: 'ellipsis' }} aria-current="page">{car.marca} {car.modelo}</span>
+            <span className="ficha-migas-actual" aria-current="page">{nombre}</span>
           </nav>
-          <button onClick={() => navigate(-1)} className="btn btn-ghost btn-sm" style={{ flexShrink: 0 }}>← VOLVER</button>
+          <button type="button" onClick={() => navigate(-1)} className="btn btn-ghost btn-sm ficha-volver"><span aria-hidden="true">←</span> Volver</button>
         </div>
       </div>
 
-      <div className="container section-sm" style={{ paddingBottom: 80 }}>
+      <div className="container section-sm ficha">
         <div className="detail-grid">
 
           {/* Galería */}
           <div className="gallery-section">
-            <div className="car-detail-photo" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 15, boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}>
-              {fotos[idx] ? (
-                <img key={fotos[idx]} src={getImgUrl(fotos[idx])} alt={`${car.marca} ${car.modelo} — foto ${idx + 1} de ${fotos.length}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <div className="car-detail-photo">
+              {fotos[idx] && !fotoActualRota ? (
+                <img key={fotos[idx]} src={getImgUrl(fotos[idx])} alt={`${nombre} — foto ${idx + 1} de ${fotos.length}`} onError={() => marcarRota(idx)} />
               ) : (
-                <div style={{ textAlign: 'center', opacity: 0.3 }}>
-                  <div style={{ fontSize: '6rem' }}>🚗</div>
-                  <div style={{ fontFamily: 'var(--font-display)', letterSpacing: 2 }}>SIN IMÁGENES</div>
+                <div className="ficha-sin-foto">
+                  <IconCar size={56} />
+                  <span>{fotos.length ? 'Foto no disponible' : 'Sin fotos todavía'}</span>
                 </div>
               )}
+              {!disponible && <span className="ficha-vendido">Vendido</span>}
             </div>
 
             {fotos.length > 1 && (
-              <div style={{ display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 10, marginBottom: 30 }}>
+              <div className="ficha-miniaturas" role="group" aria-label="Fotos del coche">
                 {fotos.map((f, i) => (
-                  <div key={i} onClick={() => setIdx(i)} style={{ flexShrink: 0, width: 100, height: 65, borderRadius: 8, overflow: 'hidden', cursor: 'pointer', border: `2px solid ${i === idx ? 'var(--red)' : 'transparent'}`, opacity: i === idx ? 1 : 0.5, transition: '0.2s' }}>
-                    <img src={getImgUrl(f)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  </div>
+                  <button
+                    key={f + i}
+                    type="button"
+                    onClick={() => setIdx(i)}
+                    className={`ficha-miniatura${i === idx ? ' is-activa' : ''}`}
+                    aria-label={`Ver foto ${i + 1} de ${fotos.length}`}
+                    aria-pressed={i === idx}
+                  >
+                    {rotas.includes(i)
+                      ? <IconCar size={22} />
+                      : <img src={getImgUrl(f)} alt="" onError={() => marcarRota(i)} />}
+                  </button>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Información Principal y Especificaciones */}
-          <div className="specs-section" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            {/* Título y Precio */}
-            <div className="detail-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
-              <div style={{ display: 'flex', gap: 8, marginBottom: 15, flexWrap: 'wrap' }}>
-                <span className={`badge badge-${car.combustible || 'gasolina'}`}>{combustibleLbl}</span>
-                <span className="badge badge-diesel">{car.cambio === 'automatico' ? 'Automático' : 'Manual'}</span>
+          {/* Información principal */}
+          <div className="specs-section">
+            <div className="detail-card ficha-principal">
+              <div className="ficha-badges">
+                {!disponible && <span className="badge ficha-badge-vendido">Vendido</span>}
+                {fuel[car.combustible] && <span className={`badge badge-${car.combustible}`}>{fuel[car.combustible]}</span>}
+                {CAMBIOS[car.cambio] && <span className="badge badge-diesel">{CAMBIOS[car.cambio]}</span>}
               </div>
-              <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(1.9rem, 1.4rem + 2.4vw, 2.5rem)', textTransform: 'uppercase', lineHeight: 1.05, letterSpacing: 1, marginBottom: 10 }}>{car.marca}<br />{car.modelo}</h1>
-              <div style={{ fontSize: '1.15rem', color: 'var(--text-muted)', marginBottom: 20, fontFamily: 'var(--font-display)', letterSpacing: 0.5 }}>Año {car.año} · {formatNum(car.kilometros)} km</div>
-              <div style={{ fontSize: 'clamp(2.3rem, 1.8rem + 2.4vw, 3rem)', lineHeight: 1.1, fontWeight: 900, color: 'var(--red)', fontFamily: 'var(--font-display)', borderTop: '1px solid var(--border)', paddingTop: 18 }}>{formatNum(car.precio)} €</div>
-            </div>
-
-            {/* DESCRIPCIÓN (Ahora aquí encima de equipamiento) */}
-            <div className="detail-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.9rem', letterSpacing: 2, textTransform: 'uppercase', color: 'var(--red)', marginBottom: 15, borderBottom: '1px solid var(--border)', paddingBottom: 12 }}>Descripción</h3>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, whiteSpace: 'pre-wrap', fontSize: '1.02rem', margin: 0 }}>{car.descripcion || 'No hay descripción disponible para este vehículo.'}</p>
-            </div>
-
-            <div className="detail-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.85rem', letterSpacing: 2, color: 'var(--steel)', marginBottom: 16, textTransform: 'uppercase' }}>Equipamiento Destacado</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {extras.length > 0 ? extras.map(ex => <span key={ex} className="badge badge-diesel" style={{ fontSize: '0.7rem' }}>{ex}</span>) : <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Equipamiento de serie</span>}
-              </div>
-            </div>
-
-            <div className="detail-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.85rem', letterSpacing: 2, color: 'var(--steel)', marginBottom: 8, textTransform: 'uppercase' }}>Ficha técnica</div>
-              {[
-                ['🏗', 'Carrocería', car.tipo || 'Berlina'],
-                ['⚡', 'Potencia', car.potencia ? `${car.potencia} CV` : 'N/D'],
-                ['🎨', 'Color', car.color || 'N/D'],
-                ['🚪', 'Puertas', car.puertas || 'N/D']
-              ].map(([icon, label, value]) => (
-                <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid var(--border)', fontSize: '0.95rem' }}>
-                  <span style={{ color: 'var(--text-muted)' }}>{icon} {label}</span>
-                  <span style={{ fontWeight: 700 }}>{value}</span>
+              <h1 className="ficha-titulo">{car.marca}<br />{car.modelo}</h1>
+              <p className="ficha-sub">{[car.año && `Año ${car.año}`, car.kilometros != null && `${formatNum(car.kilometros)} km`].filter(Boolean).join(' · ')}</p>
+              <p className="ficha-precio">{formatoPrecio(car.precio)}</p>
+              {disponible ? (
+                <div className="ficha-acciones">
+                  <a href={enlaceWhatsApp(mensajeWhatsApp('/catalogo/', car))} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-lg"><IconWhatsApp size={20} />Me interesa este coche</a>
+                  <a href={telefono.enlace} className="btn btn-ghost btn-lg"><IconPhone size={18} />Llamar</a>
                 </div>
-              ))}
+              ) : (
+                <div className="ficha-acciones">
+                  <p className="ficha-vendido-texto">Este coche ya está vendido.</p>
+                  <Link to="/exportacion#pedido" className="btn btn-primary btn-lg"><IconCar size={20} />Te buscamos uno parecido</Link>
+                </div>
+              )}
             </div>
 
-            <button className="btn btn-primary btn-lg" onClick={() => setShowForm(!showForm)} aria-expanded={showForm} style={{ width: '100%', minHeight: 58, fontSize: '1.1rem', justifyContent: 'center' }}>
-              {showForm ? '✕ CERRAR FORMULARIO' : '✉ SOLICITAR INFORMACIÓN'}
-            </button>
+            {car.descripcion?.trim() && (
+              <div className="detail-card">
+                <h2 className="ficha-apartado">Descripción</h2>
+                <p className="ficha-descripcion">{car.descripcion}</p>
+              </div>
+            )}
 
-            {showForm && (
-              <form onSubmit={send} className="detail-card" style={{ background: 'var(--bg-raised)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', animation: 'fadeIn 0.3s' }}>
-                <input className="form-input" aria-label="Tu nombre" autoComplete="name" placeholder="Tu nombre" style={{ marginBottom: 15 }} value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} required />
-                <input className="form-input" aria-label="Teléfono" autoComplete="tel" inputMode="tel" placeholder="Teléfono" style={{ marginBottom: 15 }} value={form.telefono} onChange={e => setForm({ ...form, telefono: e.target.value })} required />
-                <textarea className="form-textarea" aria-label="Mensaje" placeholder="¿En qué podemos ayudarte?" style={{ marginBottom: 15 }} value={form.mensaje} onChange={e => setForm({ ...form, mensaje: e.target.value })} />
-                <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }} disabled={sending}>{sending ? 'ENVIANDO...' : 'ENVIAR CONSULTA'}</button>
-              </form>
+            {extras.length > 0 && (
+              <div className="detail-card">
+                <h2 className="ficha-apartado">Equipamiento destacado</h2>
+                <ul className="ficha-extras">
+                  {extras.map((ex) => <li key={ex} className="badge badge-diesel">{ex}</li>)}
+                </ul>
+              </div>
+            )}
+
+            {ficha.length > 0 && (
+              <div className="detail-card">
+                <h2 className="ficha-apartado">Ficha técnica</h2>
+                <dl className="ficha-tecnica">
+                  {ficha.map(([label, value]) => (
+                    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                  ))}
+                </dl>
+              </div>
+            )}
+
+            {disponible && (
+              <>
+                <button type="button" className="btn btn-ghost btn-lg btn-block" onClick={() => setShowForm(!showForm)} aria-expanded={showForm}>
+                  <IconMail size={18} />{showForm ? 'Cerrar formulario' : 'Prefiero que me llaméis'}
+                </button>
+
+                {showForm && (
+                  <form onSubmit={send} className="detail-card ficha-form">
+                    <p className="ficha-form-intro">Déjanos tu teléfono y te llamamos para hablar del {nombre}.</p>
+                    <label className="form-label" htmlFor="int-nombre">Nombre</label>
+                    <input id="int-nombre" className="form-input" autoComplete="name" placeholder="Tu nombre" value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} required />
+                    <label className="form-label" htmlFor="int-telefono">Teléfono</label>
+                    <input id="int-telefono" type="tel" className="form-input" autoComplete="tel" inputMode="tel" placeholder="666 000 000" value={form.telefono} onChange={e => setForm({ ...form, telefono: e.target.value })} required />
+                    <label className="form-label" htmlFor="int-mensaje">Mensaje (opcional)</label>
+                    <textarea id="int-mensaje" className="form-textarea" placeholder="¿Cuándo te viene bien que te llamemos?" value={form.mensaje} onChange={e => setForm({ ...form, mensaje: e.target.value })} />
+                    <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={sending}>{sending ? 'Enviando...' : 'Enviar'}</button>
+                  </form>
+                )}
+              </>
             )}
           </div>
         </div>
       </div>
-      <style>{`
-        .detail-grid { 
-          display: grid; 
-          grid-template-columns: minmax(0, 1fr) 400px; 
-          gap: 40px; 
-        }
-        .gallery-section { min-width: 0; }
-        .detail-card { padding: clamp(20px, 4vw, 32px); }
-        .car-detail-photo { width: 100%; aspect-ratio: 16 / 9; }
-        @media (max-width: 1024px) { 
-          .detail-grid { 
-            grid-template-columns: minmax(0, 1fr) !important; 
-            gap: 20px !important;
-          } 
-        }
-        @media (max-width: 640px) {
-          .car-detail-photo { aspect-ratio: 4 / 3; }
-          .detail-crumb-hide { display: none; }
-        }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-      `}</style>
     </>
   );
 }
