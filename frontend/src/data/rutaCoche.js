@@ -31,7 +31,7 @@
 export const RUTA_CABECERA = {
   etiqueta: 'La ruta de tu coche', // texto pequeño encima del título
   titulo: 'DESDE EUROPA HASTA TU CASA',
-  subtitulo: 'Así funciona tu compra paso a paso, con la garantía de Mecánicos M.O.',
+  subtitulo: 'Así funciona tu compra paso a paso, con el respaldo de nuestro taller en Cantabria.',
 };
 
 

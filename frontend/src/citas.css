@@ -165,12 +165,18 @@
 .cita-nav { display: flex; gap: 10px; margin-top: 24px }
 .cita-nav .btn { flex: 1; justify-content: center }
 .cita-nav .btn-ghost { flex: 0 0 auto }
+.cita-nav .btn { white-space: nowrap }
+/* Móvil estrecho: el botón principal a todo el ancho y Atrás debajo, para que no se parta en dos líneas */
+@media (max-width: 440px) {
+  .cita-nav { flex-direction: column-reverse }
+  .cita-nav .btn, .cita-nav .btn-ghost { flex: none; width: 100% }
+}
 
 .cita-cargando,
 .cita-vacio { padding: 20px; text-align: center; color: var(--text-secondary) }
 .cita-vacio a,
 .cita-pie a,
-.cita-ok-sub a { color: var(--red); font-weight: 600 }
+.cita-ok-sub a { color: var(--red-texto); font-weight: 600 }
 .cita-pie { margin-top: 16px; text-align: center; font-size: 0.85rem; color: var(--text-muted) }
 .cita-pie a { display: inline-flex; align-items: center; gap: 4px }
 
@@ -192,9 +198,9 @@
 .cita-ok-sub { color: var(--text-secondary); margin-bottom: 24px }
 
 @media (max-width: 560px) {
-  .cita-paso { padding: 8px; justify-content: center }
-  .cita-paso:not(.is-actual) .cita-paso-txt { display: none }
-  .cita-paso:not(.is-actual) { flex: 0 0 auto }
+  /* Móvil: número encima y nombre debajo, para que se lean los tres pasos */
+  .cita-paso { flex-direction: column; gap: 4px; padding: 8px 4px; text-align: center }
+  .cita-paso-txt { font-size: 0.75rem; letter-spacing: 0.5px; max-width: 100% }
 }
 
 /* ---------- Panel de admin ---------- */
@@ -352,7 +358,7 @@
   font-size: 0.8rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--red-texto);
   margin: 18px 0 10px
 }
 .ac-estados { display: flex; flex-wrap: wrap; gap: 6px }

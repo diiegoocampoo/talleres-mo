@@ -8,6 +8,13 @@ const nodemailer = require('nodemailer');
 // TRANSPORTER: La "conexión" al servidor de correo
 // Se configura una vez y se reutiliza para todos los correos
 // ============================================================
+// Escapa el texto que escribe el cliente antes de meterlo en el HTML del correo
+// (evita que alguien inserte enlaces o código en los emails del taller)
+const escaparHtml = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const escaparDatos = (datos = {}) => Object.fromEntries(
+  Object.entries(datos).map(([k, v]) => [k, typeof v === 'string' ? escaparHtml(v) : v])
+);
+
 const createTransporter = () => {
   return nodemailer.createTransport({
     host: process.env.EMAIL_HOST || 'smtp.gmail.com',
@@ -27,14 +34,15 @@ const createTransporter = () => {
 // ENVIAR CORREO DE CITA DEL TALLER
 // Se llama cuando alguien rellena el formulario de cita
 // ============================================================
-const sendAppointmentEmail = async (data) => {
+const sendAppointmentEmail = async (original) => {
+  const data = escaparDatos(original);
   const transporter = createTransporter();
 
   // Correo que recibe el TALLER
   const mailToWorkshop = {
     from: `"Web Talleres M.O." <${process.env.EMAIL_USER}>`,
     to: process.env.EMAIL_TO,
-    subject: `Nueva cita solicitada — ${data.nombre} — ${data.servicio}`,
+    subject: `Nueva cita solicitada — ${original.nombre} — ${original.servicio}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="background: #1a1a2e; color: #e94560; padding: 20px; margin: 0;">
@@ -99,13 +107,14 @@ const sendAppointmentEmail = async (data) => {
 // ============================================================
 // ENVIAR CORREO DE PEDIDO BAJO DEMANDA (Exportación)
 // ============================================================
-const sendOrderEmail = async (data) => {
+const sendOrderEmail = async (original) => {
+  const data = escaparDatos(original);
   const transporter = createTransporter();
 
   const mailToWorkshop = {
     from: `"Web Talleres M.O." <${process.env.EMAIL_USER}>`,
     to: process.env.EMAIL_TO,
-    subject: `Nuevo pedido bajo demanda — ${data.nombre} — ${data.marca} ${data.modelo}`,
+    subject: `Nuevo pedido bajo demanda — ${original.nombre}${original.marca ? ` — ${original.marca} ${original.modelo || ''}` : ''}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="background: #1a1a2e; color: #e94560; padding: 20px; margin: 0;">
@@ -115,8 +124,8 @@ const sendOrderEmail = async (data) => {
           <h3>Datos del cliente</h3>
           <p><strong>Nombre:</strong> ${data.nombre}</p>
           <p><strong>Teléfono:</strong> ${data.telefono}</p>
-          <p><strong>Email:</strong> ${data.email}</p>
-          <p><strong>País de destino:</strong> ${data.paisDestino}</p>
+          <p><strong>Email:</strong> ${data.email || 'No indicado'}</p>
+          <p><strong>País de destino:</strong> ${data.paisDestino || 'No indicado'}</p>
           ${data.whatsapp ? '<p>✅ <strong>Quiere contacto por WhatsApp</strong></p>' : ''}
           ${data.urgente ? '<p>⚠️ <strong>ES URGENTE</strong></p>' : ''}
           
@@ -145,13 +154,14 @@ const sendOrderEmail = async (data) => {
 // ============================================================
 // ENVIAR CORREO DE INTERÉS EN UN COCHE DEL CATÁLOGO
 // ============================================================
-const sendCarInterestEmail = async (data) => {
+const sendCarInterestEmail = async (original) => {
+  const data = escaparDatos(original);
   const transporter = createTransporter();
 
   const mailToWorkshop = {
     from: `"Web Talleres M.O." <${process.env.EMAIL_USER}>`,
     to: process.env.EMAIL_TO,
-    subject: `Interés en coche — ${data.cocheMarca} ${data.cocheModelo} — ${data.nombre}`,
+    subject: `Interés en coche — ${original.cocheMarca || ''} ${original.cocheModelo || ''} — ${original.nombre}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="background: #1a1a2e; color: #e94560; padding: 20px; margin: 0;">
@@ -165,7 +175,7 @@ const sendCarInterestEmail = async (data) => {
           <h3>Datos del cliente</h3>
           <p><strong>Nombre:</strong> ${data.nombre}</p>
           <p><strong>Teléfono:</strong> ${data.telefono}</p>
-          <p><strong>Email:</strong> ${data.email}</p>
+          <p><strong>Email:</strong> ${data.email || 'No indicado'}</p>
           <p><strong>Mensaje:</strong> ${data.mensaje || 'Sin mensaje adicional'}</p>
         </div>
       </div>
@@ -176,6 +186,8 @@ const sendCarInterestEmail = async (data) => {
 };
 
 module.exports = {
+  createTransporter,
+  escaparHtml,
   sendAppointmentEmail,
   sendOrderEmail,
   sendCarInterestEmail,

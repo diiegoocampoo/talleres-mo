@@ -94,7 +94,7 @@ export default function AdminPanel() {
 
   return (
     <>
-      <Helmet><title>Panel Admin — Talleres M.O.</title></Helmet>
+      <Helmet><title>Panel Admin — Talleres M.O.</title><meta name="robots" content="noindex, nofollow" /></Helmet>
       <div style={{ minHeight: '100vh', background: 'var(--bg-base)', padding: '32px 0' }}>
         <div className="container">
           {/* HEADER */}

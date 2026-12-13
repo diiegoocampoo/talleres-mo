@@ -22,8 +22,11 @@
 
   /* Texto */
   --text-primary: #f0f0f4;
-  --text-secondary: #b3b3c2;
-  --text-muted: #8d8d9f;
+  /* Contraste AA (≥4.5:1) sobre las tarjetas #42444f */
+  --text-secondary: #c2c2cf;
+  --text-muted: #b0b0c0;
+  /* Rojo para TEXTO sobre fondo oscuro (el --red de los botones no llega a 4.5:1 como texto) */
+  --red-texto: #ff7a7a;
   --text-on-dark: #f0f0f4;
 
   --border: rgba(255, 255, 255, 0.08);
@@ -78,6 +81,7 @@ html.light {
   --text-primary: #14141a;
   --text-secondary: #3f3f4e;
   --text-muted: #67677a;
+  --red-texto: #b3261e;
   --border: rgba(0, 0, 0, 0.09);
   --border-steel: rgba(0, 0, 0, 0.16);
   --focus: #a31515;
@@ -189,11 +193,11 @@ section[id] {
    ========================================================= */
 .section-label {
   font-family: var(--font-display);
-  font-size: var(--fs-xs);
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--red-texto);
   margin-bottom: 10px;
   display: flex;
   align-items: center;
@@ -273,46 +277,6 @@ html.light .section-label-yellow {
   gap: 12px;
   margin-top: 28px;
   flex-wrap: wrap
-}
-
-/* Chips informativos (ubicación, horario, teléfono) */
-.info-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px
-}
-
-.info-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.5px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px)
-}
-
-html.light .info-chip {
-  background: rgba(255, 255, 255, 0.7);
-  border-color: var(--border-steel)
-}
-
-a.info-chip:hover {
-  border-color: var(--red)
-}
-
-.info-chip svg {
-  flex-shrink: 0;
-  color: var(--red)
 }
 
 /* =========================================================
@@ -492,53 +456,6 @@ a.info-chip:hover {
   border-radius: var(--radius-lg);
   padding: clamp(20px, 4vw, 35px);
   box-shadow: var(--shadow-sm)
-}
-
-/* ---------- Home: tarjetas de servicio principal ---------- */
-.home-feature {
-  padding: clamp(26px, 5vw, 40px) clamp(22px, 4.5vw, 36px);
-  display: flex;
-  flex-direction: column
-}
-
-.home-feature-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  background: rgba(214, 40, 40, 0.12);
-  border: 1px solid rgba(214, 40, 40, 0.25);
-  margin-bottom: 20px
-}
-
-.home-feature-icon.is-yellow {
-  background: rgba(247, 183, 49, 0.12);
-  border-color: rgba(247, 183, 49, 0.3)
-}
-
-.home-feature-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--fs-xl);
-  letter-spacing: 1.5px;
-  line-height: 1.05;
-  text-transform: uppercase;
-  margin-bottom: 14px
-}
-
-.home-feature-text {
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 28px;
-  font-size: 1rem;
-  flex: 1
-}
-
-.home-feature .btn {
-  align-self: flex-start
 }
 
 /* ---------- Tarjeta de coche (catálogo y portada) ---------- */
@@ -890,10 +807,10 @@ a.info-chip:hover {
 
 .form-section-title {
   font-family: var(--font-display);
-  font-size: var(--fs-xs);
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 4px;
-  color: var(--red);
+  letter-spacing: 2px;
+  color: var(--red-texto);
   text-transform: uppercase;
   margin-bottom: 20px
 }
@@ -920,9 +837,9 @@ a.info-chip:hover {
 .form-label {
   display: block;
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--steel-light);
   margin-bottom: 7px
@@ -1004,6 +921,70 @@ html.light .form-error {
 
 .form-input[type='datetime-local'] {
   min-width: 0
+}
+
+/* Bloque plegable de campos opcionales (Exportación: Afinar búsqueda) */
+.form-mas {
+  margin: 4px 0 18px;
+  border: 1.5px solid var(--border-steel);
+  border-radius: var(--radius)
+}
+
+.form-mas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-primary)
+}
+
+.form-mas summary::-webkit-details-marker {
+  display: none
+}
+
+.form-mas summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--red)
+}
+
+.form-mas[open] summary::after {
+  content: '–'
+}
+
+.form-mas[open] summary {
+  border-bottom: 1px solid var(--border)
+}
+
+.form-mas > .form-grid-2 {
+  padding: 18px 16px 0
+}
+
+/* Línea pequeña bajo el botón de enviar */
+.form-nota {
+  margin-top: 14px;
+  text-align: center;
+  font-size: var(--fs-base);
+  color: var(--text-secondary)
+}
+
+.form-nota a {
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px
 }
 
 .form-grid-2 {
@@ -1114,113 +1095,6 @@ html.light .badge-electrico {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: clamp(14px, 2.5vw, 22px)
-}
-
-.home-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(16px, 3vw, 24px)
-}
-
-/* =========================================================
-   HOME HERO
-   ========================================================= */
-.home-hero {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  min-height: min(88vh, 860px);
-  min-height: min(88svh, 860px);
-  padding: clamp(56px, 10vw, 96px) 0;
-  background: var(--bg-nav)
-}
-
-.home-hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0
-}
-
-/* La foto va en su propia capa (z-index 0) y los degradados encima (z-index 1).
-   Antes la animación de entrada subía la foto por encima del degradado y el texto quedaba sobre la foto sin oscurecer. */
-.home-hero-bg img {
-  position: relative;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover
-}
-
-.home-hero-bg::before,
-.home-hero-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1
-}
-
-/* Oscuro a la izquierda (donde va el texto) y se aclara hacia la derecha para que la foto se vea */
-.home-hero-bg::before {
-  background: linear-gradient(90deg, rgba(14, 15, 18, 0.94) 0%, rgba(14, 15, 18, 0.86) 32%, rgba(14, 15, 18, 0.5) 58%, rgba(14, 15, 18, 0.12) 85%)
-}
-
-.home-hero-bg::after {
-  background: linear-gradient(to top, var(--bg-surface) 0%, transparent 30%)
-}
-
-/* En móvil el texto ocupa todo el ancho: oscurecemos de arriba abajo en vez de izquierda a derecha */
-@media (max-width: 768px) {
-  .home-hero-bg::before {
-    background: linear-gradient(180deg, rgba(14, 15, 18, 0.72) 0%, rgba(14, 15, 18, 0.84) 40%, rgba(14, 15, 18, 0.9) 100%)
-  }
-}
-
-.home-hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 720px
-}
-
-.home-hero-title {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: var(--fs-hero);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  /* 1 para que la tilde de MECÁNICOS no toque TALLERES */
-  line-height: 1;
-  color: #fff;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55)
-}
-
-/* Rojo de marca un punto más claro para superar 3:1 sobre la foto (AA, texto grande) */
-.home-hero-title span {
-  color: #e83a34
-}
-
-/* Etiqueta pequeña: rojo más claro que el de marca para que se lea sobre fondo oscuro (AA) */
-.home-hero .section-label {
-  color: #ff6b63;
-  font-size: 0.8rem;
-  letter-spacing: 3.5px;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7)
-}
-
-.home-hero-text {
-  font-size: var(--fs-lg);
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
-  line-height: 1.65;
-  margin: clamp(18px, 3vw, 28px) 0 clamp(26px, 4vw, 40px);
-  max-width: 540px
-}
-
-.home-hero .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px)
 }
 
 /* Banda roja de CTA */
@@ -1548,7 +1422,7 @@ html.light .badge-electrico {
 }
 
 .mobile-menu-link.active {
-  color: var(--red);
+  color: var(--red-texto);
   background: rgba(214, 40, 40, 0.1);
   box-shadow: inset 3px 0 0 var(--red)
 }
@@ -1685,8 +1559,8 @@ html.light .badge-electrico {
   }
 
   .nav-logo-sub {
-    font-size: 0.52rem;
-    letter-spacing: 2px
+    font-size: 0.7rem;
+    letter-spacing: 1.5px
   }
 
   .nav-mobile-actions .nav-icon-btn {
@@ -1773,7 +1647,7 @@ html.light .badge-electrico {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 3px;
-  color: var(--red);
+  color: var(--red-texto);
   text-transform: uppercase;
   margin-bottom: 14px
 }
@@ -1945,9 +1819,17 @@ a.footer-contact:hover {
   justify-content: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   z-index: 999;
-  transition: transform 0.22s var(--ease), background-color 0.22s, bottom 0.22s;
+  transition: transform 0.22s var(--ease), background-color 0.22s, bottom 0.22s, opacity 0.22s;
   text-decoration: none;
   animation: pulse-wa 2s infinite
+}
+
+/* Se aparta mientras se escribe en un formulario */
+.whatsapp-btn.is-oculto {
+  opacity: 0;
+  transform: translateY(24px) scale(0.8);
+  pointer-events: none;
+  animation: none
 }
 
 .whatsapp-btn:hover {
@@ -2171,13 +2053,6 @@ html.light .skeleton::after {
    RESPONSIVE
    ========================================================= */
 @media (max-width: 768px) {
-  .home-grid {
-    grid-template-columns: 1fr !important
-  }
-
-  .form-label {
-    font-size: 0.75rem
-  }
 
   .divider {
     margin: 28px 0 !important;
@@ -2185,8 +2060,7 @@ html.light .skeleton::after {
   }
 
   /* Botones principales del hero a ancho completo en móvil */
-  .hero-actions .btn,
-  .home-hero .hero-actions .btn {
+  .hero-actions .btn {
     flex: 1 1 100%
   }
 
@@ -2272,14 +2146,6 @@ html.light .skeleton::after {
   }
 }
 
-/* =========================================================
-   CHAPA Y PINTURA
-   ========================================================= */
-/* Tarjeta de la portada que ocupa todo el ancho de la rejilla */
-.home-feature-wide {
-  grid-column: 1 / -1
-}
-
 /* "Cómo funciona" en 3 pasos */
 .pasos-grid {
   list-style: none;
@@ -2323,4 +2189,49 @@ html.light .skeleton::after {
 .paso-text {
   color: var(--text-secondary);
   line-height: 1.6
+}
+
+/* Móvil: los 3 pasos como lista con línea vertical (ocupan la mitad de alto) */
+@media (max-width: 640px) {
+  .pasos-grid {
+    gap: 0;
+    margin-top: 24px
+  }
+
+  .paso-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 16px;
+    padding: 0 0 22px;
+    background: none;
+    border: 0;
+    border-radius: 0
+  }
+
+  /* Línea que une los números */
+  .paso-card:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 44px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border-steel)
+  }
+
+  .paso-num {
+    grid-row: span 2;
+    margin-bottom: 0
+  }
+
+  .paso-title {
+    align-self: center;
+    margin: 0;
+    padding-top: 10px
+  }
+
+  .paso-text {
+    grid-column: 2
+  }
 }

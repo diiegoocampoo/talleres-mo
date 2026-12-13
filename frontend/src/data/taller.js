@@ -10,7 +10,8 @@
 
 import { fotoTaller } from './fotos';
 
-export const telefono = { enlace: 'tel:669851778', visible: '669 85 17 78' };
+import { telefono } from './contacto';
+export { telefono };
 
 export const cabecera = {
   // Cada elemento es una línea del título

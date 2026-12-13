@@ -51,7 +51,10 @@ export default function Taller() {
   const onSubmit = async (data) => { try { await sendAppointment(data); toast.success('¡Solicitud enviada!'); reset(); } catch (e) { toast.error(e.message || 'Error al enviar'); } };
   return (
     <>
-      <Helmet><title>Taller — Talleres Mecánicos M.O.</title></Helmet>
+      <Helmet>
+        <title>Taller mecánico en Maliaño — Talleres Mecánicos M.O.</title>
+        <meta name="description" content="Taller mecánico en Maliaño (Cantabria): mantenimiento, reparación, neumáticos, frenos, diagnóstico, aire acondicionado e ITV. Pide cita online o llama al 669 85 17 78." />
+      </Helmet>
       <ServiciosHero {...cabecera} />
       <section ref={serviciosRef} className="sv-servicios" style={{ '--sv-fondo': fondoCss(seccionServicios.fondo) }} aria-labelledby="servicios-titulo">
         <div className="container" data-reveal>
@@ -64,7 +67,7 @@ export default function Taller() {
         <div className="container" style={{ maxWidth: 780 }}>
           <div className="section-label">Reserva online</div>
           <h2 className="section-title">Pedir Cita</h2>
-          <p className="form-intro">Rellena el formulario y te confirmamos la cita en menos de 24h. ¿Prefieres llamar? <a href="tel:669851778">669 85 17 78</a></p>
+          <p className="form-intro">Rellena el formulario y te confirmamos la cita en menos de 24h. ¿Prefieres llamar? <a href="tel:+34669851778">669 85 17 78</a></p>
           <form onSubmit={handleSubmit(onSubmit)} className="form-card">
             <div className="form-section-title">— Datos del cliente</div>
             <div className="form-grid-2">

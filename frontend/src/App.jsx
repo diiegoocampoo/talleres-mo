@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
+import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -16,11 +16,21 @@ import Catalogo from './pages/Catalogo';
 import CarDetailPage from './pages/CarDetailPage';
 import AdminLogin from './pages/AdminLogin';
 import AdminPanel from './pages/AdminPanel';
+import NotFound from './pages/NotFound';
 import WhatsAppButton from './components/WhatsAppButton';
 import MobileActionBar from './components/MobileActionBar';
 import './index.css';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+
+// Dirección oficial de cada página para Google (evita duplicados con ?parámetros o barras finales)
+const DOMINIO = 'https://talleresmo.com';
+function Canonica() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/admin')) return null;
+  const ruta = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
+  return <Helmet><link rel="canonical" href={DOMINIO + ruta} /></Helmet>;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -34,6 +44,7 @@ export default function App() {
         <AuthProvider>
           <BrowserRouter>
             <ScrollToTop />
+            <Canonica />
             <Toaster position="top-right" toastOptions={{ style: { background: 'var(--bg-card)', color: 'var(--text-primary)', border: '1px solid var(--border)', fontFamily: 'var(--font-body)' } }} />
             <Navbar />
             <main>
@@ -48,7 +59,7 @@ export default function App() {
                 <Route path="/catalogo/:id" element={<CarDetailPage />} />
                 <Route path="/admin" element={<AdminLogin />} />
                 <Route path="/admin/panel" element={<PrivateRoute><AdminPanel /></PrivateRoute>} />
-                <Route path="*" element={<div style={{ textAlign: 'center', padding: '120px 20px', fontFamily: 'var(--font-display)', letterSpacing: 3 }}><div style={{ fontSize: '5rem', marginBottom: 16 }}>404</div><div style={{ fontSize: '1.5rem', textTransform: 'uppercase', marginBottom: 24 }}>Página no encontrada</div><a href="/" style={{ color: 'var(--red)' }}>Volver →</a></div>} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
             <Footer />

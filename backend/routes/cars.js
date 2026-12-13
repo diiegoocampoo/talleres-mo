@@ -9,6 +9,7 @@ const router = express.Router();
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const mongoose = require('mongoose');
 const Car = require('../models/Car');
 const { protect } = require('../middleware/authMiddleware');
 
@@ -62,7 +63,8 @@ router.get('/', async (req, res) => {
 
     // Construimos el filtro dinámicamente
     const filter = {};
-    if (marca)       filter.marca = new RegExp(marca, 'i');      // Búsqueda parcial
+    // Búsqueda parcial; se escapan los caracteres especiales para que no rompan la consulta
+    if (marca)       filter.marca = new RegExp(String(marca).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
     if (combustible) filter.combustible = combustible;
     if (tipo)        filter.tipo = tipo;
     if (cambio)      filter.cambio = cambio;
@@ -79,23 +81,27 @@ router.get('/', async (req, res) => {
     // Kilómetros máximos
     if (kmMax) filter.kilometros = { $lte: parseInt(kmMax) };
 
-    // Paginación
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    // Paginación acotada (página ≥ 1, entre 1 y 50 coches por página) y orden solo por campos conocidos
+    const pagina = Math.max(1, parseInt(page) || 1);
+    const porPagina = Math.min(50, Math.max(1, parseInt(limit) || 12));
+    const ORDENES = ['-createdAt', 'createdAt', 'precio', '-precio', 'kilometros', '-kilometros', 'año', '-año'];
+    const orden = ORDENES.includes(sort) ? sort : '-createdAt';
+    const skip = (pagina - 1) * porPagina;
     const total = await Car.countDocuments(filter);
 
     const cars = await Car.find(filter)
-      .sort(sort)
+      .sort(orden)
       .skip(skip)
-      .limit(parseInt(limit))
+      .limit(porPagina)
       .select('-__v');  // No devuelve el campo __v (interno de MongoDB)
 
     res.json({
       cars,
       pagination: {
         total,
-        page: parseInt(page),
-        pages: Math.ceil(total / parseInt(limit)),
-        limit: parseInt(limit)
+        page: pagina,
+        pages: Math.ceil(total / porPagina),
+        limit: porPagina
       }
     });
 
@@ -125,7 +131,8 @@ router.get('/:id', async (req, res) => {
   try {
     // Intenta buscar por slug primero, luego por ID
     let car = await Car.findOne({ slug: req.params.id });
-    if (!car) car = await Car.findById(req.params.id);
+    // Si no es un slug y tampoco un ID válido de MongoDB, el coche no existe (antes daba error 500)
+    if (!car && mongoose.isValidObjectId(req.params.id)) car = await Car.findById(req.params.id);
 
     if (!car) return res.status(404).json({ error: 'Coche no encontrado' });
 

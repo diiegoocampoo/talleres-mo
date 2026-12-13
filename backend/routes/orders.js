@@ -16,8 +16,9 @@ const orderLimiter = rateLimit({
 const validateOrder = [
   body('nombre').trim().notEmpty().withMessage('El nombre es obligatorio'),
   body('telefono').trim().notEmpty().withMessage('El teléfono es obligatorio'),
-  body('email').isEmail().withMessage('Email no válido'),
-  body('paisDestino').trim().notEmpty().withMessage('El país de destino es obligatorio'),
+  // Email y país son opcionales: basta con nombre, teléfono y qué coche busca
+  body('email').optional({ values: 'falsy' }).isEmail().withMessage('Email no válido'),
+  body('descripcion').trim().notEmpty().withMessage('Cuéntanos qué coche buscas'),
 ];
 
 // POST /api/orders — Pedido bajo demanda
@@ -37,8 +38,18 @@ router.post('/', orderLimiter, validateOrder, async (req, res) => {
 });
 
 // POST /api/orders/interest — Interés en un coche del catálogo
-router.post('/interest', orderLimiter, async (req, res) => {
+const validateInterest = [
+  body('nombre').trim().notEmpty().withMessage('El nombre es obligatorio').isLength({ max: 100 }),
+  body('telefono').trim().notEmpty().withMessage('El teléfono es obligatorio').isLength({ max: 30 }),
+  body('email').optional({ values: 'falsy' }).isEmail().withMessage('Email no válido'),
+  body('mensaje').optional().isLength({ max: 2000 }).withMessage('El mensaje es demasiado largo'),
+  body('cocheId').trim().notEmpty().withMessage('Falta el coche')
+];
+
+router.post('/interest', orderLimiter, validateInterest, async (req, res) => {
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
     sendCarInterestEmail(req.body).catch(err => console.error('Error enviando email de interés:', err));
     res.json({ message: '¡Mensaje enviado! El equipo de Talleres M.O. te contactará pronto.' });
   } catch (error) {
