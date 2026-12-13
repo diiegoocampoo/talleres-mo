@@ -953,3 +953,57 @@
     padding-top: 48px
   }
 }
+
+/* Botones y datos que solo van en móvil/tableta o solo en ordenador (cabecera de Inicio) */
+@media (max-width: 1023px) {
+  .sv-hero .sv-solo-ordenador {
+    display: none
+  }
+}
+
+@media (min-width: 1024px) {
+  .sv-hero .sv-solo-movil {
+    display: none
+  }
+}
+
+/* Inicio en móvil: titular más contenido y espacios más ajustados para que,
+   sin bajar, se vea el principio de "Qué hacemos" por encima de la barra inferior */
+@media (max-width: 1023px) {
+  .sv-hero--compacta {
+    padding-top: 24px;
+    padding-bottom: 28px
+  }
+
+  .sv-hero--compacta .sv-hero-etiqueta {
+    margin-bottom: 12px
+  }
+
+  .sv-hero--compacta .sv-hero-title {
+    font-size: clamp(2.4rem, 12.4vw, 4rem)
+  }
+
+  .sv-hero--compacta .sv-hero-frase {
+    margin-top: 14px;
+    line-height: 1.5
+  }
+
+  .sv-hero--compacta .sv-hero-actions {
+    gap: 10px;
+    margin-top: 20px
+  }
+
+  .sv-hero--compacta .sv-hero-actions .btn {
+    min-height: 50px;
+    padding-top: 12px;
+    padding-bottom: 12px
+  }
+
+  .sv-hero--compacta .sv-hero-datos {
+    margin-top: 14px
+  }
+
+  .sv-hero--compacta + .sv-servicios {
+    padding-top: 32px
+  }
+}

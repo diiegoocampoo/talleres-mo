@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
 import Foto from './Foto';
-import { IconCalendar, IconPhone, IconWhatsApp } from '../Icons';
+import { IconCalendar, IconPhone, IconWhatsApp, IconCar } from '../Icons';
 
-const ICONOS = { cita: IconCalendar, telefono: IconPhone, whatsapp: IconWhatsApp };
+const ICONOS = { cita: IconCalendar, telefono: IconPhone, whatsapp: IconWhatsApp, coche: IconCar };
 
 // Botón de la cabecera: `to` = ruta interna, `href` = ancla, teléfono o web
 // `externo` = se abre en otra pestaña (WhatsApp)
-function Accion({ texto, to, href, icono, estilo = 'primario', externo }) {
+// `solo` = 'movil' (por debajo de 1024 px) u 'ordenador' (desde 1024 px)
+function Accion({ texto, to, href, icono, estilo = 'primario', externo, solo }) {
   const Icono = ICONOS[icono];
-  const className = `btn btn-lg ${estilo === 'claro' ? 'sv-btn-light' : 'btn-primary'}`;
+  const className = `btn btn-lg ${estilo === 'claro' ? 'sv-btn-light' : 'btn-primary'}${solo ? ` sv-solo-${solo}` : ''}`;
   const contenido = <>{Icono && <Icono size={18} />}{texto}</>;
   return to
     ? <Link to={to} className={className}>{contenido}</Link>

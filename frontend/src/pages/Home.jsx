@@ -25,7 +25,7 @@ export default function Home() {
           <li><IconPin size={16} />{datos.lugar}</li>
           <li><IconClock size={16} />{datos.horario}</li>
           <li><a href={datos.telefono.enlace}><IconPhone size={16} />{datos.telefono.visible}</a></li>
-          <li><Link to={datos.catalogo.to}><IconCar size={16} />{datos.catalogo.texto}</Link></li>
+          <li className="sv-solo-ordenador"><Link to={datos.catalogo.to}><IconCar size={16} />{datos.catalogo.texto}</Link></li>
         </ul>
       </ServiciosHero>
 

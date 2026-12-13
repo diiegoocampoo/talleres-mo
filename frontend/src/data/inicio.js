@@ -13,13 +13,17 @@ export const cabecera = {
   // En móvil la cabecera no ocupa toda la pantalla: se ve el principio de "Qué hacemos"
   compacta: true,
   // Botones de la cabecera. `to` = página de la web, `href` = enlace externo.
+  // `solo: 'movil'` = solo en móvil y tableta; `solo: 'ordenador'` = solo desde 1024 px.
+  // En móvil el WhatsApp ya está en el botón verde flotante, así que ahí se ofrece el catálogo.
   acciones: [
     { texto: 'Pedir cita', to: '/taller#cita', icono: 'cita' },
-    { texto: 'Escríbenos por WhatsApp', href: enlaceWhatsApp(mensajeWhatsApp('/')), icono: 'whatsapp', estilo: 'claro', externo: true },
+    { texto: 'Escríbenos por WhatsApp', href: enlaceWhatsApp(mensajeWhatsApp('/')), icono: 'whatsapp', estilo: 'claro', externo: true, solo: 'ordenador' },
+    { texto: 'Ver catálogo de coches', to: '/catalogo', icono: 'coche', estilo: 'claro', solo: 'movil' },
   ],
 };
 
 // Datos rápidos bajo los botones de la cabecera
+// (el enlace al catálogo solo se ve en ordenador: en móvil ya está el botón "Ver catálogo de coches")
 export const datos = {
   lugar: 'Maliaño, Cantabria',
   horario: 'L–V 7:00–17:00',
