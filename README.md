@@ -121,7 +121,8 @@ Con eso ya puedes entrar en `http://localhost:5173/admin`.
 - Fotos de las citas en Cloudinary, carpeta `citas`.
 - No se pueden reservar dos citas en el mismo hueco (índice único en MongoDB + comprobación de solapes).
 - Antispam: límite por IP, campo trampa oculto y tiempo mínimo de rellenado.
-- Emails de citas: preparados en `utils/citasMailer.js` con Resend, **desactivados** hasta poner `CITAS_EMAIL_ENABLED=true` (+ `RESEND_API_KEY`, `CITAS_EMAIL_FROM`, `CITAS_EMAIL_TALLER`).
+- Emails de citas (`utils/citasMailer.js`): igual que el formulario del taller, con nodemailer y las mismas variables (`EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_TO`). Al pedir cita se envía un aviso al taller (`EMAIL_TO`) y una confirmación al cliente si dejó email. Si un correo falla, la cita se guarda igual y el error solo va al log.
+- El aviso al cliente cuando el admin confirma o cancela una cita sigue apagado salvo que pongas `CITAS_EMAIL_ENABLED=true`.
 
 ## Pruebas en local
 

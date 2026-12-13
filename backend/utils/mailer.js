@@ -186,6 +186,8 @@ const sendCarInterestEmail = async (original) => {
 };
 
 module.exports = {
+  createTransporter,
+  escaparHtml,
   sendAppointmentEmail,
   sendOrderEmail,
   sendCarInterestEmail,
